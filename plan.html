@@ -61,6 +61,33 @@ function wirePin(pin){pin.addEventListener('click',()=>{locate(pin.dataset.id);b
 document.querySelectorAll('.pin[data-id]').forEach(wirePin);
 window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===window.parent&&event.data?.type==='ZIKA_FOCUS_PLACE')locate(event.data.id)});
 window.addEventListener('resize',show);show();
+// Studio placement mode: choose a position on the illustrated map, then confirm it.
+if(new URLSearchParams(location.search).get('placer')==='1'){
+ const picture=scale.querySelector('img');
+ const instructions=document.createElement('div');instructions.className='located-place';instructions.setAttribute('role','status');
+ const help=document.createElement('div');help.textContent='Clique sur le plan pour positionner le nouveau lieu. Tu peux zoomer et déplacer le marqueur en cliquant de nouveau.';
+ const confirm=document.createElement('button');confirm.type='button';confirm.textContent='Valider le marqueur';confirm.disabled=true;
+ const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Annuler';
+ for(const b of [confirm,cancel])b.style.cssText='margin:8px 8px 0 0;padding:8px 12px;border:1px solid #1d3557;border-radius:7px;background:white;color:#1d3557;font-weight:700;cursor:pointer';
+ instructions.append(help,confirm,cancel);view.before(instructions);btn.hidden=true;scale.style.cursor='crosshair';
+ const preview=document.createElement('span');preview.className='pin custom-pin';preview.textContent='+';preview.hidden=true;preview.style.cssText='pointer-events:none;z-index:30;background:#ee591e;color:#fff;border:3px solid white;display:none;place-items:center;font-weight:900';scale.append(preview);
+ let position=null;
+ scale.addEventListener('click',event=>{
+  if(!picture)return;const rect=picture.getBoundingClientRect();if(!rect.width||!rect.height)return;
+  const x=(event.clientX-rect.left)/rect.width*100,y=(event.clientY-rect.top)/rect.height*100;
+  if(x<0||x>100||y<0||y>100)return;
+  event.preventDefault();event.stopImmediatePropagation();
+  position={x,y};preview.hidden=false;preview.style.display='grid';preview.style.left=x+'%';preview.style.top=y+'%';
+  confirm.disabled=false;help.textContent='Marqueur positionné. Clique ailleurs pour le déplacer ou valide sa position.';
+ },true);
+ confirm.addEventListener('click',()=>{
+  if(!position)return;
+  if(!window.opener||window.opener.closed){help.textContent='Le Studio est fermé. Rouvre le plan depuis « Ajouter un lieu ».';return;}
+  window.opener.postMessage({type:'ZIKA_MAP_POSITION',...position},location.origin);
+  confirm.disabled=true;help.textContent='Position envoyée au Studio.';
+ });
+ cancel.addEventListener('click',()=>window.close());
+}
 const requested=new URLSearchParams(location.search).get('lieu');if(requested)locate(requested);
 // Preserve additional places created in the Studio, without changing the illustrated base map.
 (async()=>{const cfg=window.ZIKA_CONFIG;if(!cfg?.url||!cfg.publishableKey)return;try{const response=await fetch(cfg.url+'/rest/v1/zika_settings?key=eq.custom_places&select=value',{headers:{apikey:cfg.publishableKey,Authorization:'Bearer '+cfg.publishableKey}});if(!response.ok)return;const rows=await response.json();for(const item of (Array.isArray(rows[0]?.value)?rows[0].value:[])){if(!/^custom-[a-f0-9-]{36}$/i.test(item.id||'')||!Number.isFinite(Number(item.x))||!Number.isFinite(Number(item.y))||item.x<0||item.x>100||item.y<0||item.y>100||document.querySelector('[data-id="'+item.id+'"]'))continue;const pin=document.createElement('button');pin.type='button';pin.className='pin custom-pin';pin.textContent='•';pin.dataset.id=item.id;pin.setAttribute('aria-label',String(item.name||'Lieu du festival'));pin.style.left=Number(item.x)+'%';pin.style.top=Number(item.y)+'%';placeNames[item.id]=String(item.name||'Lieu du festival');wirePin(pin);scale.append(pin)}if(requested&&(!selectedPlace||selectedPlace===requested))locate(requested)}catch(_){/* The five built-in places remain available without this optional request. */}})();
