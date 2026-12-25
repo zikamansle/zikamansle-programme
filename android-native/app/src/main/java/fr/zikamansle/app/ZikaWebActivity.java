@@ -31,6 +31,15 @@ import android.webkit.WebViewRenderProcessClient;
 import android.provider.MediaStore;
 import android.content.ClipData;
 import androidx.core.content.FileProvider;
+import androidx.fragment.app.FragmentActivity;
+import androidx.mediarouter.app.MediaRouteButton;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
+import com.google.android.gms.cast.framework.CastButtonFactory;
+import com.google.android.gms.cast.framework.CastContext;
+import com.google.android.gms.cast.framework.CastState;
+import com.google.android.gms.cast.framework.CastStateListener;
+import java.util.Collections;
 import java.io.File;
 import java.io.IOException;
 import java.io.FileOutputStream;
@@ -60,7 +69,7 @@ import android.widget.FrameLayout;
  * The TWA Android Browser Helper launcher is retained in the manifest for
  * future validated builds, but is NOT required for the first screen to load.
  */
-public final class ZikaWebActivity extends Activity {
+public final class ZikaWebActivity extends FragmentActivity {
     private static final int FILE_PICKER_REQUEST = 710;
     private static final int NOTIFICATION_REQUEST = 701;
     private static final int DICTATION_REQUEST = 712;
@@ -84,6 +93,9 @@ public final class ZikaWebActivity extends Activity {
     private Uri teamUrl;
     // ZikaTeam is a section of the SAME origin as the rest of ZikaMansle.
     private LinearLayout root;
+    private CastContext zikaCastContext;
+    private MediaRouteButton zikaCastButton;
+    private final CastStateListener zikaCastListener = state -> publishZikaCastState();
     private TextView status;
     private boolean loadError;
     private Button recoverButton;
@@ -572,6 +584,86 @@ public final class ZikaWebActivity extends Activity {
         } finally { bitmap.recycle(); }
     }
 
+    // The bridge is visible only to the official HTTPS origin, and accepts only
+    // main-frame ZikaTV requests. External pages and embedded videos cannot launch Cast.
+    private boolean isZikaTvPage() {
+        if (web == null || isFinishing() || isDestroyed() || web.getUrl() == null) return false;
+        Uri page = Uri.parse(web.getUrl());
+        return sameOrigin(page) && ("/zikatv".equals(page.getPath()) || "/zikatv/".equals(page.getPath()));
+    }
+
+    private void installZikaCastBridge() {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return;
+        String origin = "https://" + officialUrl.getEncodedAuthority();
+        WebViewCompat.addWebMessageListener(web, "ZikaCastNative", Collections.singleton(origin),
+            (view, message, sourceOrigin, isMainFrame, replyProxy) -> {
+                if (!isMainFrame || view != web || !sameOrigin(sourceOrigin) || !isZikaTvPage()) return;
+                String action = message.getData();
+                if ("state".equals(action)) {
+                    if (ensureZikaCast()) publishZikaCastState();
+                } else if (("open".equals(action) || "stop".equals(action)) && officialPageActive()) {
+                    if (!ensureZikaCast()) {
+                        Toast.makeText(this, "Google Cast indisponible sur cet appareil.", Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    try {
+                        if ("stop".equals(action)) {
+                            zikaCastContext.getSessionManager().endCurrentSession(true);
+                        } else {
+                            // Use the actual Google Cast route chooser, not a WebView popup.
+                            zikaCastButton.showDialog();
+                        }
+                    } catch (RuntimeException error) {
+                        android.util.Log.w("ZikaMansle", "Native Cast action failed", error);
+                        sendZikaCastState("ERROR");
+                        Toast.makeText(this, "Impossible d’ouvrir Google Cast.", Toast.LENGTH_LONG).show();
+                    }
+                }
+            });
+    }
+
+    private boolean ensureZikaCast() {
+        try {
+            if (zikaCastContext == null) {
+                zikaCastContext = CastContext.getSharedInstance(this);
+                zikaCastContext.addCastStateListener(zikaCastListener);
+            }
+            if (zikaCastButton == null || zikaCastButton.getParent() != root) {
+                // An attached native button owns the route dialog; the web UI is
+                // the visible launcher. It does not change the app layout.
+                zikaCastButton = new MediaRouteButton(this);
+                zikaCastButton.setAlpha(0f);
+                zikaCastButton.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                zikaCastButton.setFocusable(false);
+                CastButtonFactory.setUpMediaRouteButton(this, zikaCastButton);
+                root.addView(zikaCastButton, new LinearLayout.LayoutParams(0, 0));
+            }
+            return true;
+        } catch (RuntimeException | LinkageError error) {
+            android.util.Log.w("ZikaMansle", "Native Cast initialization failed", error);
+            sendZikaCastState("ERROR");
+            return false;
+        }
+    }
+
+    private void publishZikaCastState() {
+        if (zikaCastContext == null || !isZikaTvPage()) return;
+        String state;
+        switch (zikaCastContext.getCastState()) {
+            case CastState.CONNECTED: state = "CONNECTED"; break;
+            case CastState.CONNECTING: state = "CONNECTING"; break;
+            case CastState.NO_DEVICES_AVAILABLE: state = "NO_DEVICES_AVAILABLE"; break;
+            default: state = "NOT_CONNECTED"; break;
+        }
+        sendZikaCastState(state);
+    }
+
+    private void sendZikaCastState(String state) {
+        if (!isZikaTvPage()) return;
+        web.evaluateJavascript("if(typeof window.__zikaNativeCastState==='function')window.__zikaNativeCastState("
+            + JSONObject.quote(state) + ");", null);
+    }
+
     private boolean officialPageActive() {
         return activityResumed && hasWindowFocus() && web != null && !isFinishing() && !isDestroyed()
             && web.getUrl()!=null && sameOrigin(Uri.parse(web.getUrl()));
@@ -721,6 +813,7 @@ public final class ZikaWebActivity extends Activity {
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
         web.addJavascriptInterface(new NativeNotificationBridge(), "ZikaAndroid");
+        installZikaCastBridge();
         // Allow ZikaTeam PDF exports and downloadable files to use the same
         // authenticated session as the in-app site.
         web.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
@@ -1237,6 +1330,7 @@ public final class ZikaWebActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         activityResumed = true;
+        publishZikaCastState();
         if (web != null && isReportPage()) web.evaluateJavascript("if(window.__zikaSyncNativeTalk)window.__zikaSyncNativeTalk();",null);
     }
 
@@ -1248,6 +1342,9 @@ public final class ZikaWebActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (zikaCastContext != null) zikaCastContext.removeCastStateListener(zikaCastListener);
+        zikaCastContext = null;
+        zikaCastButton = null;
         stopTalkDevice();
         cancelPendingMicrophone();
         finishLocation(false);
