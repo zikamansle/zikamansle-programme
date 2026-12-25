@@ -19,6 +19,9 @@
         android:theme="@style/Theme.ZikaMansle"
         android:usesCleartextTraffic="false">
 
+        <meta-data android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+            android:value="fr.zikamansle.app.ZikaCastOptionsProvider" />
+
         <!-- Native entry point: permission is owned by ZikaMansle, never by a Chrome tab. -->
         <activity
             android:name=".ZikaLauncherActivity"
@@ -45,7 +48,7 @@
             android:enableOnBackInvokedCallback="false"
             android:launchMode="singleTop"
             android:exported="false"
-            android:theme="@style/Theme.ZikaMansle" />
+            android:theme="@style/Theme.ZikaMansle.Cast" />
 
         <activity
             android:name="com.google.androidbrowserhelper.trusted.LauncherActivity"
