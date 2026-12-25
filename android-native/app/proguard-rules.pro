@@ -10,3 +10,6 @@
 }
 # Firebase Messaging : les consumer rules de son SDK sont appliquées automatiquement.
 # Ne jamais masquer les noms des méthodes exposées à window.ZikaAndroid.
+
+# Cast discovers this provider via application metadata.
+-keep class fr.zikamansle.app.ZikaCastOptionsProvider { public <init>(); }
