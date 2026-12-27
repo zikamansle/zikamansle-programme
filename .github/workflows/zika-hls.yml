@@ -1,6 +1,11 @@
 name: ZikaTV - Conversion HLS
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/zika-hls.yml'
+      - 'tools/zika-hls/convert.py'
   schedule:
     - cron: '*/5 * * * *'
 permissions:
