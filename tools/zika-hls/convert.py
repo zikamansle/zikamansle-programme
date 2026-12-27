@@ -80,15 +80,15 @@ def analyze(b):
 
 def normalize(source,folder,canonical,job):
     p=probe(source);streams=p['streams'];v=next(s for s in streams if s['codec_type']=='video');audio=any(s['codec_type']=='audio' for s in streams)
-    raw=float(p['format']['duration']);duration=math.ceil(raw/.32)*.32
+    raw=max(float(p['format']['duration']),float(v.get('duration') or 0));blocks=math.ceil(raw/.32);duration=blocks*.32
     if duration<.32 or duration>4*3600:raise ValueError('Durée du média non prise en charge')
     rate=min(2200,int(job['size']*8*.88/duration/1000)-128)
     if rate<250:raise ValueError('Source trop petite pour normalisation sans surstockage')
     inp=['-i',str(source)];audio_map=['-map','0:a:0'] if audio else ['-map','1:a:0']
     if not audio:inp+=['-f','lavfi','-i','anullsrc=r=48000:cl=stereo']
-    vf='fps=25,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,tpad=stop_mode=clone:stop_duration=0.32,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709'
-    af=('loudnorm=I=-28:TP=-2:LRA=11,' if audio else '')+'aresample=48000,apad,atrim=duration='+f'{duration-1024/48000:.9f}'
-    run(['ffmpeg','-hide_banner','-v','error','-y',*inp,'-map','0:v:0',*audio_map,'-t',f'{duration:.6f}','-vf',vf,'-af',af,'-c:v','libx264','-preset','veryfast','-profile:v','main','-level:v','3.1','-pix_fmt','yuv420p','-g','96','-keyint_min','96','-sc_threshold','0','-bf','0','-refs','1','-b:v',f'{rate}k','-maxrate','5000k','-bufsize','10000k','-video_track_timescale','12800','-c:a','aac','-ar','48000','-ac','2','-b:a','128k','-f','hls','-hls_time','3.84','-hls_segment_type','fmp4','-hls_playlist_type','vod','-hls_fmp4_init_filename','init.mp4','-hls_segment_filename',str(folder/'s%06d.m4s'),str(folder/'index.m3u8')])
+    vf='fps=25:start_time=0,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,tpad=stop_mode=clone:stop=-1,trim=end_frame='+str(blocks*8)+',setpts=N/25/TB,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709'
+    af=('loudnorm=I=-28:TP=-2:LRA=11,' if audio else '')+'aresample=48000,apad,atrim=end_sample='+str(blocks*15360-1024)+',asetpts=N/SR/TB'
+    run(['ffmpeg','-hide_banner','-v','error','-y',*inp,'-map','0:v:0',*audio_map,'-vf',vf,'-af',af,'-c:v','libx264','-preset','veryfast','-profile:v','main','-level:v','3.1','-pix_fmt','yuv420p','-g','96','-keyint_min','96','-sc_threshold','0','-bf','0','-refs','1','-b:v',f'{rate}k','-maxrate','5000k','-bufsize','10000k','-video_track_timescale','12800','-c:a','aac','-ar','48000','-ac','2','-b:a','128k','-f','hls','-hls_time','3.84','-hls_segment_type','fmp4','-hls_playlist_type','vod','-hls_fmp4_init_filename','init.mp4','-hls_segment_filename',str(folder/'s%06d.m4s'),str(folder/'index.m3u8')])
     def sig(p):return [(s['codec_name'],s.get('codec_tag_string'),s.get('time_base'),s.get('extradata'),s.get('width'),s.get('height'),s.get('sample_rate'),s.get('channels')) for s in probe(p)['streams']]
     if sig(folder/'init.mp4')!=sig(canonical):raise ValueError('Profil audio/vidéo incompatible avec le flux continu')
     return pack(folder,canonical,job)
@@ -109,7 +109,7 @@ def pack(folder,canonical,job):
             if len(bundle)+len(b)>8*1024*1024:flush()
             segments.append({'file':f'b{index:05d}.bin','offset':len(bundle),'length':len(b),'duration':vd/12800,'video':vt,'audio':at,'audioTicks':ad});bundle.extend(b);vt+=vd;at+=ad
         flush()
-    if vt*48000!=at*12800:raise ValueError('Durées audio et vidéo différentes')
+    if vt*48000!=at*12800:raise ValueError(f'Durées audio et vidéo différentes (vidéo {vt/12800:.3f}s, audio {at/48000:.3f}s)')
     if packed.stat().st_size>job['size']:raise ValueError('La conversion dépasserait la taille de la source')
     clip={'id':job['id'][:-4],'sourceId':job['id'],'signature':job['signature'],'validated':True,'duration':vt/12800,'ticks':{'video':vt,'audio':at},'segments':segments,'objects':objects,'bytes':sum(x['size'] for x in objects)}
     # Decode both ends with the original canonical initialization, before replacing anything.
