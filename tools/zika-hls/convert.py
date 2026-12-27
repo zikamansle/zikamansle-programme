@@ -9,7 +9,7 @@ def token():
     req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
     with urllib.request.urlopen(req,timeout=20) as r:return json.load(r)['value']
 def request(path,method='GET',data=None,download=None):
-    headers={'Authorization':'Bearer '+token()}
+    headers={'Authorization':'Bearer '+token(),'User-Agent':'ZikaTV-HLS-Converter/1.0 (+https://tv.zikamansle.fr/)'}
     if isinstance(data,dict):data=json.dumps(data,separators=(',',':')).encode();headers['Content-Type']='application/json'
     elif data is not None:headers['Content-Type']='application/octet-stream'
     req=urllib.request.Request(BASE+path,data=data,headers=headers,method=method)
