@@ -20,8 +20,9 @@ def request(path,method='GET',data=None,download=None):
                 return None
             return json.load(r)
     except urllib.error.HTTPError as e:
-        try:msg=json.load(e).get('error','Requête refusée')
-        except Exception:msg='Requête refusée'
+        raw=e.read(1500).decode('utf-8','replace')
+        try:msg=json.loads(raw).get('error','Requête refusée')
+        except Exception:msg='Réponse non JSON '+str(e.headers.get('Content-Type'))+' / '+str(e.headers.get('Server'))+' / '+raw[:220].replace('\n',' ')
         raise RuntimeError(f'{e.code}: {msg}') from None
 
 def run(cmd):
