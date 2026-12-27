@@ -1,0 +1,21 @@
+name: ZikaTV - Conversion HLS
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: zika-hls-conversion
+  cancel-in-progress: false
+jobs:
+  conversion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg if unavailable
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+      - name: Convertir les médias en attente
+        run: python3 tools/zika-hls/convert.py
