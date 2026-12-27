@@ -119,7 +119,7 @@ def pack(folder,canonical,job):
 
 def main():
     data=request('claim','POST',{});job=data.get('job')
-    if not job:print('Aucune conversion en attente.');return
+    if not job:print('Aucune conversion en attente.');return False
     path=job['jobId']+'/'
     try:
         with tempfile.TemporaryDirectory(prefix='zika-hls-') as name:
@@ -131,9 +131,12 @@ def main():
                 while chunk:=f.read(8*1024*1024):
                     n+=1;request(path+'part?n='+str(n),'PUT',chunk)
             request(path+'finish','POST',{'clip':clip,'offsets':offsets});print('Conversion HLS validée et catalogue mis à jour.')
+            return True
     except Exception as e:
         msg=str(e) if isinstance(e,(RuntimeError,ValueError)) else 'Encodage ou publication interrompu.'
         try:request(path+'fail','POST',{'error':msg})
         except Exception:pass
         print(msg,file=sys.stderr);sys.exit(1)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    for _ in range(6):
+        if not main():break
