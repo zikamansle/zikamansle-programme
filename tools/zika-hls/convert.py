@@ -212,7 +212,7 @@ def main():
         stop.set();thread.join(timeout=2)
 
 def subtitle_main():
-    data=request('subtitles/claim','POST',{'supportsIntertitles':True});job=data.get('job')
+    data=request('subtitles/claim','POST',{'supportsIntertitles':True,'supportsOCRFallback':True});job=data.get('job')
     if not job:return False
     path='subtitles/'+urllib.parse.quote(job['id'],safe='')+'/'
     stop=threading.Event()
@@ -225,12 +225,12 @@ def subtitle_main():
         # Dependencies and model weights are installed only upon explicit generation request.
         # Jobs remain isolated on the existing hosted runner and no paid API is called.
         ocr=job.get('mode')=='intertitles'
-        envroot=pathlib.Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/('zikatv-intertitles-venv' if ocr else 'zikatv-subtitle-venv')
+        envroot=pathlib.Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/(('zikatv-ocr-only-venv' if job.get('ocrOnly') else 'zikatv-intertitles-venv') if ocr else 'zikatv-subtitle-venv')
         python=envroot/'bin'/'python'
         if not python.exists():subprocess.run([sys.executable,'-m','venv',str(envroot)],check=True,timeout=120)
         marker=envroot/'subtitle-dependencies-v1'
         if not marker.exists():
-            packages=['numpy>=1.26,<3','Pillow>=10,<14','argostranslate>=1.9.6,<2'] if ocr else ['faster-whisper>=1.1,<2','argostranslate>=1.9.6,<2']
+            packages=(['numpy>=1.26,<3','Pillow>=10,<14']+([] if job.get('ocrOnly') else ['argostranslate>=1.9.6,<2'])) if ocr else ['faster-whisper>=1.1,<2','argostranslate>=1.9.6,<2']
             subprocess.run([str(python),'-m','pip','install','--disable-pip-version-check','--quiet',*packages],check=True,timeout=1200)
             marker.touch()
         if ocr:
@@ -243,6 +243,7 @@ def subtitle_main():
             if source.stat().st_size!=job['size']:raise ValueError('Téléchargement source incomplet')
             request(path+'progress','POST',{'progress':5})
             command=[str(python),str(pathlib.Path(__file__).with_name('subtitle_ocr.py' if ocr else 'subtitle_text.py')),str(source),str(result)]
+            if ocr and job.get('ocrOnly'):command.append('--ocr-only')
             # Heartbeats continue throughout the bounded transcription job.
             last=0
             with subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True) as proc:
@@ -266,7 +267,7 @@ def subtitle_main():
                     finally:
                         if proc.poll() is None:proc.kill()
             request(path+'finish','POST',json.loads(result.read_text(encoding='utf-8')))
-        print('Sous-titres français générés. En attente de validation en régie.',flush=True)
+        print('Textes OCR ou sous-titres enregistrés. En attente de validation en régie.',flush=True)
     except Exception as e:
         retry=isinstance(e,(RetryableError,TimeoutError,ConnectionError,subprocess.TimeoutExpired,OSError,subprocess.CalledProcessError))
         request(path+'fail','POST',{'error':str(e)[:250] if isinstance(e,(RuntimeError,ValueError)) else 'Installation ou génération interrompue','retryable':retry})

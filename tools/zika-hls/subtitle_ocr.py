@@ -120,34 +120,47 @@ def translator():
         pkg.install_from_path(package.download())
     return lambda text:tr.translate(text,'en','fr').strip()
 
-def generate(source,out):
+
+def generate(source,out,ocr_only=False):
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','json',str(source)]))
     duration=float(info['format']['duration'])
     cards=collect(source,duration)
     if not cards:raise ValueError('Aucun intertitre détecté. Vérification manuelle indispensable.')
     print('PROGRESS 70',flush=True)
-    translate=translator()
     import textwrap
-    cues=[]
-    for i,card in enumerate(cards):
-        original=card['original']
-        fr=translate(original)
-        if not fr:raise ValueError('Une traduction est vide. Vérifie le panneau.')
-        card['translated']=fr
-        # A long card may use several subtitle lines; retain its full display interval.
-        lines=textwrap.wrap(' '.join(fr.split()),width=43)
-        cues.append(f'{i+1}\n{timestamp(card["start"])} --> {timestamp(card["end"])}\n'+'\n'.join(lines))
-        print('PROGRESS '+str(70+int(28*(i+1)/len(cards))),flush=True)
-    srt='\n\n'.join(cues)+'\n'
-    warning='OCR automatique : contrôler chaque panneau et les éventuels intertitres non détectés.'
-    if len(cards)<10 and duration>1800:warning='Peu de panneaux détectés : résultat probablement incomplet, vérification intégrale indispensable.'
-    doc={'srt':srt,'language':'en','ocrCards':cards,'warning':warning}
-    if len(json.dumps(doc,ensure_ascii=False))>400000:raise ValueError('Résultat OCR volumineux')
-    pathlib.Path(out).write_text(json.dumps(doc,ensure_ascii=False),encoding='utf-8')
+    def write_result(pending):
+        cues=[]
+        output_cards=[]
+        for i,card in enumerate(cards):
+            c=dict(card)
+            c['translated']='' if pending else c.get('translated','')
+            text=c['original'] if pending else c['translated']
+            lines=textwrap.wrap(' '.join(text.split()),width=43)
+            cues.append(f'{i+1}\n{timestamp(c["start"])} --> {timestamp(c["end"])}\n'+'\n'.join(lines))
+            output_cards.append(c)
+        warning='OCR automatique : contrôler chaque panneau et les éventuels intertitres non détectés.'
+        if pending:warning='Textes originaux préservés ; traduire en français avant conversion. '+warning
+        if len(cards)<10 and duration>1800:warning='Peu de panneaux détectés : résultat probablement incomplet, vérification intégrale indispensable. '+warning
+        doc={'srt':'\n\n'.join(cues)+'\n','language':'en','ocrCards':output_cards,'warning':warning,'translationPending':pending}
+        if len(json.dumps(doc,ensure_ascii=False))>400000:raise ValueError('Résultat OCR volumineux')
+        pathlib.Path(out).write_text(json.dumps(doc,ensure_ascii=False),encoding='utf-8')
+    # Preserve the recognized text before attempting a network-dependent model.
+    write_result(True)
+    if not ocr_only:
+        try:
+            translate=translator()
+            for i,card in enumerate(cards):
+                fr=translate(card['original'])
+                if not fr:raise ValueError('Traduction vide')
+                card['translated']=fr
+                print('PROGRESS '+str(70+int(28*(i+1)/len(cards))),flush=True)
+            write_result(False)
+        except Exception as e:
+            print('Traduction automatique indisponible : '+type(e).__name__+' ; OCR préservé.',flush=True)
     print('PROGRESS 99',flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('source');p.add_argument('out');args=p.parse_args()
-    try:generate(args.source,args.out)
+    p=argparse.ArgumentParser();p.add_argument('source');p.add_argument('out');p.add_argument('--ocr-only',action='store_true');args=p.parse_args()
+    try:generate(args.source,args.out,args.ocr_only)
     except Exception as e:
         print('OCR échoué : '+type(e).__name__,flush=True);raise SystemExit(1)
