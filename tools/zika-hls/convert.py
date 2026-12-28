@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ZikaTV isolated hosted runner. Media stays in temporary disk; no artifacts or logs of content."""
-import os, sys, json, math, struct, hashlib, subprocess, tempfile, pathlib, urllib.request, urllib.parse, shutil, time
+import os, sys, json, math, struct, hashlib, subprocess, tempfile, pathlib, urllib.request, urllib.parse, urllib.error, shutil, time, threading, selectors
 BASE='https://zikamansle-tv-hls-preview.zikamansle.workers.dev/_conversion/'
 AUD='zikatv-hls-conversion'
 
@@ -8,7 +8,9 @@ def token():
     url=os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&audience='+urllib.parse.quote(AUD)
     req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
     with urllib.request.urlopen(req,timeout=20) as r:return json.load(r)['value']
-def request(path,method='GET',data=None,download=None,on_bytes=None):
+class RetryableError(RuntimeError): pass
+
+def request_once(path,method='GET',data=None,download=None,on_bytes=None):
     headers={'Authorization':'Bearer '+token(),'User-Agent':'ZikaTV-HLS-Converter/1.0 (+https://tv.zikamansle.fr/)'}
     if isinstance(data,dict):data=json.dumps(data,separators=(',',':')).encode();headers['Content-Type']='application/json'
     elif data is not None:headers['Content-Type']='application/octet-stream'
@@ -28,7 +30,20 @@ def request(path,method='GET',data=None,download=None,on_bytes=None):
         raw=e.read(1500).decode('utf-8','replace')
         try:msg=json.loads(raw).get('error','Requête refusée')
         except Exception:msg='Réponse non JSON '+str(e.headers.get('Content-Type'))+' / '+str(e.headers.get('Server'))+' / '+raw[:220].replace('\n',' ')
-        raise RuntimeError(f'{e.code}: {msg}') from None
+        kind=RetryableError if e.code in (408,425,429,500,502,503,504) or (e.code==409 and any(s in msg for s in ('Conflit de conversion','Catalogue modifié pendant la publication','Index de publication à récupérer'))) else RuntimeError
+        raise kind(f'{e.code}: {msg}') from None
+
+def request(path,method='GET',data=None,download=None,on_bytes=None):
+    for attempt in range(5):
+        try:return request_once(path,method,data,download,on_bytes)
+        except (RetryableError,urllib.error.URLError,TimeoutError,ConnectionError, OSError) as exc:
+            if attempt==4:raise RetryableError(str(exc)) from exc
+            time.sleep(min(20,2**attempt))
+        
+def heartbeat(path,stop):
+    while not stop.wait(45):
+        try:request(path+'heartbeat','POST',{})
+        except Exception as exc:print('Heartbeat temporairement indisponible : '+str(exc)[:160],file=sys.stderr,flush=True)
 
 def run(cmd):
     subprocess.run(cmd,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -47,13 +62,27 @@ def make_reporter(path):
 def run_progress(cmd,duration,report):
     report('encoding',0,True)
     with subprocess.Popen([cmd[0],'-progress','pipe:1','-nostats',*cmd[1:]],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,bufsize=1) as proc:
-        for line in proc.stdout:
-            key,sep,value=line.strip().partition('=')
-            if sep and key=='out_time_us':
-                try:report('encoding',min(99,max(0,int(int(value)/1000000/duration*100))))
-                except (ValueError,ZeroDivisionError):pass
-        code=proc.wait()
-        if code:raise subprocess.CalledProcessError(code,cmd)
+        # Watchdog: an encoder with no output for 8 minutes is not left hanging.
+        with selectors.DefaultSelector() as selector:
+            selector.register(proc.stdout,selectors.EVENT_READ)
+            last=time.monotonic()
+            try:
+                while True:
+                    if not selector.select(timeout=10):
+                        if proc.poll() is not None:break
+                        if time.monotonic()-last>480:raise RetryableError('FFmpeg ne répond plus depuis 8 min')
+                        continue
+                    line=proc.stdout.readline()
+                    if not line:break
+                    last=time.monotonic()
+                    key,sep,value=line.strip().partition('=')
+                    if sep and key=='out_time_us':
+                        try:report('encoding',min(99,max(0,int(int(value)/1000000/duration*100))))
+                        except (ValueError,ZeroDivisionError):pass
+                code=proc.wait(timeout=30)
+                if code:raise subprocess.CalledProcessError(code,cmd)
+            finally:
+                if proc.poll() is None:proc.kill()
     report('encoding',100,True)
 
 def probe(path):
@@ -149,9 +178,14 @@ def pack(folder,canonical,job):
 
 def main():
     data=request('claim','POST',{});job=data.get('job')
-    if not job:print('Aucune conversion en attente.',flush=True);return False
+    if not job:
+        delay=data.get('retryAfter',0)
+        if delay:print(f'File en reprise automatique dans {delay}s.',flush=True);time.sleep(min(60,delay));return True
+        print('Aucune conversion en attente.',flush=True);return False
     path=job['jobId']+'/'
     report=make_reporter(path)
+    stop=threading.Event(); thread=threading.Thread(target=heartbeat,args=(path,stop),daemon=True);thread.start()
+    print('Conversion démarrée : '+job['id'],flush=True)
     try:
         with tempfile.TemporaryDirectory(prefix='zika-hls-') as name:
             folder=pathlib.Path(name);source=folder/'source.mp4';canonical=folder/'canonical.mp4';report('download',0,True);request(path+'source',download=source,on_bytes=lambda n:report('download',100*n/job['size']));report('download',100,True);request(path+'init',download=canonical)
@@ -161,16 +195,26 @@ def main():
                 n=0
                 while chunk:=f.read(8*1024*1024):
                     n+=1;request(path+'part?n='+str(n),'PUT',chunk)
-            request(path+'finish','POST',{'clip':clip,'offsets':offsets});print('Conversion HLS validée et catalogue mis à jour.')
+            request(path+'finish','POST',{'clip':clip,'offsets':offsets});print('Conversion HLS validée et catalogue mis à jour.',flush=True)
             return True
     except Exception as e:
         msg=str(e) if isinstance(e,(RuntimeError,ValueError)) else 'Encodage ou publication interrompu.'
         # Continue with other queued media only after the current claim was released.
-        request(path+'fail','POST',{'error':msg})
-        print(msg,file=sys.stderr,flush=True);return True
+        retryable=isinstance(e,(RetryableError,TimeoutError,ConnectionError,subprocess.TimeoutExpired,OSError))
+        result=request(path+'fail','POST',{'error':msg,'retryable':retryable})
+        print(('Nouvel essai automatique : ' if result.get('retry') else 'Échec explicite : ')+msg,file=sys.stderr,flush=True);return True
+    finally:
+        stop.set();thread.join(timeout=2)
 if __name__=='__main__':
-    # Drain the existing queue, rather than relying on delayed GitHub cron events.
-    # Leave headroom for the workflow's 180-minute hard timeout.
-    deadline=time.monotonic()+120*60
+    # Stop accepting new work before the hard runner timeout; explicitly dispatch
+    # another batch if the queue was not drained. Do not rely on cron for handoff.
+    deadline=time.monotonic()+180*60
+    continuation=True
     while time.monotonic()<deadline:
-        if not main():break
+        if not main():
+            continuation=False
+            break
+    output=os.environ.get('GITHUB_OUTPUT')
+    if output:
+        with open(output,'a') as f:f.write('continue='+str(continuation).lower()+'\n')
+    print('Suite automatique programmée.' if continuation else 'File de conversions traitée.',flush=True)
