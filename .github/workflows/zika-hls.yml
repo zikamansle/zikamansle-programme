@@ -13,7 +13,7 @@ on:
       - '.github/workflows/zika-hls.yml'
       - 'tools/zika-hls/convert.py'
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '2-57/5 * * * *'
 permissions:
   contents: read
   id-token: write
@@ -28,9 +28,6 @@ jobs:
       continue: ${{ steps.convert.outputs.continue }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install FFmpeg if unavailable
-        timeout-minutes: 8
-        run: command -v ffmpeg >/dev/null || (sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq && sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y ffmpeg)
       - name: Convertir les médias en attente
         id: convert
         run: python3 tools/zika-hls/convert.py --conversion-only

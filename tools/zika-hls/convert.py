@@ -180,6 +180,18 @@ def pack(folder,canonical,job):
         sample=folder/'validation.mp4';sample.write_bytes(canonical.read_bytes()+f.read_bytes());run(['ffmpeg','-v','error','-xerror','-i',str(sample),'-map','0:v:0','-map','0:a:0','-f','null','-'])
     return packed,clip,offsets
 
+def ensure_ffmpeg():
+    # Claim work first; no expensive APT setup when the queue is empty.
+    if shutil.which('ffmpeg') and shutil.which('ffprobe'):return
+    print('Préparation FFmpeg pour le média attribué.',flush=True)
+    try:
+        apt=['sudo','apt-get','-o','Acquire::Retries=2','-o','Acquire::http::Timeout=30']
+        subprocess.run(apt+['update','-qq'],check=True,timeout=240)
+        subprocess.run(apt+['install','-y','ffmpeg'],check=True,timeout=360)
+    except (subprocess.CalledProcessError,subprocess.TimeoutExpired,OSError) as exc:
+        raise RetryableError('Installation FFmpeg interrompue ; reprise automatique') from exc
+    if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):raise RetryableError('FFmpeg indisponible après installation')
+
 def main():
     data=request('claim','POST',{});job=data.get('job')
     if not job:
@@ -191,6 +203,7 @@ def main():
     stop=threading.Event(); thread=threading.Thread(target=heartbeat,args=(path,stop),daemon=True);thread.start()
     print('Conversion démarrée : '+job['id'],flush=True)
     try:
+        ensure_ffmpeg()
         with tempfile.TemporaryDirectory(prefix='zika-hls-') as name:
             folder=pathlib.Path(name);source=folder/'source.mp4';canonical=folder/'canonical.mp4';report('download',0,True);request(path+'source',download=source,on_bytes=lambda n:report('download',100*n/job['size']));report('download',100,True);request(path+'init',download=canonical)
             if source.stat().st_size!=job['size']:raise ValueError('Téléchargement source incomplet')
@@ -284,9 +297,21 @@ if __name__=='__main__':
     mode=sys.argv[1] if len(sys.argv)>1 else '--all'
     if mode not in ('--all','--subtitles-only','--conversion-only'):
         raise SystemExit('Mode de traitement invalide')
+    idle_until=None
     while time.monotonic()<deadline:
-        if mode!='--subtitles-only' and main():continue
-        if mode!='--conversion-only' and subtitle_main():continue
+        if mode!='--subtitles-only' and main():
+            idle_until=None
+            continue
+        if mode!='--conversion-only' and subtitle_main():
+            idle_until=None
+            continue
+        # A short bounded grace period catches an upload/approval arriving just
+        # as the queue empties; it does not hold a media lease or cancel jobs.
+        if mode!='--subtitles-only':
+            if idle_until is None:idle_until=time.monotonic()+60
+            if time.monotonic()<idle_until:
+                time.sleep(min(15,idle_until-time.monotonic()))
+                continue
         continuation=False
         break
     output=os.environ.get('GITHUB_OUTPUT')
