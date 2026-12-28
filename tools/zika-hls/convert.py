@@ -149,7 +149,7 @@ def pack(folder,canonical,job):
 
 def main():
     data=request('claim','POST',{});job=data.get('job')
-    if not job:print('Aucune conversion en attente.');return False
+    if not job:print('Aucune conversion en attente.',flush=True);return False
     path=job['jobId']+'/'
     report=make_reporter(path)
     try:
@@ -165,9 +165,12 @@ def main():
             return True
     except Exception as e:
         msg=str(e) if isinstance(e,(RuntimeError,ValueError)) else 'Encodage ou publication interrompu.'
-        try:request(path+'fail','POST',{'error':msg})
-        except Exception:pass
-        print(msg,file=sys.stderr);sys.exit(1)
+        # Continue with other queued media only after the current claim was released.
+        request(path+'fail','POST',{'error':msg})
+        print(msg,file=sys.stderr,flush=True);return True
 if __name__=='__main__':
-    for _ in range(6):
+    # Drain the existing queue, rather than relying on delayed GitHub cron events.
+    # Leave headroom for the workflow's 180-minute hard timeout.
+    deadline=time.monotonic()+120*60
+    while time.monotonic()<deadline:
         if not main():break
