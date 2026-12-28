@@ -1,6 +1,12 @@
 name: ZikaTV - Conversion HLS
 on:
   workflow_dispatch:
+    inputs:
+      retry_count:
+        description: 'Tentative de reprise de l’exécuteur (automatique)'
+        type: number
+        default: 0
+        required: false
   push:
     branches: [main]
     paths:
@@ -29,7 +35,7 @@ jobs:
         run: python3 tools/zika-hls/convert.py
   continuation:
     needs: conversion
-    if: ${{ needs.conversion.outputs.continue == 'true' }}
+    if: ${{ always() && !cancelled() && (needs.conversion.outputs.continue == 'true' || (needs.conversion.result == 'failure' && (inputs.retry_count || 0) < 2)) }}
     runs-on: ubuntu-latest
     permissions:
       actions: write
@@ -37,4 +43,13 @@ jobs:
       - name: Relancer un lot sans attendre le cron
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run zika-hls.yml --repo "${{ github.repository }}" --ref main
+          NEED_MORE: ${{ needs.conversion.outputs.continue }}
+          RETRY_COUNT: ${{ inputs.retry_count || 0 }}
+        run: |
+          if [ "$NEED_MORE" = "true" ]; then
+            next=0
+          else
+            next=$((RETRY_COUNT + 1))
+            sleep 60
+          fi
+          gh workflow run zika-hls.yml --repo "$GITHUB_REPOSITORY" --ref main -f retry_count="$next"
