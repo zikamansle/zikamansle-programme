@@ -12,6 +12,9 @@ on:
     paths:
       - '.github/workflows/zika-hls.yml'
       - 'tools/zika-hls/convert.py'
+      - 'tools/zika-hls/trigger.txt'
+  repository_dispatch:
+    types: [zikatv-hls-upload]
   schedule:
     - cron: '2-57/5 * * * *'
 permissions:
