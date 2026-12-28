@@ -1,3 +1,4 @@
 ZikaTV HLS queue wake-up. Updated only by the automated recovery monitor when necessary.
 Wake-up: cartouche vœux 2027 3a89c14d-88ab-4180-bab4-6dad85208f26
 Wake-up: remplacement cartouche voeux 2027 c0f69b31-523a-4a40-9d31-60f0893ff8b4
+Wake-up: reprise HLS job 5701ed67-13f0-4254-8da8-05b8a99c41b4
