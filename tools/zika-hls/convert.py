@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ZikaTV isolated hosted runner. Media stays in temporary disk; no artifacts or logs of content."""
-import os, sys, json, math, struct, hashlib, subprocess, tempfile, pathlib, urllib.request, urllib.parse, shutil
+import os, sys, json, math, struct, hashlib, subprocess, tempfile, pathlib, urllib.request, urllib.parse, shutil, time
 BASE='https://zikamansle-tv-hls-preview.zikamansle.workers.dev/_conversion/'
 AUD='zikatv-hls-conversion'
 
@@ -8,15 +8,20 @@ def token():
     url=os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&audience='+urllib.parse.quote(AUD)
     req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
     with urllib.request.urlopen(req,timeout=20) as r:return json.load(r)['value']
-def request(path,method='GET',data=None,download=None):
+def request(path,method='GET',data=None,download=None,on_bytes=None):
     headers={'Authorization':'Bearer '+token(),'User-Agent':'ZikaTV-HLS-Converter/1.0 (+https://tv.zikamansle.fr/)'}
     if isinstance(data,dict):data=json.dumps(data,separators=(',',':')).encode();headers['Content-Type']='application/json'
     elif data is not None:headers['Content-Type']='application/octet-stream'
     req=urllib.request.Request(BASE+path,data=data,headers=headers,method=method)
     try:
-        with urllib.request.urlopen(req,timeout=180) as r:
+        with urllib.request.urlopen(req,timeout=15 if path.endswith('/progress') else 180) as r:
             if download:
-                with open(download,'wb') as f:shutil.copyfileobj(r,f,1024*1024)
+                with open(download,'wb') as f:
+                    if on_bytes is None:shutil.copyfileobj(r,f,1024*1024)
+                    else:
+                        count=0
+                        while chunk:=r.read(1024*1024):
+                            f.write(chunk);count+=len(chunk);on_bytes(count)
                 return None
             return json.load(r)
     except urllib.error.HTTPError as e:
@@ -27,6 +32,30 @@ def request(path,method='GET',data=None,download=None):
 
 def run(cmd):
     subprocess.run(cmd,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+def make_reporter(path):
+    last_phase=None;last_stamp=-100;last_value=None
+    def report(phase,percent=None,force=False):
+        nonlocal last_phase,last_stamp,last_value
+        now=time.monotonic()
+        if percent is not None:percent=max(0,min(100,int(percent)))
+        if not force and phase==last_phase and now-last_stamp<15:return
+        last_phase,last_stamp,last_value=phase,now,percent
+        try:request(path+'progress','POST',{'phase':phase,'progress':percent})
+        except Exception:pass  # Telemetry must never interrupt a valid conversion.
+    return report
+
+def run_progress(cmd,duration,report):
+    report('encoding',0,True)
+    with subprocess.Popen([cmd[0],'-progress','pipe:1','-nostats',*cmd[1:]],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,bufsize=1) as proc:
+        for line in proc.stdout:
+            key,sep,value=line.strip().partition('=')
+            if sep and key=='out_time_us':
+                try:report('encoding',min(99,max(0,int(int(value)/1000000/duration*100))))
+                except (ValueError,ZeroDivisionError):pass
+        code=proc.wait()
+        if code:raise subprocess.CalledProcessError(code,cmd)
+    report('encoding',100,True)
+
 def probe(path):
     return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-show_data','-of','json',str(path)]))
 def boxes(b,start=0,end=None):
@@ -78,7 +107,7 @@ def analyze(b):
     if set(out)!={1,2} or not mdat:raise ValueError('Segment audio/vidéo incomplet')
     return out
 
-def normalize(source,folder,canonical,job):
+def normalize(source,folder,canonical,job,report):
     p=probe(source);streams=p['streams'];v=next(s for s in streams if s['codec_type']=='video');audio=any(s['codec_type']=='audio' for s in streams)
     raw=max(float(p['format']['duration']),float(v.get('duration') or 0));blocks=math.ceil(raw/.32);duration=blocks*.32
     if duration<.32 or duration>4*3600:raise ValueError('Durée du média non prise en charge')
@@ -88,7 +117,8 @@ def normalize(source,folder,canonical,job):
     if not audio:inp+=['-f','lavfi','-i','anullsrc=r=48000:cl=stereo']
     vf='fps=25:start_time=0,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,tpad=stop_mode=clone:stop=-1,trim=end_frame='+str(blocks*8)+',settb=1/25,setpts=N,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709'
     af=('loudnorm=I=-28:TP=-2:LRA=11,' if audio else '')+'aresample=48000,apad,atrim=end_sample='+str(blocks*15360-1024)+',asettb=1/48000,asetpts=N'
-    run(['ffmpeg','-hide_banner','-v','error','-y',*inp,'-map','0:v:0',*audio_map,'-vf',vf,'-af',af,'-c:v','libx264','-preset','veryfast','-profile:v','main','-level:v','3.1','-pix_fmt','yuv420p','-g','96','-keyint_min','96','-sc_threshold','0','-bf','0','-refs','1','-b:v',f'{rate}k','-maxrate','5000k','-bufsize','10000k','-video_track_timescale','12800','-c:a','aac','-ar','48000','-ac','2','-b:a','128k','-f','hls','-hls_time','3.84','-hls_segment_type','fmp4','-hls_playlist_type','vod','-hls_fmp4_init_filename','init.mp4','-hls_segment_filename',str(folder/'s%06d.m4s'),str(folder/'index.m3u8')])
+    run_progress(['ffmpeg','-hide_banner','-v','error','-y',*inp,'-map','0:v:0',*audio_map,'-vf',vf,'-af',af,'-c:v','libx264','-preset','veryfast','-profile:v','main','-level:v','3.1','-pix_fmt','yuv420p','-g','96','-keyint_min','96','-sc_threshold','0','-bf','0','-refs','1','-b:v',f'{rate}k','-maxrate','5000k','-bufsize','10000k','-video_track_timescale','12800','-c:a','aac','-ar','48000','-ac','2','-b:a','128k','-f','hls','-hls_time','3.84','-hls_segment_type','fmp4','-hls_playlist_type','vod','-hls_fmp4_init_filename','init.mp4','-hls_segment_filename',str(folder/'s%06d.m4s'),str(folder/'index.m3u8')],duration,report)
+    report('validation',None,True)
     def sig(p):return [(s['codec_name'],s.get('codec_tag_string'),s.get('time_base'),s.get('extradata'),s.get('width'),s.get('height'),s.get('sample_rate'),s.get('channels')) for s in probe(p)['streams']]
     if sig(folder/'init.mp4')!=sig(canonical):raise ValueError('Profil audio/vidéo incompatible avec le flux continu')
     return pack(folder,canonical,job)
@@ -121,11 +151,12 @@ def main():
     data=request('claim','POST',{});job=data.get('job')
     if not job:print('Aucune conversion en attente.');return False
     path=job['jobId']+'/'
+    report=make_reporter(path)
     try:
         with tempfile.TemporaryDirectory(prefix='zika-hls-') as name:
-            folder=pathlib.Path(name);source=folder/'source.mp4';canonical=folder/'canonical.mp4';request(path+'source',download=source);request(path+'init',download=canonical)
+            folder=pathlib.Path(name);source=folder/'source.mp4';canonical=folder/'canonical.mp4';report('download',0,True);request(path+'source',download=source,on_bytes=lambda n:report('download',100*n/job['size']));report('download',100,True);request(path+'init',download=canonical)
             if source.stat().st_size!=job['size']:raise ValueError('Téléchargement source incomplet')
-            packed,clip,offsets=normalize(source,folder,canonical,job);request(path+'begin','POST',{'size':packed.stat().st_size})
+            packed,clip,offsets=normalize(source,folder,canonical,job,report);request(path+'begin','POST',{'size':packed.stat().st_size})
             with packed.open('rb') as f:
                 n=0
                 while chunk:=f.read(8*1024*1024):
