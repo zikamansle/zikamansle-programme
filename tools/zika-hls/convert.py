@@ -212,7 +212,7 @@ def main():
         stop.set();thread.join(timeout=2)
 
 def subtitle_main():
-    data=request('subtitles/claim','POST',{});job=data.get('job')
+    data=request('subtitles/claim','POST',{'supportsIntertitles':True});job=data.get('job')
     if not job:return False
     path='subtitles/'+urllib.parse.quote(job['id'],safe='')+'/'
     stop=threading.Event()
@@ -224,19 +224,25 @@ def subtitle_main():
     try:
         # Dependencies and model weights are installed only upon explicit generation request.
         # Jobs remain isolated on the existing hosted runner and no paid API is called.
-        envroot=pathlib.Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/'zikatv-subtitle-venv'
+        ocr=job.get('mode')=='intertitles'
+        envroot=pathlib.Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/('zikatv-intertitles-venv' if ocr else 'zikatv-subtitle-venv')
         python=envroot/'bin'/'python'
         if not python.exists():subprocess.run([sys.executable,'-m','venv',str(envroot)],check=True,timeout=120)
         marker=envroot/'subtitle-dependencies-v1'
         if not marker.exists():
-            subprocess.run([str(python),'-m','pip','install','--disable-pip-version-check','--quiet','faster-whisper>=1.1,<2','argostranslate>=1.9.6,<2'],check=True,timeout=1200)
+            packages=['numpy>=1.26,<3','Pillow>=10,<14','argostranslate>=1.9.6,<2'] if ocr else ['faster-whisper>=1.1,<2','argostranslate>=1.9.6,<2']
+            subprocess.run([str(python),'-m','pip','install','--disable-pip-version-check','--quiet',*packages],check=True,timeout=1200)
             marker.touch()
+        if ocr:
+            if not shutil.which('tesseract'):
+                subprocess.run(['sudo','apt-get','update','-qq'],check=True,timeout=300)
+                subprocess.run(['sudo','apt-get','install','-y','tesseract-ocr','tesseract-ocr-eng'],check=True,timeout=600)
         with tempfile.TemporaryDirectory(prefix='zika-subtitle-') as name:
             folder=pathlib.Path(name);source=folder/'source.mp4';result=folder/'captions.json'
             request(path+'source',download=source)
             if source.stat().st_size!=job['size']:raise ValueError('Téléchargement source incomplet')
             request(path+'progress','POST',{'progress':5})
-            command=[str(python),str(pathlib.Path(__file__).with_name('subtitle_text.py')),str(source),str(result)]
+            command=[str(python),str(pathlib.Path(__file__).with_name('subtitle_ocr.py' if ocr else 'subtitle_text.py')),str(source),str(result)]
             # Heartbeats continue throughout the bounded transcription job.
             last=0
             with subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True) as proc:
@@ -256,7 +262,7 @@ def subtitle_main():
                                     if value>=last+5:request(path+'progress','POST',{'progress':value});last=value
                                 except (ValueError,RetryableError):pass
                         if time.monotonic()>=deadline:raise RetryableError('Génération trop longue')
-                        if proc.wait(timeout=30):raise ValueError('Transcription ou traduction impossible')
+                        if proc.wait(timeout=30):raise ValueError('OCR ou traduction impossible' if ocr else 'Transcription ou traduction impossible')
                     finally:
                         if proc.poll() is None:proc.kill()
             request(path+'finish','POST',json.loads(result.read_text(encoding='utf-8')))
