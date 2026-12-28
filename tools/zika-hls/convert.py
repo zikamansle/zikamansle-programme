@@ -136,7 +136,7 @@ def analyze(b):
     if set(out)!={1,2} or not mdat:raise ValueError('Segment audio/vidéo incomplet')
     return out
 
-def normalize(source,folder,canonical,job,report):
+def normalize(source,folder,canonical,job,report,captions=None):
     p=probe(source);streams=p['streams'];v=next(s for s in streams if s['codec_type']=='video');audio=any(s['codec_type']=='audio' for s in streams)
     raw=max(float(p['format']['duration']),float(v.get('duration') or 0));blocks=math.ceil(raw/.32);duration=blocks*.32
     if duration<.32 or duration>4*3600:raise ValueError('Durée du média non prise en charge')
@@ -145,6 +145,10 @@ def normalize(source,folder,canonical,job,report):
     inp=['-i',str(source)];audio_map=['-map','0:a:0'] if audio else ['-map','1:a:0']
     if not audio:inp+=['-f','lavfi','-i','anullsrc=r=48000:cl=stereo']
     vf='fps=25:start_time=0,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,tpad=stop_mode=clone:stop=-1,trim=end_frame='+str(blocks*8)+',settb=1/25,setpts=N,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709'
+    if captions:
+        from subtitle_text import ass
+        captions_file=folder/'captions.ass';ass(captions_file,captions)
+        vf+=',ass='+str(captions_file)
     af=('loudnorm=I=-28:TP=-2:LRA=11,' if audio else '')+'aresample=48000,apad,atrim=end_sample='+str(blocks*15360-1024)+',asettb=1/48000,asetpts=N'
     run_progress(['ffmpeg','-hide_banner','-v','error','-y',*inp,'-map','0:v:0',*audio_map,'-vf',vf,'-af',af,'-c:v','libx264','-preset','veryfast','-profile:v','main','-level:v','3.1','-pix_fmt','yuv420p','-g','96','-keyint_min','96','-sc_threshold','0','-bf','0','-refs','1','-b:v',f'{rate}k','-maxrate','5000k','-bufsize','10000k','-video_track_timescale','12800','-c:a','aac','-ar','48000','-ac','2','-b:a','128k','-f','hls','-hls_time','3.84','-hls_segment_type','fmp4','-hls_playlist_type','vod','-hls_fmp4_init_filename','init.mp4','-hls_segment_filename',str(folder/'s%06d.m4s'),str(folder/'index.m3u8')],duration,report)
     report('validation',None,True)
@@ -190,7 +194,8 @@ def main():
         with tempfile.TemporaryDirectory(prefix='zika-hls-') as name:
             folder=pathlib.Path(name);source=folder/'source.mp4';canonical=folder/'canonical.mp4';report('download',0,True);request(path+'source',download=source,on_bytes=lambda n:report('download',100*n/job['size']));report('download',100,True);request(path+'init',download=canonical)
             if source.stat().st_size!=job['size']:raise ValueError('Téléchargement source incomplet')
-            packed,clip,offsets=normalize(source,folder,canonical,job,report);request(path+'begin','POST',{'size':packed.stat().st_size})
+            captions=request(path+'captions') if job.get('subtitle') else None
+            packed,clip,offsets=normalize(source,folder,canonical,job,report,captions);request(path+'begin','POST',{'size':packed.stat().st_size})
             with packed.open('rb') as f:
                 n=0
                 while chunk:=f.read(8*1024*1024):
@@ -205,6 +210,65 @@ def main():
         print(('Nouvel essai automatique : ' if result.get('retry') else 'Échec explicite : ')+msg,file=sys.stderr,flush=True);return True
     finally:
         stop.set();thread.join(timeout=2)
+
+def subtitle_main():
+    data=request('subtitles/claim','POST',{});job=data.get('job')
+    if not job:return False
+    path='subtitles/'+urllib.parse.quote(job['id'],safe='')+'/'
+    stop=threading.Event()
+    def beat():
+        while not stop.wait(45):
+            try:request(path+'progress','POST',{})
+            except Exception:pass
+    thread=threading.Thread(target=beat,daemon=True);thread.start()
+    try:
+        # Dependencies and model weights are installed only upon explicit generation request.
+        # Jobs remain isolated on the existing hosted runner and no paid API is called.
+        envroot=pathlib.Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/'zikatv-subtitle-venv'
+        python=envroot/'bin'/'python'
+        if not python.exists():subprocess.run([sys.executable,'-m','venv',str(envroot)],check=True,timeout=120)
+        marker=envroot/'subtitle-dependencies-v1'
+        if not marker.exists():
+            subprocess.run([str(python),'-m','pip','install','--disable-pip-version-check','--quiet','faster-whisper>=1.1,<2','argostranslate>=1.9.6,<2'],check=True,timeout=1200)
+            marker.touch()
+        with tempfile.TemporaryDirectory(prefix='zika-subtitle-') as name:
+            folder=pathlib.Path(name);source=folder/'source.mp4';result=folder/'captions.json'
+            request(path+'source',download=source)
+            if source.stat().st_size!=job['size']:raise ValueError('Téléchargement source incomplet')
+            request(path+'progress','POST',{'progress':5})
+            command=[str(python),str(pathlib.Path(__file__).with_name('subtitle_text.py')),str(source),str(result)]
+            # Heartbeats continue throughout the bounded transcription job.
+            last=0
+            with subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True) as proc:
+                deadline=time.monotonic()+150*60
+                with selectors.DefaultSelector() as sel:
+                    sel.register(proc.stdout,selectors.EVENT_READ)
+                    try:
+                        while time.monotonic()<deadline:
+                            if not sel.select(timeout=10):
+                                if proc.poll() is not None:break
+                                continue
+                            line=proc.stdout.readline()
+                            if not line:break
+                            if line.startswith('PROGRESS '):
+                                try:
+                                    value=int(line.split()[1])
+                                    if value>=last+5:request(path+'progress','POST',{'progress':value});last=value
+                                except (ValueError,RetryableError):pass
+                        if time.monotonic()>=deadline:raise RetryableError('Génération trop longue')
+                        if proc.wait(timeout=30):raise ValueError('Transcription ou traduction impossible')
+                    finally:
+                        if proc.poll() is None:proc.kill()
+            request(path+'finish','POST',json.loads(result.read_text(encoding='utf-8')))
+        print('Sous-titres français générés. En attente de validation en régie.',flush=True)
+    except Exception as e:
+        retry=isinstance(e,(RetryableError,TimeoutError,ConnectionError,subprocess.TimeoutExpired,OSError,subprocess.CalledProcessError))
+        request(path+'fail','POST',{'error':str(e)[:250] if isinstance(e,(RuntimeError,ValueError)) else 'Installation ou génération interrompue','retryable':retry})
+        print('Sous-titrage interrompu ; état enregistré.',flush=True)
+    finally:
+        stop.set();thread.join(timeout=2)
+    return True
+
 if __name__=='__main__':
     # Stop accepting new work before the hard runner timeout; explicitly dispatch
     # another batch if the queue was not drained. Do not rely on cron for handoff.
@@ -212,6 +276,7 @@ if __name__=='__main__':
     continuation=True
     while time.monotonic()<deadline:
         if not main():
+            if subtitle_main():continue
             continuation=False
             break
     output=os.environ.get('GITHUB_OUTPUT')
