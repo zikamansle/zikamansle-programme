@@ -17,10 +17,24 @@ concurrency:
 jobs:
   conversion:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 330
+    outputs:
+      continue: ${{ steps.convert.outputs.continue }}
     steps:
       - uses: actions/checkout@v4
       - name: Install FFmpeg if unavailable
         run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
       - name: Convertir les médias en attente
+        id: convert
         run: python3 tools/zika-hls/convert.py
+  continuation:
+    needs: conversion
+    if: ${{ needs.conversion.outputs.continue == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Relancer un lot sans attendre le cron
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run zika-hls.yml --repo "${{ github.repository }}" --ref main
