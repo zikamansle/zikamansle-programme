@@ -280,11 +280,14 @@ if __name__=='__main__':
     # another batch if the queue was not drained. Do not rely on cron for handoff.
     deadline=time.monotonic()+180*60
     continuation=True
+    mode=sys.argv[1] if len(sys.argv)>1 else '--all'
+    if mode not in ('--all','--subtitles-only','--conversion-only'):
+        raise SystemExit('Mode de traitement invalide')
     while time.monotonic()<deadline:
-        if not main():
-            if subtitle_main():continue
-            continuation=False
-            break
+        if mode!='--subtitles-only' and main():continue
+        if mode!='--conversion-only' and subtitle_main():continue
+        continuation=False
+        break
     output=os.environ.get('GITHUB_OUTPUT')
     if output:
         with open(output,'a') as f:f.write('continue='+str(continuation).lower()+'\n')

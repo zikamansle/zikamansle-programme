@@ -17,11 +17,11 @@ on:
 permissions:
   contents: read
   id-token: write
-concurrency:
-  group: zika-hls-conversion
-  cancel-in-progress: false
 jobs:
   conversion:
+    concurrency:
+      group: zika-hls-conversion
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 330
     outputs:
@@ -29,10 +29,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install FFmpeg if unavailable
-        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+        timeout-minutes: 8
+        run: command -v ffmpeg >/dev/null || (sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq && sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y ffmpeg)
       - name: Convertir les médias en attente
         id: convert
-        run: python3 tools/zika-hls/convert.py
+        run: python3 tools/zika-hls/convert.py --conversion-only
+  subtitles:
+    concurrency:
+      group: zika-hls-subtitles
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify FFmpeg
+        timeout-minutes: 8
+        run: command -v ffmpeg >/dev/null || (sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq && sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y ffmpeg)
+      - name: Traduire les films en attente
+        run: python3 tools/zika-hls/convert.py --subtitles-only
   continuation:
     needs: conversion
     if: ${{ always() && !cancelled() && (needs.conversion.outputs.continue == 'true' || (needs.conversion.result == 'failure' && (inputs.retry_count || 0) < 2)) }}
