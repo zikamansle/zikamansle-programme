@@ -86,8 +86,8 @@ def normalize(source,folder,canonical,job):
     if rate<250:raise ValueError('Source trop petite pour normalisation sans surstockage')
     inp=['-i',str(source)];audio_map=['-map','0:a:0'] if audio else ['-map','1:a:0']
     if not audio:inp+=['-f','lavfi','-i','anullsrc=r=48000:cl=stereo']
-    vf='fps=25:start_time=0,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,tpad=stop_mode=clone:stop=-1,trim=end_frame='+str(blocks*8)+',setpts=N/25/TB,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709'
-    af=('loudnorm=I=-28:TP=-2:LRA=11,' if audio else '')+'aresample=48000,apad,atrim=end_sample='+str(blocks*15360-1024)+',asetpts=N/SR/TB'
+    vf='fps=25:start_time=0,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,tpad=stop_mode=clone:stop=-1,trim=end_frame='+str(blocks*8)+',settb=1/25,setpts=N,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709'
+    af=('loudnorm=I=-28:TP=-2:LRA=11,' if audio else '')+'aresample=48000,apad,atrim=end_sample='+str(blocks*15360-1024)+',asettb=1/48000,asetpts=N'
     run(['ffmpeg','-hide_banner','-v','error','-y',*inp,'-map','0:v:0',*audio_map,'-vf',vf,'-af',af,'-c:v','libx264','-preset','veryfast','-profile:v','main','-level:v','3.1','-pix_fmt','yuv420p','-g','96','-keyint_min','96','-sc_threshold','0','-bf','0','-refs','1','-b:v',f'{rate}k','-maxrate','5000k','-bufsize','10000k','-video_track_timescale','12800','-c:a','aac','-ar','48000','-ac','2','-b:a','128k','-f','hls','-hls_time','3.84','-hls_segment_type','fmp4','-hls_playlist_type','vod','-hls_fmp4_init_filename','init.mp4','-hls_segment_filename',str(folder/'s%06d.m4s'),str(folder/'index.m3u8')])
     def sig(p):return [(s['codec_name'],s.get('codec_tag_string'),s.get('time_base'),s.get('extradata'),s.get('width'),s.get('height'),s.get('sample_rate'),s.get('channels')) for s in probe(p)['streams']]
     if sig(folder/'init.mp4')!=sig(canonical):raise ValueError('Profil audio/vidéo incompatible avec le flux continu')
@@ -105,7 +105,7 @@ def pack(folder,canonical,job):
         if not files:raise ValueError('Aucun fragment HLS')
         for f in files:
             b=f.read_bytes();parts=analyze(b);(v,vd),(a,ad)=parts[1],parts[2]
-            if v!=vt or a!=at or not vd or vd%512 or ad%1024 or vd>51200:raise ValueError('Chronologie audio/vidéo non continue')
+            if v!=vt or a!=at or not vd or vd%512 or ad%1024 or vd>51200:raise ValueError(f'Chronologie audio/vidéo non continue ({f.name}: vidéo {v}/{vt}+{vd}, audio {a}/{at}+{ad})')
             if len(bundle)+len(b)>8*1024*1024:flush()
             segments.append({'file':f'b{index:05d}.bin','offset':len(bundle),'length':len(b),'duration':vd/12800,'video':vt,'audio':at,'audioTicks':ad});bundle.extend(b);vt+=vd;at+=ad
         flush()
