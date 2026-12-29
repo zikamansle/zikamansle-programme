@@ -141,7 +141,13 @@ def normalize(source,folder,canonical,job,report,captions=None):
     raw=max(float(p['format']['duration']),float(v.get('duration') or 0));blocks=math.ceil(raw/.32);duration=blocks*.32
     if duration<.32 or duration>4*3600:raise ValueError('Durée du média non prise en charge')
     rate=min(2200,int(job['size']*8*.88/duration/1000)-128)
-    if rate<250:raise ValueError('Source trop petite pour normalisation sans surstockage')
+    compact=rate<250
+    audio_rate=128
+    if compact:
+        budget=int(job['size']*8*.85/duration/1000)-6
+        audio_rate=80 if budget>=270 else 64 if budget>=190 else 48
+        rate=budget-audio_rate
+        if rate<65:raise ValueError(f'Débit source insuffisant pour un rendu lisible ({rate} kb/s vidéo disponibles, durée {duration:.2f}s)')
     inp=['-i',str(source)];audio_map=['-map','0:a:0'] if audio else ['-map','1:a:0']
     if not audio:inp+=['-f','lavfi','-i','anullsrc=r=48000:cl=stereo']
     vf='fps=25:start_time=0,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,tpad=stop_mode=clone:stop=-1,trim=end_frame='+str(blocks*8)+',settb=1/25,setpts=N,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709'
@@ -150,7 +156,8 @@ def normalize(source,folder,canonical,job,report,captions=None):
         captions_file=folder/'captions.ass';ass(captions_file,captions)
         vf+=',ass='+str(captions_file)
     af=('loudnorm=I=-28:TP=-2:LRA=11,' if audio else '')+'aresample=48000,apad,atrim=end_sample='+str(blocks*15360-1024)+',asettb=1/48000,asetpts=N'
-    run_progress(['ffmpeg','-hide_banner','-v','error','-y',*inp,'-map','0:v:0',*audio_map,'-vf',vf,'-af',af,'-c:v','libx264','-preset','veryfast','-profile:v','main','-level:v','3.1','-pix_fmt','yuv420p','-g','96','-keyint_min','96','-sc_threshold','0','-bf','0','-refs','1','-b:v',f'{rate}k','-maxrate','5000k','-bufsize','10000k','-video_track_timescale','12800','-c:a','aac','-ar','48000','-ac','2','-b:a','128k','-f','hls','-hls_time','3.84','-hls_segment_type','fmp4','-hls_playlist_type','vod','-hls_fmp4_init_filename','init.mp4','-hls_segment_filename',str(folder/'s%06d.m4s'),str(folder/'index.m3u8')],duration,report)
+    encode=['ffmpeg','-hide_banner','-v','error','-y',*inp,'-map','0:v:0',*audio_map,'-vf',vf,'-af',af,'-c:v','libx264','-preset','veryfast','-profile:v','main','-level:v','3.1','-pix_fmt','yuv420p','-g','96','-keyint_min','96','-sc_threshold','0','-bf','0','-refs','1','-b:v',f'{rate}k','-maxrate','5000k','-bufsize','10000k','-video_track_timescale','12800','-c:a','aac','-ar','48000','-ac','2','-b:a',f'{audio_rate}k','-f','hls','-hls_time','3.84','-hls_segment_type','fmp4','-hls_playlist_type','vod','-hls_fmp4_init_filename','init.mp4','-hls_segment_filename',str(folder/'s%06d.m4s'),str(folder/'index.m3u8')]
+    run_progress(encode,duration,report)
     report('validation',None,True)
     def sig(p):return [(s['codec_name'],s.get('codec_tag_string'),s.get('time_base'),s.get('extradata'),s.get('width'),s.get('height'),s.get('sample_rate'),s.get('channels')) for s in probe(p)['streams']]
     if sig(folder/'init.mp4')!=sig(canonical):raise ValueError('Profil audio/vidéo incompatible avec le flux continu')
