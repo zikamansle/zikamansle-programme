@@ -24,8 +24,8 @@ export function tonight(c,now,offset=0){
 }
 export async function cineRoute(env,path){
  const key=path.slice(base.length);
- const poster=key.match(/^(Pere-Noel|Charade|The-Kid|Le-Banni|Sita)\.webp$/);
- if(poster){const o=await env.VIDEOS.get(base.slice(1)+poster[1]+'.html');if(!o)return new Response(null,{status:404});const match=(await o.text()).match(/\.photo\{[^}]*?url\((?:["'])?data:image\/webp;base64,([A-Za-z0-9+/=]+)(?:["'])?\)/);if(!match)return new Response(null,{status:404});return new Response(Uint8Array.from(atob(match[1]),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/webp','Cache-Control':'public,max-age=86400','X-Content-Type-Options':'nosniff'}})}
+ const poster=key.match(/^(Pere-Noel|Charade|The-Kid|Le-Banni|Sita)\.(?:webp|poster)$/);
+ if(poster){const o=await env.VIDEOS.get(base.slice(1)+poster[1]+'.html');if(!o)return new Response(null,{status:404});const match=(await o.text()).match(/\.photo\{[^}]*?url\((?:["'])?data:image\/(webp|jpeg);base64,([A-Za-z0-9+/=]+)(?:["'])?\)/);if(!match)return new Response(null,{status:404});return new Response(Uint8Array.from(atob(match[2]),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/'+match[1],'Cache-Control':'public,max-age=86400','X-Content-Type-Options':'nosniff'}})}
  if(key==='soir'){const now=Date.now(),cfg=(await getUniform(env))?.cfg;return Response.json({now,show:tonight(cfg,now),upcoming:[1,2,3].map(d=>tonight(cfg,now,d)).filter(Boolean)},{headers:{'Cache-Control':'no-store'}})}
  if(!/^(Pere-Noel|Charade|The-Kid|Le-Banni|Sita)\.html$/.test(key))return new Response(null,{status:404});
  const o=await env.VIDEOS.get(path.slice(1));if(!o)return new Response(null,{status:404});
@@ -43,7 +43,7 @@ function client(){
  const poster=document.createElement('img');poster.alt='';poster.decoding='async';card.append(brand,details,poster);strip.append(card);
  let data=null,received=0,last=-Infinity,active=null,shownAt=0,seq=0,cursor=0;
  const lastByKey=new Map(),assets=new Map();const key=s=>s.film+'@'+s.start;
- function preload(s){if(!films[s.film]||assets.has(s.film))return;const img=new Image();img.decoding='async';const state={img,ready:false};assets.set(s.film,state);img.onload=()=>state.ready=true;img.onerror=()=>{assets.delete(s.film)};img.src='/antenne/cine-v2/'+s.film+'.webp';}
+ function preload(s){if(!films[s.film]||assets.has(s.film))return;const img=new Image();img.decoding='async';const state={img,ready:false};assets.set(s.film,state);img.onload=()=>state.ready=true;img.onerror=()=>{assets.delete(s.film)};img.src='/antenne/cine-v2/'+s.film+'.poster';}
  async function sync(){const n=++seq;try{const r=await fetch('/antenne/cine-v2/soir',{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(seq===n&&Number.isFinite(d.now)){data=d;received=performance.now();[d.show,...(d.upcoming||[])].filter(Boolean).forEach(preload)}}catch{}}
  function stop(){if(!active)return;card.hidden=true;strip.classList.remove('cine-on');active=null}
  function tick(){
