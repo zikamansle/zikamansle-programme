@@ -1,0 +1,95 @@
+name: ZikaTV - Transfert des quiz
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Identifiant de la génération"
+        required: true
+        default: "53233691055"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: zikatv-quiz-transfert
+  cancel-in-progress: false
+
+jobs:
+  transfert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Recuperer le premier lot
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id }}
+          name: zikatv-quiz-lot-1
+          path: exports
+
+      - name: Tester le transfert
+        env:
+          ZIKATV_UPLOAD_TOKEN: ${{ secrets.ZIKATV_UPLOAD_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+          from pathlib import Path
+
+          base = "https://tv.zikamansle.fr/api/admin/"
+          token = os.environ["ZIKATV_UPLOAD_TOKEN"]
+          chunk = 32 * 1024 * 1024
+
+          def api(route, method, data, headers=None):
+              h = {
+                  "Authorization": "Bearer " + token,
+                  "Content-Type": "application/json"
+              }
+              h.update(headers or {})
+              if isinstance(data, dict):
+                  data = json.dumps(data).encode()
+              req = urllib.request.Request(
+                  base + route, data=data,
+                  headers=h, method=method
+              )
+              with urllib.request.urlopen(req, timeout=180) as r:
+                  return json.load(r)
+
+          files = sorted(Path("exports").rglob("*.mp4"))
+          if not files:
+              raise RuntimeError("Aucune video disponible")
+
+          f = files[0]
+          print("Test :", f.name, flush=True)
+
+          s = api("start", "POST", {
+              "name": f.name,
+              "size": f.stat().st_size
+          })
+
+          parts = []
+          with f.open("rb") as stream:
+              n = 1
+              while True:
+                  data = stream.read(chunk)
+                  if not data:
+                      break
+                  result = api("part", "PUT", data, {
+                      "Content-Type": "application/octet-stream",
+                      "X-Upload-Session": s["session"],
+                      "X-Part-Number": str(n)
+                  })
+                  parts.append(result["part"])
+                  print("Morceau", n, "transfere", flush=True)
+                  n += 1
+
+          result = api("complete", "POST", {
+              "session": s["session"],
+              "parts": parts
+          })
+          print("Resultat :", result)
+          PY
