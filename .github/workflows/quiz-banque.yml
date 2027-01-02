@@ -1,0 +1,29 @@
+name: ZikaTV - Banque de quiz
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zikatv-quiz-banque
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer les dépendances
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg g++
+          python -m pip install Pillow
+      - name: Vérifier la banque
+        run: python quiz/jour.py --banque --test
+      - name: Générer la banque
+        run: python quiz/jour.py --banque
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zikatv-quiz-banque
+          path: quiz/exports/*.mp4
+          if-no-files-found: error
+          retention-days: 7
