@@ -28,3 +28,9 @@ Nord Charente|Que surmonte le clocher de Courcôme ?|Un porche|Une tour|Une coup
 Mansle|À Mansle, qu’est-ce qu’un plantier ?|Un vivier|Une vigne|Un puits|B|C’est un plant de vigne. Le sentier|des Beaux Peux en traverse plusieurs.
 Charente|Où est né François Ier ?|Angoulême|Poitiers|Cognac|C|Il y est né en 1494.|À 20 ans, il devient roi de France.
 Nord Charente|Quelle tour peut-on voir à Saveilles ?|La Prison|La Lanterne|La Chaîne|A|La tour de la prison du château|possède encore ses canonnières.
+Nord Charente|Combien pèse la table de la Grosse Pérotte ?|20 tonnes|100 tonnes|60 tonnes|B|Cette dalle monumentale couvrait|une chambre funéraire à Fontenille.
+Nord Charente|Quelle curiosité fermait la Jacquille ?|Une porte en pierre|Une grille en fer|Un rideau de cuir|A|La porte pivotait sur des gonds.|Elle est conservée au musée d’Angoulême.
+Nord Charente|Combien de grands tumulus compte Tusson ?|Deux|Six|Quatre|C|Ces monuments funéraires figurent|parmi les plus grands d’Europe.
+Nord Charente|Où se trouve le dolmen de Magnez ?|Aigre|Courcôme|Bayers|B|Ce vestige néolithique témoigne|du passé ancien du Ruffécois.
+Nord Charente|Que sculptait-on dans le tumulus B ?|Une hache|Un cheval|Un soleil|A|Une gravure ancienne orne une dalle|de ce monument de la Boixe.
+Nord Charente|Pourquoi détruit-on un tumulus en 1840 ?|Pour un canal|Pour une gare|Pour une route|C|La Pierre du sacrifice a servi de carrière|pour la route entre Mansle et la Boixe.
