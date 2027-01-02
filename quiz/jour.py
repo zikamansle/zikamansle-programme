@@ -45,7 +45,7 @@ def render(day,start,n,check,out,bank=False,batch=None,batch_size=20):
      raise FileExistsError(dest)
     with sp.Popen(['./v'],stdout=sp.PIPE) as p:
      try:
-      sp.run('ffmpeg -nostdin -v error -f rawvideo -pix_fmt rgb24 -s 1920x1080 -r 25 -i - -i'.split()+[str(root/'bande.m4a')]+ '-c:a copy -vf scale=out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:v libx264 -threads 4 -crf 16 -preset fast -movflags faststart test.mp4'.split(),stdin=p.stdout,check=True)
+      sp.run('ffmpeg -nostdin -v error -f rawvideo -pix_fmt rgb24 -s 1920x1080 -r 25 -i - -i'.split()+[str(root/'bande.m4a')]+ '-c:a copy -vf scale=1280:720:out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:v libx264 -threads 4 -crf 19 -preset veryfast -movflags faststart test.mp4'.split(),stdin=p.stdout,check=True)
      finally:p.stdout.close()
      if p.wait():raise RuntimeError('Rendu incomplet')
     meta=json.loads(sp.check_output('ffprobe -v error -show_streams -of json test.mp4'.split()))['streams']
