@@ -155,7 +155,7 @@ Mansle|Quand naissent les Coqs Rouges ?|1923|1983|1953|A|Le club a plus d’un s
 Mansle|Quel pays inspire Sang Mêlé ?|Burkina Faso|Le Kenya|Le Maroc|A|L’association valorise les arts|et les traditions de ce pays.
 Mansle|Quelle danse propose Arabesk ?|L’orientale|La salsa|Le tango|A|L’association fait découvrir|les danses du monde oriental.
 Mansle|Quand naît Mansle Danse ?|1999|1979|1989|B|Nanette Lavaud a créé|cette école de danse.
-Mansle|Qui a fondé Mansle Danse ?|Marie Curie|Édith Piaf|Nanette Lavaud|C|Elle a aussi lancé un stage|international de danse.
+Mansle|Qui a fondé Mansle Danse ?|Marie Curie|Édith Piaf|N. Lavaud|C|Nanette Lavaud a fondé cette école.|Elle a aussi créé un stage de danse.
 Mansle|Combien de studios a Mansle Danse ?|Deux|Trois|Un|B|Ils sont répartis entre Mansle,|Ruffec et La Rochefoucauld.
 Mansle|Que signifie le A de FALM ?|Athlétisme|Art|Aventure|B|Le Foyer Art et Loisirs Manslois|propose de multiples activités.
 Mansle|Quand naît le club de pétanque ?|2006|1966|1986|C|Le club accueille les amateurs|et les compétiteurs.
@@ -185,7 +185,7 @@ Poitiers|Quand naît le Stade poitevin ?|2000|1950|1900|C|Ce club rassemble plus
 Poitiers|Quel sport pratique le PB86 ?|Le rugby|Le basket|Le volley|B|Le nombre 86 rappelle|le département de la Vienne.
 Poitiers|Quand naît le club de football ?|1941|1901|1921|C|Le Stade poitevin possède|une longue histoire sportive.
 Mansle|Que mêlent les balades en canoë ?|Cuisine|Théâtre|Sport et nature|C|Le club fait découvrir|la biodiversité en canoë.
-Mansle|Qui a donné leur nom aux Coqs Rouges ?|Jean Lanson|Paul Mairat|Marius Sauvage|C|Le stade de football porte|aujourd’hui son nom.
+Mansle|Qui a donné leur nom aux Coqs Rouges ?|Jean Lanson|Paul Mairat|M. Sauvage|C|Marius Sauvage a donné son nom|au stade de football de Mansle.
 Mansle|Quel métier exerçait Marius Sauvage ?|Boulanger|Cordonnier|Menuisier|B|Cet artisan manslois venait|du Bordelais.
 Mansle|Quel sport figura aux statuts du club ?|Le ski|Le tir|Le surf|B|Les Coqs Rouges proposaient aussi|des activités hors football.
 Mansle|Sur combien de sites joua le club ?|Six|Neuf|Trois|C|Champion, Moulin à Vent|et stade Marius Sauvage.
