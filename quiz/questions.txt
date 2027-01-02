@@ -62,3 +62,13 @@ Nord Charente|Où se trouve le site de la Grande Brousse ?|Aigre|Bayers|Londigny
 Nord Charente|Où se trouve la villa de l’Ouche Torse ?|Luxé|Ruffec|Tusson|A|Les fouilles ont confirmé le plan|de cette villa de l’époque antique.
 Nord Charente|Combien de tombes au Mas de Champ Redon ?|Deux|Trois|Cinq|B|À Luxé, trois sépultures remontent|au début de l’âge du Bronze.
 Nord Charente|Quel village abrite le site de la Brangerie ?|Mansle|Aunac|Villognon|C|Les fouilles y ont révélé un vaste|habitat de l’âge du Fer.
+Poitou|Quel animal est le baudet du Poitou ?|Un âne|Un bœuf|Un mouton|A|Cette race locale est protégée|par des programmes de sauvegarde.
+Poitou|Marans a donné son nom à quel animal ?|Une chèvre|Une poule|Une vache|B|Cette race fait partie du patrimoine|animal du Marais poitevin.
+Poitou|Quelle plante locale est préservée ?|Le cactus|Le palmier|L’angélique|C|Le conservatoire régional protège|aussi des variétés végétales.
+Poitou|Que protègent les digues du marais ?|Les terres|Les falaises|Les forêts|A|Les digues limitent les inondations|dans les marais desséchés.
+Poitou|Quelle céréale pousse au marais sec ?|Le riz|Le blé|Le seigle|B|Les marais desséchés sont réputés|pour la qualité de leurs blés.
+Poitou|Quel animal pêche dans le marais ?|Le lièvre|Le renard|La loutre|C|Les poissons font partie du menu|de la loutre d’Europe.
+Charente-Maritime|Quel estuaire borde Cordouan ?|La Gironde|La Loire|La Seine|A|Ce phare guide les navires|à l’entrée de l’estuaire.
+Charente-Maritime|Quelle est la hauteur de Cordouan ?|27 mètres|67 mètres|97 mètres|B|Sa tour monumentale s’élève|sur huit niveaux au-dessus de la mer.
+Charente-Maritime|Quand Cordouan rejoint-il l’UNESCO ?|1983|2001|2021|C|Le phare est inscrit sur la liste|du patrimoine mondial depuis 2021.
+Charente-Maritime|Qui a conçu le phare de Cordouan ?|Louis de Foix|Vauban|Gustave Eiffel|A|La construction a débuté en 1584|sous le règne d’Henri III.
