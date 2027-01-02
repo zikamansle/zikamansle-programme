@@ -1,215 +1,215 @@
 Mansle|Quel moulin éclairait les rues de Mansle ?|Verteuil|Beaudant|Bayers|B|Au début du XXe siècle, l’eau du moulin|produisait du courant pour les rues.
-Nord Charente|Quel cours d’eau traverse Nanteuil ?|L’Argentor|Le Bandiat|L’Aume|A|Son nom réunit ceux de deux ruisseaux,|l’Argent et l’Or.
-Mansle|Quelles fleurs font la renommée de Mansle ?|Les iris|Les roses|Les fuchsias|C|Le parc floral Jean-Pierre Lanson|en réunit des centaines de variétés.
-Nord Charente|À quelle commune appartient Réjallant ?|Condac|Luxé|Aunac|A|À Condac, cette aire de loisirs|longe la Charente, près de Ruffec.
+Nord Charente|Quel cours d’eau traverse Nanteuil ?|Le Bandiat|L’Argentor|L’Aume|B|Son nom réunit ceux de deux ruisseaux,|l’Argent et l’Or.
+Mansle|Quelles fleurs font la renommée de Mansle ?|Les fuchsias|Les iris|Les roses|A|Le parc floral Jean-Pierre Lanson|en réunit des centaines de variétés.
+Nord Charente|À quelle commune appartient Réjallant ?|Aunac|Luxé|Condac|C|À Condac, cette aire de loisirs|longe la Charente, près de Ruffec.
 Charente|Où est né François Mitterrand ?|Cognac|Jarnac|Barbezieux|B|Il est né à Jarnac le 26 octobre 1916,|au cœur de la Charente.
-Mansle|Quelle épice vendait-on jadis à Mansle ?|Le cumin|Le curry|Le safran|C|On le récoltait tout près de Mansle,|à Bayers et à Moutonneau.
-Nord Charente|Quel cours d’eau longe le bourg d’Aigre ?|L’Aume|Le Bandiat|La Tardoire|A|Des passerelles et des jardins|bordent la rivière à Aigre.
-Mansle|Quel animal balise la balade de Mansle ?|Une loutre|Un escargot|Un héron|B|Sur le circuit Nature et Patrimoine,|suivez les petits escargots !
+Mansle|Quelle épice vendait-on jadis à Mansle ?|Le curry|Le cumin|Le safran|C|On le récoltait tout près de Mansle,|à Bayers et à Moutonneau.
+Nord Charente|Quel cours d’eau longe le bourg d’Aigre ?|Le Bandiat|La Tardoire|L’Aume|C|Des passerelles et des jardins|bordent la rivière à Aigre.
+Mansle|Quel animal balise la balade de Mansle ?|Un héron|Un escargot|Une loutre|B|Sur le circuit Nature et Patrimoine,|suivez les petits escargots !
 Nord Charente|De quand date le moulin de Verteuil ?|1832|1932|1632|C|Le château domine ce moulin|installé au bord de la Charente.
-Charente|À Angoulême, que fabriquait « Le Nil » ?|Du verre|Du papier|Du cuir|B|Depuis 1988, le musée du Papier|occupe les anciennes papeteries.
-Mansle|Quand est née Mansle-les-Fontaines ?|2023|2016|2020|A|Mansle et Fontclaireau ont fusionné|pour former la commune nouvelle.
-Nord Charente|De quel siècle date le château de Bayers ?|Du XVIIe|Du XIXe|Du XVe|C|Il a été bâti sur les ruines|d’un château militaire du XIIe siècle.
-Mansle|Que cultivait-on aux Chenevières à Mansle ?|Du lin|Du chanvre|Du houblon|B|Au XVIIIe siècle, le chanvre poussait|près de la source de la Doue.
-Nord Charente|Quel saint a son église à Ruffec ?|André|Martin|Léger|A|Saint-André de Ruffec dépendait|de l’abbaye de Nanteuil-en-Vallée.
-Charente|Que visite-t-on à Cassinomagus ?|Un donjon|Une mine|Des thermes|C|À Chassenon, ces bains antiques|datent de l’époque gallo-romaine.
-Mansle|Quel fleuve passe sous le pont de Mansle ?|La Charente|La Vienne|La Dronne|A|Depuis la base de Mansle, on peut|en explorer les bras en canoë.
-Nord Charente|Que voit-on dans le verger de Tusson ?|Des bustes|Des menhirs|Des gisants|C|Au jardin médiéval, des sculptures|reposent parmi les arbres fruitiers.
-Mansle|Quel est le nom du camping de Mansle ?|Le Moulin|Le Champion|Le Rivage|B|Le camping municipal occupe|près de deux hectares au bord de l’eau.
+Charente|À Angoulême, que fabriquait « Le Nil » ?|Du verre|Du cuir|Du papier|C|Depuis 1988, le musée du Papier|occupe les anciennes papeteries.
+Mansle|Quand est née Mansle-les-Fontaines ?|2016|2020|2023|C|Mansle et Fontclaireau ont fusionné|pour former la commune nouvelle.
+Nord Charente|De quel siècle date le château de Bayers ?|Du XVe|Du XIXe|Du XVIIe|A|Il a été bâti sur les ruines|d’un château militaire du XIIe siècle.
+Mansle|Que cultivait-on aux Chenevières à Mansle ?|Du houblon|Du lin|Du chanvre|C|Au XVIIIe siècle, le chanvre poussait|près de la source de la Doue.
+Nord Charente|Quel saint a son église à Ruffec ?|André|Léger|Martin|A|Saint-André de Ruffec dépendait|de l’abbaye de Nanteuil-en-Vallée.
+Charente|Que visite-t-on à Cassinomagus ?|Une mine|Des thermes|Un donjon|B|À Chassenon, ces bains antiques|datent de l’époque gallo-romaine.
+Mansle|Quel fleuve passe sous le pont de Mansle ?|La Vienne|La Charente|La Dronne|B|Depuis la base de Mansle, on peut|en explorer les bras en canoë.
+Nord Charente|Que voit-on dans le verger de Tusson ?|Des gisants|Des bustes|Des menhirs|A|Au jardin médiéval, des sculptures|reposent parmi les arbres fruitiers.
+Mansle|Quel est le nom du camping de Mansle ?|Le Moulin|Le Rivage|Le Champion|C|Le camping municipal occupe|près de deux hectares au bord de l’eau.
 Nord Charente|Où coule le bras de l’Étouyer ?|Saint-Groux|Tusson|Aigre|A|À Saint-Groux, la Charente se divise|et dessine de nombreuses îles.
-Charente|À Aubeterre, que cache la roche ?|Un phare|Une église|Un théâtre|B|L’église souterraine Saint-Jean|a été creusée sous le château.
-Mansle|À qui est dédiée l’église de Mansle ?|Saint-Paul|Saint-Pierre|Saint-Léger|C|Regardez les chapiteaux du portail.|Leurs sculptures racontent des scènes.
-Nord Charente|L’abbaye de Saint-Amant-de-Boixe est…|Baroque|Romane|Gothique|B|L’abbaye de Saint-Amant-de-Boixe|date des XIe et XIIe siècles.
+Charente|À Aubeterre, que cache la roche ?|Une église|Un phare|Un théâtre|A|L’église souterraine Saint-Jean|a été creusée sous le château.
+Mansle|À qui est dédiée l’église de Mansle ?|Saint-Léger|Saint-Paul|Saint-Pierre|A|Regardez les chapiteaux du portail.|Leurs sculptures racontent des scènes.
+Nord Charente|L’abbaye de Saint-Amant-de-Boixe est…|Gothique|Romane|Baroque|B|L’abbaye de Saint-Amant-de-Boixe|date des XIe et XIIe siècles.
 Mansle|Quelle voie romaine passait par Mansle ?|La Chaussade|La Via Appia|La Via Sacra|A|Elle franchissait la Charente|à l’emplacement du pont de Mansle.
-Nord Charente|Où admirer les Jardins Éphémères ?|Bayers|Condac|Saint-Fraigne|C|Ils jalonnent la boucle à vélo|qui part du bourg d’Aigre.
-Mansle|Que voit-on à la fontaine de Montplaisir ?|Un lavoir|Une chapelle|Un pigeonnier|A|Le sentier des Fontaines mène|à cet ensemble niché dans les bois.
-Charente|Quel art fait la renommée d’Angoulême ?|Le mime|La BD|Le cirque|B|En 2019, la ville a rejoint le réseau|des villes créatives de l’UNESCO.
+Nord Charente|Où admirer les Jardins Éphémères ?|Condac|Bayers|Saint-Fraigne|C|Ils jalonnent la boucle à vélo|qui part du bourg d’Aigre.
+Mansle|Que voit-on à la fontaine de Montplaisir ?|Une chapelle|Un pigeonnier|Un lavoir|C|Le sentier des Fontaines mène|à cet ensemble niché dans les bois.
+Charente|Quel art fait la renommée d’Angoulême ?|Le cirque|La BD|Le mime|B|En 2019, la ville a rejoint le réseau|des villes créatives de l’UNESCO.
 Nord Charente|Que surmonte le clocher de Courcôme ?|Un porche|Une tour|Une coupole|C|La coupole de l’église Notre-Dame|se trouve à la croisée du transept.
-Mansle|À Mansle, qu’est-ce qu’un plantier ?|Un vivier|Une vigne|Un puits|B|C’est un plant de vigne. Le sentier|des Beaux Peux en traverse plusieurs.
-Charente|Où est né François Ier ?|Angoulême|Poitiers|Cognac|C|Il y est né en 1494.|À 20 ans, il devient roi de France.
-Nord Charente|Quelle tour peut-on voir à Saveilles ?|La Prison|La Lanterne|La Chaîne|A|La tour de la prison du château|possède encore ses canonnières.
-Nord Charente|Quel poids pour la Grosse Pérotte ?|20 tonnes|100 tonnes|60 tonnes|B|Cette dalle monumentale couvrait|une chambre funéraire à Fontenille.
-Nord Charente|Quelle curiosité fermait la Jacquille ?|Porte en pierre|Grille en fer|Rideau de cuir|A|La porte pivotait sur des gonds.|Elle est conservée au musée d’Angoulême.
-Nord Charente|Combien de grands tumulus compte Tusson ?|Deux|Six|Quatre|C|Ces monuments funéraires figurent|parmi les plus grands d’Europe.
-Nord Charente|Où se trouve le dolmen de Magnez ?|Aigre|Courcôme|Bayers|B|Ce vestige néolithique témoigne|du passé ancien du Ruffécois.
-Nord Charente|Que sculptait-on dans le tumulus B ?|Une hache|Un cheval|Un soleil|A|Une gravure ancienne orne une dalle|de ce monument de la Boixe.
-Nord Charente|Pourquoi détruit-on un tumulus en 1840 ?|Pour un canal|Pour une gare|Pour une route|C|La Pierre du sacrifice a servi de carrière|pour la route entre Mansle et la Boixe.
-Nord Charente|Quel nom portent les dolmens de Fontenille ?|Les Pérottes|Les Trois Pierres|Les Fades|A|La Petite et la Grosse Pérotte|sont des monuments mégalithiques.
-Nord Charente|De quelle époque datent les mégalithes ?|Le Moyen Âge|Le Néolithique|Renaissance|B|Ces monuments remontent à l’époque|des premières sociétés agricoles.
-Nord Charente|À quoi servaient les tumulus ?|Stocker|Surveiller|Rites funéraires|C|Ces monuments abritaient|des sépultures collectives.
-Nord Charente|Où se trouve la Motte de la Jacquille ?|Fontenille|Tusson|Ruffec|A|Ce tumulus néolithique possède|une chambre funéraire.
+Mansle|À Mansle, qu’est-ce qu’un plantier ?|Un vivier|Un puits|Une vigne|C|C’est un plant de vigne. Le sentier|des Beaux Peux en traverse plusieurs.
+Charente|Où est né François Ier ?|Poitiers|Cognac|Angoulême|B|Il y est né en 1494.|À 20 ans, il devient roi de France.
+Nord Charente|Quelle tour peut-on voir à Saveilles ?|La Chaîne|La Lanterne|La Prison|C|La tour de la prison du château|possède encore ses canonnières.
+Nord Charente|Quel poids pour la Grosse Pérotte ?|60 tonnes|20 tonnes|100 tonnes|C|Cette dalle monumentale couvrait|une chambre funéraire à Fontenille.
+Nord Charente|Quelle curiosité fermait la Jacquille ?|Porte de pierre|Rideau de cuir|Grille en fer|A|La porte pivotait sur des gonds.|Elle est conservée au musée d’Angoulême.
+Nord Charente|Combien de grands tumulus compte Tusson ?|Six|Quatre|Deux|B|Ces monuments funéraires figurent|parmi les plus grands d’Europe.
+Nord Charente|Où se trouve le dolmen de Magnez ?|Courcôme|Aigre|Bayers|A|Ce vestige néolithique témoigne|du passé ancien du Ruffécois.
+Nord Charente|Que sculptait-on dans le tumulus B ?|Un soleil|Une hache|Un cheval|B|Une gravure ancienne orne une dalle|de ce monument de la Boixe.
+Nord Charente|Pourquoi détruit-on un tumulus en 1840 ?|Pour un canal|Pour une route|Pour une gare|B|La Pierre du sacrifice a servi de carrière|pour la route entre Mansle et la Boixe.
+Nord Charente|Quels dolmens à Fontenille ?|Les Pérottes|Trois Pierres|Les Fades|A|La Petite et la Grosse Pérotte|sont des monuments mégalithiques.
+Nord Charente|De quelle époque datent les mégalithes ?|Le Néolithique|Le Moyen Âge|Renaissance|A|Ces monuments remontent à l’époque|des premières sociétés agricoles.
+Nord Charente|À quoi servaient les tumulus ?|Sépultures|Stocker|Surveiller|A|Ces monuments abritaient|des sépultures collectives.
+Nord Charente|Où se trouve la Motte de la Jacquille ?|Ruffec|Tusson|Fontenille|C|Ce tumulus néolithique possède|une chambre funéraire.
 Nord Charente|Où se trouve la Pierre Blanche ?|Aunac|Bessé|Condac|B|Ce dolmen appartient au patrimoine|mégalithique du Ruffécois.
-Nord Charente|Où visiter le parc de l’Abrègement ?|Aigre|Tusson|Bioussac|C|Ce parc accueille des créations|artistiques dans un cadre paysager.
-Nord Charente|Où voir une villa gallo-romaine ?|Embourie|Mansle|Bayers|A|Les vestiges témoignent|de l’occupation antique du territoire.
-Nord Charente|Où se trouve le jardin Jard’Imagine ?|Ruffec|Bioussac|Luxé|B|Ce jardin invite à découvrir|un univers végétal et artistique.
+Nord Charente|Où visiter le parc de l’Abrègement ?|Tusson|Aigre|Bioussac|C|Ce parc accueille des créations|artistiques dans un cadre paysager.
+Nord Charente|Où voir une villa gallo-romaine ?|Mansle|Bayers|Embourie|C|Les vestiges témoignent|de l’occupation antique du territoire.
+Nord Charente|Où se trouve le jardin Jard’Imagine ?|Luxé|Bioussac|Ruffec|B|Ce jardin invite à découvrir|un univers végétal et artistique.
 Charente|Quel château évoque Versailles ?|Bayers|Verteuil|La Mercerie|C|On le surnomme souvent|le Petit Versailles charentais.
-Charente|Qui a agrandi la Mercerie ?|Les Réthoré|Les Lumière|Les Curie|A|Les deux frères ont consacré|des années à ce projet monumental.
-Charente|Quel cépage domine le vignoble du cognac ?|Le merlot|L’ugni blanc|Le pinot noir|B|Ce raisin blanc est particulièrement|adapté à la distillation.
-Charente|Quel insecte a ravagé les vignes ?|Le frelon|La cigale|Le phylloxéra|C|La crise a profondément transformé|le vignoble charentais.
-Charente|Quel cépage avant le phylloxéra ?|Folle blanche|Le merlot|Le riesling|A|Ce cépage blanc occupait autrefois|une place majeure dans le vignoble.
-Charente|Combien de crus compte le cognac ?|Quatre|Six|Huit|B|Les crus distinguent les terroirs|de l’aire de production.
-Charente|En quelle année le cognac obtient-il son AOC ?|1909|1956|1936|C|L’appellation protège l’origine|et les règles de production.
-Charente|Combien de distillations pour le cognac ?|Deux|Une|Trois|A|La méthode charentaise repose|sur une double distillation.
-Charente|Quand naît le festival de Confolens ?|1958|1978|1998|A|Depuis 1958, la ville accueille|les danses et musiques du monde.
-Charente|Quelle mascotte pour Confolens ?|Zika|Balilo|Pipo|B|Balilo rencontre les enfants|pendant le festival de Confolens.
+Charente|Qui a agrandi la Mercerie ?|Les Réthoré|Les Curie|Les Lumière|A|Les deux frères ont consacré|des années à ce projet monumental.
+Charente|Quel cépage domine le vignoble du cognac ?|L’ugni blanc|Le pinot noir|Le merlot|A|Ce raisin blanc est particulièrement|adapté à la distillation.
+Charente|Quel insecte a ravagé les vignes ?|Le phylloxéra|La cigale|Le frelon|A|La crise a profondément transformé|le vignoble charentais.
+Charente|Quel cépage avant le phylloxéra ?|Le riesling|Folle blanche|Le merlot|B|Ce cépage blanc occupait autrefois|une place majeure dans le vignoble.
+Charente|Combien de crus compte le cognac ?|Quatre|Huit|Six|C|Les crus distinguent les terroirs|de l’aire de production.
+Charente|Quand le cognac obtient-il son AOC ?|1956|1936|1909|B|L’appellation protège l’origine|et les règles de production.
+Charente|Combien de distillations pour le cognac ?|Une|Deux|Trois|B|La méthode charentaise repose|sur une double distillation.
+Charente|Quand naît le festival de Confolens ?|1998|1958|1978|B|Depuis 1958, la ville accueille|les danses et musiques du monde.
+Charente|Quelle mascotte pour Confolens ?|Zika|Pipo|Balilo|C|Balilo rencontre les enfants|pendant le festival de Confolens.
 Charente-Maritime|Que fabriquait la Corderie royale ?|Des voiles|Des ancres|Des cordages|C|À Rochefort, elle équipait|les navires de la marine royale.
-Charente-Maritime|Quel roi a créé la Corderie royale ?|Louis XIV|Louis XVI|Henri IV|A|Le Roi-Soleil voulait renforcer|la puissance maritime française.
-Charente-Maritime|Quelle fibre servait aux cordages royaux ?|Le coton|Le chanvre|La laine|B|Les longues fibres de chanvre|équipaient les navires à voile.
-Deux-Sèvres|Quel marais est la Venise verte ?|Breton|Brière|Poitevin|C|Ses canaux bordés d’arbres|se découvrent notamment en barque.
+Charente-Maritime|Quel roi a créé la Corderie royale ?|Louis XVI|Louis XIV|Henri IV|B|Le Roi-Soleil voulait renforcer|la puissance maritime française.
+Charente-Maritime|Quelle fibre servait aux cordages royaux ?|La laine|Le coton|Le chanvre|C|Les longues fibres de chanvre|équipaient les navires à voile.
+Deux-Sèvres|Quel marais est la Venise verte ?|Poitevin|Brière|Breton|A|Ses canaux bordés d’arbres|se découvrent notamment en barque.
 Poitou-Charentes|Marais poitevin : combien de départements ?|Trois|Deux|Cinq|A|Il couvre les Deux-Sèvres,|la Vendée et la Charente-Maritime.
-Vienne|Quelle abbatiale est classée à l’UNESCO ?|Saint-Maixent|Saint-Savin|Saint-Amant|B|L’abbatiale de Saint-Savin|se trouve dans la vallée de la Gartempe.
-Nord Charente|Où se trouve le site de la Grande Brousse ?|Aigre|Bayers|Londigny|C|Les fouilles ont révélé des traces|de fréquentation préhistorique.
-Nord Charente|Où se trouve la villa de l’Ouche Torse ?|Luxé|Ruffec|Tusson|A|Les fouilles ont confirmé le plan|de cette villa de l’époque antique.
+Vienne|Quelle abbatiale est classée à l’UNESCO ?|Saint-Savin|Saint-Maixent|Saint-Amant|A|L’abbatiale de Saint-Savin|se trouve dans la vallée de la Gartempe.
+Nord Charente|Où se trouve le site de la Grande Brousse ?|Bayers|Londigny|Aigre|B|Les fouilles ont révélé des traces|de fréquentation préhistorique.
+Nord Charente|Où se trouve la villa de l’Ouche Torse ?|Tusson|Ruffec|Luxé|C|Les fouilles ont confirmé le plan|de cette villa de l’époque antique.
 Nord Charente|Combien de tombes au Mas de Champ Redon ?|Deux|Trois|Cinq|B|À Luxé, trois sépultures remontent|au début de l’âge du Bronze.
-Nord Charente|Quel village abrite le site de la Brangerie ?|Mansle|Aunac|Villognon|C|Les fouilles y ont révélé un vaste|habitat de l’âge du Fer.
-Poitou|Quel animal est le baudet du Poitou ?|Un âne|Un bœuf|Un mouton|A|Cette race locale est protégée|par des programmes de sauvegarde.
-Poitou|Marans a donné son nom à quel animal ?|Une chèvre|Une poule|Une vache|B|Cette race fait partie du patrimoine|animal du Marais poitevin.
-Poitou|Quelle plante locale est préservée ?|Le cactus|Le palmier|L’angélique|C|Le conservatoire régional protège|aussi des variétés végétales.
-Poitou|Que protègent les digues du marais ?|Les terres|Les falaises|Les forêts|A|Les digues limitent les inondations|dans les marais desséchés.
-Poitou|Quelle céréale pousse au marais sec ?|Le riz|Le blé|Le seigle|B|Les marais desséchés sont réputés|pour la qualité de leurs blés.
-Poitou|Quel animal pêche dans le marais ?|Le lièvre|Le renard|La loutre|C|Les poissons font partie du menu|de la loutre d’Europe.
-Charente-Maritime|Quel estuaire borde Cordouan ?|La Gironde|La Loire|La Seine|A|Ce phare guide les navires|à l’entrée de l’estuaire.
-Charente-Maritime|Quelle est la hauteur de Cordouan ?|27 mètres|67 mètres|97 mètres|B|Sa tour monumentale s’élève|sur huit niveaux au-dessus de la mer.
+Nord Charente|Quel village abrite le site de la Brangerie ?|Mansle|Villognon|Aunac|B|Les fouilles y ont révélé un vaste|habitat de l’âge du Fer.
+Poitou|Quel animal est le baudet du Poitou ?|Un bœuf|Un mouton|Un âne|C|Cette race locale est protégée|par des programmes de sauvegarde.
+Poitou|Marans a donné son nom à quel animal ?|Une vache|Une poule|Une chèvre|B|Cette race fait partie du patrimoine|animal du Marais poitevin.
+Cellettes|Quand ferme l’usine de chaux ?|1986|1906|1956|C|Les anciens fours d’Échoisy|témoignent de ce passé industriel.
+Poitou|Que protègent les digues du marais ?|Les terres|Les forêts|Les falaises|A|Les digues limitent les inondations|dans les marais desséchés.
+Cellettes|Quand bâtit-on le moulin Neuf ?|XIIe|XXe|XVIIIe|C|Ce moulin borde la Charente|au domaine d’Échoisy.
+Poitou|Quel animal pêche dans le marais ?|Le renard|Le lièvre|La loutre|C|Les poissons font partie du menu|de la loutre d’Europe.
+Charente-Maritime|Quel estuaire borde Cordouan ?|La Seine|La Gironde|La Loire|B|Ce phare guide les navires|à l’entrée de l’estuaire.
+Charente-Maritime|Quelle est la hauteur de Cordouan ?|27 mètres|97 mètres|67 mètres|C|Sa tour monumentale s’élève|sur huit niveaux au-dessus de la mer.
 Charente-Maritime|Quand Cordouan rejoint-il l’UNESCO ?|1983|2001|2021|C|Le phare est inscrit sur la liste|du patrimoine mondial depuis 2021.
-Charente-Maritime|Qui a conçu le phare de Cordouan ?|Louis de Foix|Vauban|Gustave Eiffel|A|La construction a débuté en 1584|sous le règne d’Henri III.
-Deux-Sèvres|Combien de mégalithes à Bougon ?|Six|Dix|Deux|A|Ces monuments ont été construits|il y a plus de 5 000 ans.
-Deux-Sèvres|Quand ouvre le musée de Bougon ?|1973|1993|2013|B|Le musée a été inauguré|le 27 juin 1993.
+Charente-Maritime|Qui a conçu le phare de Cordouan ?|Vauban|Louis de Foix|Gustave Eiffel|B|La construction a débuté en 1584|sous le règne d’Henri III.
+Deux-Sèvres|Combien de mégalithes à Bougon ?|Deux|Six|Dix|B|Ces monuments ont été construits|il y a plus de 5 000 ans.
+Deux-Sèvres|Quand ouvre le musée de Bougon ?|2013|1993|1973|B|Le musée a été inauguré|le 27 juin 1993.
 Deux-Sèvres|Combien de chambres à Bougon ?|Quatre|Six|Huit|C|Les cinq tumulus abritent|huit chambres funéraires.
-Deux-Sèvres|À Niort, que fut le siège du Département ?|Une caserne|Une école|Un moulin|A|Les bâtiments militaires datent|du XVIIIe siècle.
-Mansle|Combien de fuchsias au parc floral ?|400|40|100|A|Le jardin présente environ|400 variétés de fuchsias.
-Nord Charente|Quel village dit-on braconnier ?|Mouton|Saint-Groux|Luxé|B|Le village occupe une presqu’île|formée par la Charente.
+Deux-Sèvres|À Niort, que fut le siège du Département ?|Une école|Une caserne|Un moulin|B|Les bâtiments militaires datent|du XVIIIe siècle.
+Mansle|Combien de fuchsias au parc floral ?|40|100|400|C|Le jardin présente environ|400 variétés de fuchsias.
+Nord Charente|Quel village dit-on braconnier ?|Luxé|Saint-Groux|Mouton|B|Le village occupe une presqu’île|formée par la Charente.
 Nord Charente|Quelle forme a le donjon de Bayers ?|Ronde|Ovale|Carrée|C|Le château conserve son donjon|et son ancien chemin de ronde.
-Nord Charente|Quel animal orne le portail de Lichères ?|Le cerf|Le loup|Le chat|A|Des cerfs et des lions décorent|le portail de cette église romane.
-Nord Charente|En quoi est sculpté l’autel de Mouton ?|En marbre|En bois|En verre|B|L’église abrite un autel|en bois sculpté et peint.
-Ruffec|Combien d’arcades sur Saint-André ?|Six|Huit|Douze|C|Elles accueillaient autrefois|les statues des apôtres.
-Ruffec|Quel saint porte des clés sur la façade ?|Pierre|Paul|André|A|Les clés permettent d’identifier|probablement l’apôtre Pierre.
-Nord Charente|Quel roi visita Nanteuil en 1303 ?|Louis IX|Philippe IV|Henri IV|B|Philippe le Bel fit étape|à l’abbaye avec sa cour.
-Nord Charente|Quand fut vendue l’abbaye de Nanteuil ?|1693|1893|1793|C|Elle fut vendue comme bien national|pendant la Révolution française.
-Royan|Combien de plages compte Royan ?|Cinq|Deux|Neuf|A|La station possède des criques|et de grandes plages de sable.
-Royan|Quand Royan fut-elle bombardée ?|1914|1945|1956|B|La ville a été reconstruite|après la Seconde Guerre mondiale.
-Royan|Quel pays inspira la reconstruction ?|Le Japon|Le Canada|Le Brésil|C|Les architectes se sont inspirés|du modernisme brésilien.
+Nord Charente|Quel animal orne le portail de Lichères ?|Le cerf|Le chat|Le loup|A|Des cerfs et des lions décorent|le portail de cette église romane.
+Nord Charente|En quoi est sculpté l’autel de Mouton ?|En bois|En verre|En marbre|A|L’église abrite un autel|en bois sculpté et peint.
+Ruffec|Combien d’arcades sur Saint-André ?|Douze|Huit|Six|A|Elles accueillaient autrefois|les statues des apôtres.
+Ruffec|Quel saint porte des clés sur la façade ?|André|Pierre|Paul|B|Les clés permettent d’identifier|probablement l’apôtre Pierre.
+Nord Charente|Quel roi visita Nanteuil en 1303 ?|Louis IX|Henri IV|Philippe IV|C|Philippe le Bel fit étape|à l’abbaye avec sa cour.
+Nord Charente|Quand fut vendue l’abbaye de Nanteuil ?|1893|1793|1693|B|Elle fut vendue comme bien national|pendant la Révolution française.
+Royan|Combien de plages compte Royan ?|Deux|Cinq|Neuf|B|La station possède des criques|et de grandes plages de sable.
+Royan|Quand Royan fut-elle bombardée ?|1956|1914|1945|C|La ville a été reconstruite|après la Seconde Guerre mondiale.
+Royan|Quel pays inspira la reconstruction ?|Le Japon|Le Brésil|Le Canada|B|Les architectes se sont inspirés|du modernisme brésilien.
 Royan|Quelle forme évoque le marché ?|Un coquillage|Une étoile|Un cube|A|Sa toiture ondulée repose|sans pilier intérieur.
-Royan|De quand date le marché couvert ?|1936|1956|1976|B|Cette halle est un symbole|de la reconstruction de Royan.
-Royan|Combien de replis a le toit du marché ?|Sept|Dix|Treize|C|Les plis de la voûte évoquent|une coquille Saint-Jacques.
-Charente-Maritime|Quelle hauteur pour la Coubre ?|64 mètres|34 mètres|94 mètres|A|C’est le plus haut phare|de Charente-Maritime.
+Royan|De quand date le marché couvert ?|1956|1936|1976|A|Cette halle est un symbole|de la reconstruction de Royan.
+Royan|Combien de replis a le toit du marché ?|Treize|Sept|Dix|A|Les plis de la voûte évoquent|une coquille Saint-Jacques.
+Charente-Maritime|Quelle hauteur pour la Coubre ?|94 mètres|34 mètres|64 mètres|C|C’est le plus haut phare|de Charente-Maritime.
 Charente-Maritime|Combien de marches à la Coubre ?|100|300|500|B|L’escalier mène à un panorama|sur la forêt et la Côte Sauvage.
-Charente-Maritime|Quand date le phare actuel de la Coubre ?|1805|1955|1905|C|Il est entré en service|le 1er octobre 1905.
-Charente-Maritime|En quoi est bâti le phare de la Coubre ?|En béton|En bois|En brique|A|Il remplace un ancien phare|en pierre menacé par la mer.
-Charente-Maritime|Dans quelle roche sont les grottes de Meschers ?|Le granit|Le calcaire|Le schiste|B|La mer a creusé ces cavités|dans les falaises de l’estuaire.
+Charente-Maritime|Quand date le phare actuel de la Coubre ?|1955|1805|1905|C|Il est entré en service|le 1er octobre 1905.
+Charente-Maritime|En quoi est bâti le phare de la Coubre ?|En bois|En brique|En béton|C|Il remplace un ancien phare|en pierre menacé par la mer.
+Charente-Maritime|Quelle roche aux grottes de Meschers ?|Le schiste|Le calcaire|Le granit|B|La mer a creusé ces cavités|dans les falaises de l’estuaire.
 Charente-Maritime|Où se trouve le phare de Terre Nègre ?|Royan|Fouras|Saint-Palais|C|Il guide les navigateurs|à l’entrée de la Gironde.
-Charente-Maritime|Quand électrifie-t-on Terre Nègre ?|1939|1899|1979|A|Ce phare est équipé d’un feu|à secteurs de plusieurs couleurs.
-La Rochelle|Combien de tours gardent le port ?|Trois|Cinq|Sept|A|Ces tours témoignent du passé|médiéval de la cité maritime.
-La Rochelle|Que tendait-on devant le port ?|Un filet|Une chaîne|Une voile|B|Ce dispositif fermait le passage|entre les deux tours du port.
-La Rochelle|Quel saint protège les marins ?|Martin|Paul|Nicolas|C|Une tour du Vieux-Port porte|le nom de ce saint protecteur.
-La Rochelle|Quel roi visita la tour en 1472 ?|Louis XI|Henri IV|Louis XIV|A|Il visita la tour de la Chaîne|au cours du XVe siècle.
-Oléron|Combien de marches à Chassiron ?|124|224|324|B|Le sommet offre une vue|sur les îles et l’océan.
-Oléron|Quand fut allumé le phare actuel ?|1736|1936|1836|C|Le phare de Chassiron remplace|une ancienne tour à feu.
-Oléron|Quelle couleur avait le phare avant 1926 ?|Blanc|Rouge|Vert|A|Des bandes noires furent ajoutées|pour mieux distinguer le phare.
-Oléron|Qui demanda la première tour à feu ?|Vauban|Colbert|Richelieu|B|Cette tour fut construite en 1685|pour guider les navigateurs.
+Charente-Maritime|Quand électrifie-t-on Terre Nègre ?|1939|1979|1899|A|Ce phare est équipé d’un feu|à secteurs de plusieurs couleurs.
+La Rochelle|Combien de tours gardent le port ?|Cinq|Sept|Trois|C|Ces tours témoignent du passé|médiéval de la cité maritime.
+La Rochelle|Que tendait-on devant le port ?|Une voile|Une chaîne|Un filet|B|Ce dispositif fermait le passage|entre les deux tours du port.
+La Rochelle|Quel saint protège les marins ?|Nicolas|Martin|Paul|A|Une tour du Vieux-Port porte|le nom de ce saint protecteur.
+La Rochelle|Quel roi visita la tour en 1472 ?|Louis XI|Louis XIV|Henri IV|A|Il visita la tour de la Chaîne|au cours du XVe siècle.
+Oléron|Combien de marches à Chassiron ?|224|324|124|A|Le sommet offre une vue|sur les îles et l’océan.
+Oléron|Quand fut allumé le phare actuel ?|1936|1736|1836|C|Le phare de Chassiron remplace|une ancienne tour à feu.
+Oléron|Quelle couleur avait le phare avant 1926 ?|Vert|Blanc|Rouge|B|Des bandes noires furent ajoutées|pour mieux distinguer le phare.
+Oléron|Qui demanda la première tour à feu ?|Vauban|Richelieu|Colbert|C|Cette tour fut construite en 1685|pour guider les navigateurs.
 Vienne|Quand ouvre le Futuroscope ?|1977|1997|1987|C|Le parc accueille ses visiteurs|depuis le 31 mai 1987.
-Vienne|Qui lança le projet du Futuroscope ?|René Monory|Jean Monnet|Jules Ferry|A|Il posa la première pierre|du parc en 1984.
-Vienne|Quel écran ouvre en 1987 ?|Omnimax|Kinémax|Solido|B|Son écran plat mesurait|600 mètres carrés à l’ouverture.
-Charente-Maritime|Fort Boyard est entre Oléron et…|Ré|Madame|Aix|C|Le fort devait protéger|les accès maritimes de Rochefort.
+Vienne|Qui lança le projet du Futuroscope ?|Jean Monnet|René Monory|Jules Ferry|B|Il posa la première pierre|du parc en 1984.
+Vienne|Quel écran ouvre en 1987 ?|Solido|Omnimax|Kinémax|C|Son écran plat mesurait|600 mètres carrés à l’ouverture.
+Charente-Maritime|Fort Boyard est entre Oléron et…|Aix|Madame|Ré|A|Le fort devait protéger|les accès maritimes de Rochefort.
 Charente-Maritime|Boyard vient d’un mot de quelle langue ?|Néerlandais|Italien|Espagnol|A|Le nom vient d’un ancien terme|désignant un banc de sable.
-Poitiers|De quel siècle date le baptistère ?|Du XVe|Du Ve|Du XIXe|B|Saint-Jean est un rare témoin|des débuts du christianisme.
-Puyréaux|Que signifie le nom Puyréaux ?|Colline royale|Val fleuri|Bois sacré|A|Le nom vient du latin|podium régale.
-Puyréaux|De quand date la cloche de Puyréaux ?|1687|1487|1887|B|La cloche de Saint-Laurent|est protégée comme objet historique.
+Poitiers|De quel siècle date le baptistère ?|Du Ve|Du XVe|Du XIXe|A|Saint-Jean est un rare témoin|des débuts du christianisme.
+Puyréaux|Que signifie le nom Puyréaux ?|Val fleuri|Bois sacré|Colline royale|C|Le nom vient du latin|podium régale.
+Puyréaux|De quand date la cloche de Puyréaux ?|1887|1487|1687|B|La cloche de Saint-Laurent|est protégée comme objet historique.
 Puyréaux|Quel arbre pousse près de la gare ?|Un chêne|Un hêtre|Un if|C|Un arbre semblable se trouve|près de la gare de Saint-Ciers.
-Puyréaux|De quoi est faite la serge ?|De laine|De cuir|De soie|A|Des artisans fabriquaient autrefois|cette étoffe à Puyréaux.
-Aunac|Quel arbre a donné son nom à Aunac ?|Le pin|L’aulne|Le bouleau|B|Le nom du village dérive|du nom de cet arbre.
-Aunac|Quand disparaît le château d’Aunac ?|1660|1960|1860|C|Il faisait face au château de Bayers|sur la vallée de la Charente.
-Aunac|À quel saint est dédiée l’église ?|Sixte|Paul|Michel|A|Cette église d’origine romane|fut restaurée au XVIIe siècle.
-Aunac|Que ferait la Pierre Folle ?|Elle flotte|Elle tremble|Elle chante|B|Selon la légende, elle réagit|à la cloche de Couture.
-Cellettes|Que signifie le latin cella ?|Un pont|Un marché|Un monastère|C|Ce mot est à l’origine du nom|de Cellettes et de Cellefrouin.
-Cellettes|Que produisait l’usine d’Echoisy ?|De la chaux|Du verre|Du savon|A|Le domaine conserve des traces|de cette activité industrielle.
-Cellettes|De quel siècle date le château ?|Du XIIe|Du XVIe|Du XIXe|B|Il est inscrit au titre des|monuments historiques depuis 2004.
-Saint-Groux|Quel est le seul hameau du village ?|Bayers|Echoisy|Villorioux|C|La prairie de Villorioux|est bordée par l’Étouyer.
+Puyréaux|De quoi est faite la serge ?|De laine|De soie|De cuir|A|Des artisans fabriquaient autrefois|cette étoffe à Puyréaux.
+Aunac|Quel arbre a donné son nom à Aunac ?|L’aulne|Le bouleau|Le pin|A|Le nom du village dérive|du nom de cet arbre.
+Aunac|Quand disparaît le château d’Aunac ?|1860|1960|1660|A|Il faisait face au château de Bayers|sur la vallée de la Charente.
+Aunac|À quel saint est dédiée l’église ?|Michel|Sixte|Paul|B|Cette église d’origine romane|fut restaurée au XVIIe siècle.
+Aunac|Que ferait la Pierre Folle ?|Elle flotte|Elle chante|Elle tremble|C|Selon la légende, elle réagit|à la cloche de Couture.
+Cellettes|Que signifie le latin cella ?|Un marché|Monastère|Un pont|B|Ce mot est à l’origine du nom|de Cellettes et de Cellefrouin.
+Cellettes|Que produisait l’usine d’Echoisy ?|Du verre|De la chaux|Du savon|B|Le domaine conserve des traces|de cette activité industrielle.
+Cellettes|De quel siècle date le château ?|Du XIXe|Du XIIe|Du XVIe|C|Il est inscrit au titre des|monuments historiques depuis 2004.
+Saint-Groux|Quel est le seul hameau du village ?|Bayers|Villorioux|Echoisy|B|La prairie de Villorioux|est bordée par l’Étouyer.
 Saint-Groux|Comment franchir le fleuve à pied ?|Bac à chaîne|Tunnel|Téléphérique|A|Le bac permet de rejoindre|le sentier vers Mansle.
-Nanclars|Quel métier faisait vivre Nanclars ?|Marin|Colporteur|Mineur|B|Ces marchands ambulants vendaient|notamment de la coutellerie.
-Nanclars|Quel saint a son église à Nanclars ?|Léger|André|Michel|C|Cette église romane dépendait|de l’abbaye de Saint-Cybard.
-Nanclars|Qu’est-ce qu’une maison à balet ?|Maison à étage|Une grange|Un moulin|A|Un escalier extérieur couvert|dessert son étage.
+Nanclars|Quel métier faisait vivre Nanclars ?|Colporteur|Marin|Mineur|A|Ces marchands ambulants vendaient|notamment de la coutellerie.
+Nanclars|Quel saint a son église à Nanclars ?|Michel|Léger|André|A|Cette église romane dépendait|de l’abbaye de Saint-Cybard.
+Nanclars|Qu’est-ce qu’une maison à balet ?|Un moulin|Une grange|À étage|C|Un escalier extérieur couvert|dessert son étage.
 Mansle|Quel sport animait jadis le Champion ?|Le tennis|Les courses|Le rugby|B|Le site était connu autrefois|pour ses courses de chevaux.
-Aussac-Vadalle|Quelle sainte est honorée à Puymerle ?|Quitterie|Anne|Cécile|A|Sa chapelle est un vestige|de l’ancien ermitage.
-Aussac-Vadalle|Quel mois animait la foire de Puymerle ?|Mars|Mai|Août|B|Une frairie se tenait également|près de l’ancien ermitage.
-Aussac-Vadalle|Quel pouvoir prêtait-on au puits ?|Rajeunir|Prédire|Soulager|C|Selon la tradition, son eau|apaisait les douleurs.
+Aussac-Vadalle|Quelle sainte est honorée à Puymerle ?|Anne|Quitterie|Cécile|B|Sa chapelle est un vestige|de l’ancien ermitage.
+Aussac-Vadalle|Quel mois animait la foire de Puymerle ?|Mai|Août|Mars|A|Une frairie se tenait également|près de l’ancien ermitage.
+Aussac-Vadalle|Quel pouvoir prêtait-on au puits ?|Soulager|Prédire|Rajeunir|A|Selon la tradition, son eau|apaisait les douleurs.
 Luxé|Quel Romain aurait donné son nom à Luxé ?|Lucius|César|Néron|A|Le nom aurait évolué|au fil des siècles.
-Luxé|Quel spectacle existait à la Terne ?|Le cirque|Le théâtre|Le cinéma|B|La cité antique possédait aussi|un port sur le fleuve.
-Tourriers|Quelle famille possédait Tourriers ?|Les Valois|Les Bourbon|La Rochefoucauld|C|Cette famille conserva la seigneurie|jusqu’à la fin du XVIIIe siècle.
-Tourriers|Que signifie le mot essart ?|Terre défrichée|Étang|Carrière|A|Le Grand Essart rappelle|un ancien défrichement.
-Tourriers|Quel saint a son église à Tourriers ?|Martin|Hilaire|Léger|B|Elle aurait autrefois servi|de chapelle au château.
-Tourriers|En quoi est faite la plaque de cocher ?|Bois|Cuivre|Fonte|C|Elle remonte au Second Empire|et rappelle la route impériale.
-Ligné|Quel était l’ancien nom de Ligné ?|Ligné les Bois|Ligné-sur-Mer|Ligné-le-Fort|A|Le village prit son nom actuel|pendant la Révolution.
-Ligné|Combien de tombes médiévales à Ligné ?|30|70|120|B|Le cimetière conserve des pierres|des XIIe et XIIIe siècles.
-Ligné|Quel cru de cognac trouve-t-on à Ligné ?|Borderies|Bons Bois|Fins Bois|C|La vigne fait partie de l’histoire|agricole de la commune.
-Saint-Ciers|Quel surnom portait le train local ?|Petit Mairat|Petit Bleu|Petit Louis|A|Ce surnom rappelait le nom|d’un élu charentais.
+Luxé|Quel spectacle existait à la Terne ?|Le cirque|Le cinéma|Le théâtre|C|La cité antique possédait aussi|un port sur le fleuve.
+Tourriers|Quelle famille détenait Tourriers ?|Les Bourbon|Rochefoucauld|Les Valois|B|Cette famille conserva la seigneurie|jusqu’à la fin du XVIIIe siècle.
+Tourriers|Que signifie le mot essart ?|Carrière|Étang|Défrichement|C|Le Grand Essart rappelle|un ancien défrichement.
+Tourriers|Quel saint a son église à Tourriers ?|Léger|Martin|Hilaire|C|Elle aurait autrefois servi|de chapelle au château.
+Tourriers|En quoi est faite la plaque de cocher ?|Bois|Fonte|Cuivre|B|Elle remonte au Second Empire|et rappelle la route impériale.
+Ligné|Quel était l’ancien nom de Ligné ?|Ligné-sur-Mer|Ligné-le-Fort|Ligné les Bois|C|Le village prit son nom actuel|pendant la Révolution.
+Ligné|Combien de tombes médiévales à Ligné ?|70|30|120|A|Le cimetière conserve des pierres|des XIIe et XIIIe siècles.
+Ligné|Quel cru de cognac trouve-t-on à Ligné ?|Fins Bois|Borderies|Bons Bois|A|La vigne fait partie de l’histoire|agricole de la commune.
+Saint-Ciers|Quel surnom portait le train local ?|Petit Mairat|Petit Louis|Petit Bleu|A|Ce surnom rappelait le nom|d’un élu charentais.
 Saint-Ciers|Quand ouvre la ligne du Petit Mairat ?|1881|1911|1951|B|Elle reliait Luxé à Saint-Angeau|en moins d’une heure.
-Saint-Ciers|Quand ferme la ligne du Petit Mairat ?|1929|1959|1939|C|Ce train local était aussi|appelé le tortillard.
-Saint-Ciers|Quel moulin porte un nom d’animal ?|L’Oiseau|Le Renard|Le Loup|A|Trois anciens moulins bordent|la vallée de la Bonnieure.
-Charmé|Quel arbre a donné son nom à Charmé ?|Le chêne|Le charme|Le pin|B|Le nom évoque un lieu|où poussaient des charmes.
+Saint-Ciers|Quand ferme la ligne du Petit Mairat ?|1959|1929|1939|C|Ce train local était aussi|appelé le tortillard.
+Saint-Ciers|Quel moulin porte un nom d’animal ?|Le Loup|L’Oiseau|Le Renard|B|Trois anciens moulins bordent|la vallée de la Bonnieure.
+Charmé|Quel arbre a donné son nom à Charmé ?|Le pin|Le charme|Le chêne|B|Le nom évoque un lieu|où poussaient des charmes.
 Charmé|Quelles fleurs poussent aux Couradeaux ?|Les tulipes|Les roses|Les orchidées|C|Le bois est protégé comme|espace naturel sensible.
-Charmé|Que permet le passage sous la LGV ?|Passage animal|Navigation|Stationnement|A|Le boviduc laisse circuler|les animaux sous les rails.
-Mansle|Quand naît le Guidon Manslois ?|1894|1924|1954|A|Ce club cycliste est l’un des|plus anciens de la commune.
-Mansle|Quel sport pratique le Guidon ?|Le judo|Le vélo|Le golf|B|Le club propose la route|et le vélo tout-terrain.
+Charmé|Que permet le passage sous la LGV ?|Navigation|Faune|Parking|B|Le boviduc laisse circuler|les animaux sous les rails.
+Mansle|Quand naît le Guidon Manslois ?|1924|1954|1894|C|Ce club cycliste est l’un des|plus anciens de la commune.
+Mansle|Quel sport pratique le Guidon ?|Le golf|Le vélo|Le judo|B|Le club propose la route|et le vélo tout-terrain.
 Mansle|Quel sport pratiquent les Coqs Rouges ?|Le rugby|Le tennis|Le football|C|Ce club rassemble des équipes|de jeunes et d’adultes.
-Mansle|Quand naissent les Coqs Rouges ?|1923|1953|1983|A|Le club a plus d’un siècle|d’histoire sportive.
-Mansle|Quel pays inspire Sang Mêlé ?|Le Maroc|Le Burkina Faso|Le Kenya|B|L’association valorise les arts|et les traditions de ce pays.
-Mansle|Quelle danse propose Arabesk ?|Le tango|La salsa|L’orientale|C|L’association fait découvrir|les danses du monde oriental.
-Mansle|Quand naît Mansle Danse ?|1979|1989|1999|A|Nanette Lavaud a créé|cette école de danse.
-Mansle|Qui a fondé Mansle Danse ?|Marie Curie|Nanette Lavaud|Édith Piaf|B|Elle a aussi lancé un stage|international de danse.
-Mansle|Combien de studios a Mansle Danse ?|Un|Deux|Trois|C|Ils sont répartis entre Mansle,|Ruffec et La Rochefoucauld.
-Mansle|Que signifie le A de FALM ?|Art|Athlétisme|Aventure|A|Le Foyer Art et Loisirs Manslois|propose de multiples activités.
-Mansle|Quand naît le club de pétanque ?|1966|1986|2006|B|Le club accueille les amateurs|et les compétiteurs.
-Mansle|Quel club entretient les sentiers ?|Les cyclistes|Les pêcheurs|Les randonneurs|C|Les bénévoles participent|au balisage des parcours.
+Mansle|Quand naissent les Coqs Rouges ?|1923|1983|1953|A|Le club a plus d’un siècle|d’histoire sportive.
+Mansle|Quel pays inspire Sang Mêlé ?|Burkina Faso|Le Kenya|Le Maroc|A|L’association valorise les arts|et les traditions de ce pays.
+Mansle|Quelle danse propose Arabesk ?|L’orientale|La salsa|Le tango|A|L’association fait découvrir|les danses du monde oriental.
+Mansle|Quand naît Mansle Danse ?|1999|1979|1989|B|Nanette Lavaud a créé|cette école de danse.
+Mansle|Qui a fondé Mansle Danse ?|Marie Curie|Édith Piaf|Nanette Lavaud|C|Elle a aussi lancé un stage|international de danse.
+Mansle|Combien de studios a Mansle Danse ?|Deux|Trois|Un|B|Ils sont répartis entre Mansle,|Ruffec et La Rochefoucauld.
+Mansle|Que signifie le A de FALM ?|Athlétisme|Art|Aventure|B|Le Foyer Art et Loisirs Manslois|propose de multiples activités.
+Mansle|Quand naît le club de pétanque ?|2006|1966|1986|C|Le club accueille les amateurs|et les compétiteurs.
+Mansle|Quel club entretient les sentiers ?|Les cyclistes|Randonneurs|Les pêcheurs|B|Les bénévoles participent|au balisage des parcours.
 Mansle|Quel sport utilise le boulodrome ?|La pétanque|Le cricket|Le tennis|A|Il se situe place Charles de Gaulle|près de la gendarmerie.
-Mansle|Combien de courts extérieurs de tennis ?|Un|Deux|Quatre|B|Le club dispose aussi|d’un espace couvert en hiver.
-Fontenille|Quel sport au stade Robert Viollet ?|Le golf|Le rugby|Le football|C|Le club de Fontenille y organise|ses entraînements.
-Mansle|Quand naît la société hippique ?|1875|1925|1975|A|Elle est liée à l’histoire|de l’hippodrome du Champion.
-Mansle|Quand fut tourné La Frairie ?|1968|1978|1988|B|Le film témoigne de la vie|festive du village.
-Mansle|Que montre le film La Frairie ?|Une régate|Un mariage|La fête locale|C|Le tournage a eu lieu|pendant la fête patronale.
-Mansle|Quel sport utilise une pagaie ?|Le kayak|Le tennis|Le tir à l’arc|A|Le club local propose|une école de pagaie.
-Mansle|Quel sport se pratique debout sur l’eau ?|Le crawl|Le paddle|Le plongeon|B|La base nautique propose|aussi cette activité.
+Mansle|Combien de courts extérieurs de tennis ?|Deux|Un|Quatre|A|Le club dispose aussi|d’un espace couvert en hiver.
+Fontenille|Quel sport au stade Robert Viollet ?|Le football|Le golf|Le rugby|A|Le club de Fontenille y organise|ses entraînements.
+Mansle|Quand naît la société hippique ?|1975|1925|1875|C|Elle est liée à l’histoire|de l’hippodrome du Champion.
+Mansle|Quand sort le film La Frairie ?|1968|1978|1988|B|Le film fut tourné dès 1975.|Il sort en salle en 1978.
+Mansle|Que montre le film La Frairie ?|Un mariage|Une régate|La fête locale|C|Le tournage a eu lieu|pendant la fête patronale.
+Mansle|Quel sport utilise une pagaie ?|Le tennis|Le tir à l’arc|Le kayak|C|Le club local propose|une école de pagaie.
+Mansle|Quel sport se pratique debout sur l’eau ?|Le plongeon|Le paddle|Le crawl|B|La base nautique propose|aussi cette activité.
 Mansle|Quel réseau protège la nature du site ?|EuroVelo|UNESCO|Natura 2000|C|Le club nautique sensibilise|à la biodiversité du fleuve.
-Mansle|Quand le Champion devient station nature ?|2020|2000|2010|A|Le site rassemble plusieurs|activités de plein air.
-Mansle|Quel sport utilise des cibles au Champion ?|Le golf|Le tir à l’arc|Le rugby|B|Des espaces permanents|sont aménagés sur le site.
-Mansle|Quel jeu de ballon se joue en kayak ?|Le handball|Le volley|Le kayak-polo|C|Cette discipline fait partie|des activités du club.
-Mansle|Quel village est en amont des parcours ?|Aunac|Cognac|Jarnac|A|Les itinéraires nautiques relient|Aunac au domaine d’Echoisy.
-Angoulême|Quel festival occupait Bourgine ?|Les Francos|Musiques Métisses|Les Vieilles Charrues|B|Cette île a longtemps accueilli|des événements musicaux.
-Angoulême|Quel sport utilise des rames à Bourgine ?|Le judo|Le golf|L’aviron|C|Le site accueille des clubs|de sports nautiques.
-Angoulême|Quand naît le club de kayak ?|1962|1982|2002|A|Le club forme des pratiquants|et des sportifs de compétition.
-Angoulême|Quel fleuve longe les parcours nautiques ?|La Loire|La Charente|La Seine|B|Les sorties permettent aussi|de découvrir la Touvre.
-La Rochelle|Quel sport jouent les Boucaniers ?|Le rugby|Le hockey|Le baseball|C|Ce club rochelais pratique|un sport venu des États-Unis.
+Mansle|Quand le Champion devient station nature ?|2020|2010|2000|A|Le site rassemble plusieurs|activités de plein air.
+Mansle|Quel sport utilise des cibles au Champion ?|Le tir à l’arc|Le rugby|Le golf|A|Des espaces permanents|sont aménagés sur le site.
+Mansle|Quel jeu de ballon se joue en kayak ?|Le kayak-polo|Le volley|Le handball|A|Cette discipline fait partie|des activités du club.
+Mansle|Quel village est en amont des parcours ?|Jarnac|Aunac|Cognac|B|Les itinéraires nautiques relient|Aunac au domaine d’Echoisy.
+Angoulême|Quel festival occupait Bourgine ?|Les Francos|Les Charrues|Musiques Métis.|C|Cette île a longtemps accueilli|des événements musicaux.
+Angoulême|Quel sport utilise des rames à Bourgine ?|Le golf|L’aviron|Le judo|B|Le site accueille des clubs|de sports nautiques.
+Angoulême|Quand naît le club de kayak ?|1982|1962|2002|B|Le club forme des pratiquants|et des sportifs de compétition.
+Angoulême|Quel fleuve longe les parcours nautiques ?|La Seine|La Loire|La Charente|C|Les sorties permettent aussi|de découvrir la Touvre.
+La Rochelle|Quel sport jouent les Boucaniers ?|Le rugby|Le baseball|Le hockey|B|Ce club rochelais pratique|un sport venu des États-Unis.
 La Rochelle|Quel sport pratique Rupella ?|Le basket|Le tennis|Le golf|A|Le nom Rupella rappelle|l’identité de la ville.
-La Rochelle|Quel sport utilise un volant ?|Le billard|Le badminton|Le baseball|B|Un club rochelais est consacré|à cette discipline.
-La Rochelle|Quel sport pratique le club BMX ?|Le surf|Le ski|Le vélo|C|Le BMX se pratique|sur un vélo spécifique.
-Poitiers|Quand naît le Stade poitevin ?|1900|1950|2000|A|Ce club rassemble plusieurs|disciplines sportives.
+Cellettes|Quand construit-on les fours à chaux ?|Vers 1650|Vers 1850|Vers 1950|B|L’usine fut exploitée|jusqu’en 1956.
+Cellettes|Quel siècle pour le logis d’Échoisy ?|XXe|XVIIe|XIIIe|B|Le domaine conserve ce logis|et son patrimoine industriel.
+Poitiers|Quand naît le Stade poitevin ?|2000|1950|1900|C|Ce club rassemble plusieurs|disciplines sportives.
 Poitiers|Quel sport pratique le PB86 ?|Le rugby|Le basket|Le volley|B|Le nombre 86 rappelle|le département de la Vienne.
-Poitiers|Quand naît le club de football ?|1901|1941|1921|C|Le Stade poitevin possède|une longue histoire sportive.
-Mansle|Que mêlent les balades sonores ?|Nature et sport|Cuisine et danse|Théâtre et golf|A|Le club fait découvrir|la biodiversité en canoë.
-Mansle|Qui a donné leur nom aux Coqs Rouges ?|Marius Sauvage|Paul Mairat|Jean Lanson|A|Le stade de football porte|aujourd’hui son nom.
+Poitiers|Quand naît le club de football ?|1941|1901|1921|C|Le Stade poitevin possède|une longue histoire sportive.
+Mansle|Que mêlent les balades sonores ?|Cuisine et danse|Théâtre et golf|Nature et sport|C|Le club fait découvrir|la biodiversité en canoë.
+Mansle|Qui a donné leur nom aux Coqs Rouges ?|Jean Lanson|Paul Mairat|Marius Sauvage|C|Le stade de football porte|aujourd’hui son nom.
 Mansle|Quel métier exerçait Marius Sauvage ?|Boulanger|Cordonnier|Menuisier|B|Cet artisan manslois venait|du Bordelais.
-Mansle|Quel sport figura aux statuts du club ?|Le ski|Le surf|Le tir|C|Les Coqs Rouges proposaient aussi|des activités hors football.
-Mansle|Sur combien de sites joua le club ?|Trois|Six|Neuf|A|Champion, Moulin à Vent|et stade Marius Sauvage.
-Mansle|Quand démolit-on le château ?|1789|1889|1989|B|La mairie fut bâtie|à son emplacement.
-Mansle|Que reste-t-il du château en mairie ?|Un donjon|Un fossé|Une porte|C|Cette porte Renaissance|est visible dans le hall.
-Mansle|Quel jour avait lieu la foire mensuelle ?|Le 25|Le 10|Le 15|A|Elle animait autrefois|l’actuel square de Verdun.
-Mansle|Que fabriquait une usine mansloise ?|Des vélos|Des pantoufles|Des violons|B|La fabrication de charentaises|faisait vivre des ouvriers.
-Mansle|Quel édifice fut détruit en 1940 ?|La mairie|La gare|Le clocher|C|Il fut reconstruit|après la guerre.
-Mansle|Qu’est-ce qu’un fanum antique ?|Un temple|Un marché|Un théâtre|A|Des vestiges ont été découverts|près de la piscine actuelle.
-Fontclaireau|Quel saint a son église à Fontclaireau ?|Paul|Pierre|Michel|B|L’église remonte|au début du XIe siècle.
-Mansle|Qui créa la section loisirs des Coqs ?|Paul Mairat|Jean Lanson|Pascal Labrunie|C|Il a consacré quarante ans|au football manslois.
-Mansle|Que trouve-t-on sous le pont ?|Un lavoir|Un tunnel|Une chapelle|A|Ce patrimoine rappelle|les usages anciens du fleuve.
-Saint-Groux|Quel jour projetait-on des films en 1948 ?|Dimanche|Lundi|Jeudi|A|Les séances avaient lieu|au café des Pêcheurs.
-Saint-Groux|Quel café accueillait le cinéma en 1948 ?|Des Sports|Des Pêcheurs|De la Gare|B|Les séances cessèrent à l’ouverture|du cinéma de Mansle.
+Mansle|Quel sport figura aux statuts du club ?|Le ski|Le tir|Le surf|B|Les Coqs Rouges proposaient aussi|des activités hors football.
+Mansle|Sur combien de sites joua le club ?|Six|Neuf|Trois|C|Champion, Moulin à Vent|et stade Marius Sauvage.
+Mansle|Quand démolit-on le château ?|1989|1889|1789|B|La mairie fut bâtie|à son emplacement.
+Mansle|Que reste-t-il du château en mairie ?|Une porte|Un donjon|Un fossé|A|Cette porte Renaissance|est visible dans le hall.
+Mansle|Quel jour avait lieu la foire mensuelle ?|Le 25|Le 15|Le 10|A|Elle animait autrefois|l’actuel square de Verdun.
+Mansle|Que fabriquait une usine mansloise ?|Des pantoufles|Des violons|Des vélos|A|La fabrication de charentaises|faisait vivre des ouvriers.
+Mansle|Quel édifice fut détruit en 1940 ?|La gare|La mairie|Le clocher|C|Il fut reconstruit|après la guerre.
+Mansle|Qu’est-ce qu’un fanum antique ?|Un théâtre|Un temple|Un marché|B|Des vestiges ont été découverts|près de la piscine actuelle.
+Fontclaireau|Quel saint a son église à Fontclaireau ?|Paul|Michel|Pierre|C|L’église remonte|au début du XIe siècle.
+Mansle|Qui créa la section loisirs des Coqs ?|Paul Mairat|Jean Lanson|P. Labrunie|C|Il a consacré quarante ans|au football manslois.
+Mansle|Que trouve-t-on sous le pont ?|Un tunnel|Un lavoir|Une chapelle|B|Ce patrimoine rappelle|les usages anciens du fleuve.
+Saint-Groux|Quel jour projetait-on des films en 1948 ?|Jeudi|Dimanche|Lundi|B|Les séances avaient lieu|au café des Pêcheurs.
+Saint-Groux|Quel café accueillait le cinéma en 1948 ?|De la Gare|Des Pêcheurs|Des Sports|B|Les séances cessèrent à l’ouverture|du cinéma de Mansle.
 Mansle|Qui a réalisé La Frairie ?|Jacques Tati|Jean Renoir|F. Chauvaud|C|Francis Chauvaud a filmé|la fête annuelle de Mansle.
-Mansle|Quel prix a reçu La Frairie en 1978 ?|Prix du public|Palme d’or|Un César|A|Le film fut distingué|au festival de Chamrousse.
-Mansle|Combien dure le film La Frairie ?|30 minutes|90 minutes|180 minutes|B|Ce documentaire raconte|la vie festive de Mansle.
-Mansle|En quelle année revoit-on La Frairie restaurée ?|2016|2026|2006|B|Le film restauré est projeté|le 14 novembre à Mansle.
+Mansle|Quel prix a reçu La Frairie en 1978 ?|Palme d’or|Prix du public|Un César|B|Le film fut distingué|au festival de Chamrousse.
+Mansle|Combien dure le film La Frairie ?|90 minutes|180 minutes|30 minutes|A|Ce documentaire raconte|la vie festive de Mansle.
+Mansle|Quand revoit-on La Frairie restaurée ?|2006|2026|2016|B|Le film restauré est projeté|le 14 novembre à Mansle.
 Mansle|Quel métier exerçait J.-P. Pinoteau ?|Pâtissier|Coiffeur|Menuisier|A|Il confectionnait des gâteaux|pour les Parisiens.
-Mansle|À quel jeu TV participa J.-P. Pinoteau ?|Intervilles|Mr Cinéma|Fort Boyard|B|Ce passionné du septième art|était aussi collectionneur.
-Mansle|Que collectionnait J.-P. Pinoteau ?|Des timbres|Des vélos|Objets de cinéma|C|Il a présenté des expositions|à la médiathèque de Mansle.
-Mansle|En quelle année tourne-t-on La Frairie ?|1975|1985|1995|A|Le documentaire sort en salle|trois ans après le tournage.
-Mansle|Où eut lieu la première de La Frairie ?|À la gare|Salle des fêtes|Au stade|B|Les habitants assistèrent|à la projection en 1978.
-Mansle|Quel mois eut lieu cette avant-première ?|Mars|Juin|Octobre|C|Le film fut présenté à Mansle|en octobre 1978.
-Mansle|Quel grand hôtel occupait la rue Grande ?|Hôtel de l’Étoile|Hôtel du Nord|Hôtel de Paris|A|Des cartes postales anciennes|montrent cet établissement.
-Mansle|Qu’est devenue l’ancienne gare ?|Une école|Une habitation|Un musée|B|Elle accueillait autrefois|le train du Petit Mairat.
-Mansle|Qui a réalisé À Terre Promise ?|Francis Chauvaud|Jacques Tati|L. Bernardin|C|Lionel Bernardin a tourné|notamment à Mansle.
+Mansle|À quel jeu TV participa J.-P. Pinoteau ?|Intervilles|Fort Boyard|Mr Cinéma|C|Ce passionné du septième art|était aussi collectionneur.
+Mansle|Que collectionnait J.-P. Pinoteau ?|Des vélos|Objets de films|Des timbres|B|Il a présenté des expositions|à la médiathèque de Mansle.
+Mansle|En quelle année tourne-t-on La Frairie ?|1995|1985|1975|C|Le documentaire sort en salle|trois ans après le tournage.
+Mansle|Où eut lieu la première de La Frairie ?|Au stade|À la gare|Salle des fêtes|C|Les habitants assistèrent|à la projection en 1978.
+Mansle|Quel mois eut lieu cette avant-première ?|Mars|Octobre|Juin|B|Le film fut présenté à Mansle|en octobre 1978.
+Mansle|Quel hôtel occupait la rue Grande ?|Hôtel du Nord|Hôtel de Paris|L’Étoile|C|Des cartes postales anciennes|montrent cet établissement.
+Mansle|Qu’est devenue l’ancienne gare ?|Une habitation|Une école|Un musée|A|Elle accueillait autrefois|le train du Petit Mairat.
+Mansle|Qui a réalisé À Terre Promise ?|L. Bernardin|F. Chauvaud|Jacques Tati|A|Lionel Bernardin a tourné|notamment à Mansle.
