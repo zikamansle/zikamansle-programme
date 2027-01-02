@@ -1,12 +1,17 @@
+
 name: ZikaTV - Transfert des quiz
 
 on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: "Identifiant de la génération"
+        description: "Identifiant de la generation"
         required: true
         default: "53233691055"
+      lot:
+        description: "Numero du lot ou 0 pour tous"
+        required: true
+        default: "0"
 
 permissions:
   contents: read
@@ -19,24 +24,25 @@ concurrency:
 jobs:
   transfert:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 180
 
     steps:
-      - name: Recuperer le premier lot
+      - name: Recuperer les videos
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.run_id }}
-          name: zikatv-quiz-lot-1
+          pattern: zikatv-quiz-lot-${{ inputs.lot == '0' && '*' || inputs.lot }}
           path: exports
 
-      - name: Tester le transfert
+      - name: Transferer les quiz
         env:
           ZIKATV_UPLOAD_TOKEN: ${{ secrets.ZIKATV_UPLOAD_TOKEN }}
         run: |
           python3 - <<'PY'
           import os
           import json
+          import time
           import urllib.request
           from pathlib import Path
 
@@ -44,7 +50,7 @@ jobs:
           token = os.environ["ZIKATV_UPLOAD_TOKEN"]
           chunk = 32 * 1024 * 1024
 
-          def api(route, method, data, headers=None):
+          def api(route, method="GET", data=None, headers=None):
               h = {
                   "Authorization": "Bearer " + token,
                   "Content-Type": "application/json"
@@ -59,37 +65,84 @@ jobs:
               with urllib.request.urlopen(req, timeout=180) as r:
                   return json.load(r)
 
+          def normalize(value):
+              return str(value or "").strip().lower().removesuffix(".mp4")
+
+          def existing():
+              result = api("list")
+              rows = result.get("items")
+              if not isinstance(rows, list) or not rows:
+                  raise RuntimeError("Mediatheque inaccessible ou vide")
+              names = set()
+              for row in rows:
+                  for key in ("name", "title", "filename", "originalName"):
+                      if row.get(key):
+                          names.add(normalize(row[key]))
+              if not names:
+                  raise RuntimeError("Noms des videos indisponibles")
+              return names
+
           files = sorted(Path("exports").rglob("*.mp4"))
           if not files:
               raise RuntimeError("Aucune video disponible")
 
-          f = files[0]
-          print("Test :", f.name, flush=True)
+          known = existing()
+          sent = 0
+          skipped = 0
 
-          s = api("start", "POST", {
-              "name": f.name,
-              "size": f.stat().st_size
-          })
+          for index, f in enumerate(files, 1):
+              key = normalize(f.name)
 
-          parts = []
-          with f.open("rb") as stream:
-              n = 1
-              while True:
-                  data = stream.read(chunk)
-                  if not data:
-                      break
-                  result = api("part", "PUT", data, {
-                      "Content-Type": "application/octet-stream",
-                      "X-Upload-Session": s["session"],
-                      "X-Part-Number": str(n)
-                  })
-                  parts.append(result["part"])
-                  print("Morceau", n, "transfere", flush=True)
-                  n += 1
+              print(f"[{index}/{len(files)}] {f.name}", flush=True)
 
-          result = api("complete", "POST", {
-              "session": s["session"],
-              "parts": parts
-          })
-          print("Resultat :", result)
+              if key in known:
+                  print("Deja presente", flush=True)
+                  skipped += 1
+                  continue
+
+              s = api("start", "POST", {
+                  "name": f.name,
+                  "size": f.stat().st_size
+              })
+
+              parts = []
+
+              with f.open("rb") as stream:
+                  n = 1
+                  while True:
+                      data = stream.read(chunk)
+                      if not data:
+                          break
+
+                      result = api("part", "PUT", data, {
+                          "Content-Type": "application/octet-stream",
+                          "X-Upload-Session": s["session"],
+                          "X-Part-Number": str(n)
+                      })
+
+                      parts.append(result["part"])
+                      n += 1
+
+              result = api("complete", "POST", {
+                  "session": s["session"],
+                  "parts": parts
+              })
+
+              if not result.get("ok"):
+                  raise RuntimeError("Finalisation non confirmee")
+
+              known = existing()
+
+              if key not in known:
+                  raise RuntimeError(
+                      "Nom absent de la mediatheque : "
+                      + f.name
+                  )
+
+              sent += 1
+              print("Transfert confirme", flush=True)
+              time.sleep(2)
+
+          print("Videos transferees :", sent)
+          print("Videos deja presentes :", skipped)
           PY
