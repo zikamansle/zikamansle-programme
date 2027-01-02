@@ -112,3 +112,20 @@ Vienne|Quel écran ouvre en 1987 ?|Omnimax|Kinémax|Solido|B|Son écran plat mes
 Charente-Maritime|Fort Boyard est entre Oléron et…|Ré|Madame|Aix|C|Le fort devait protéger|les accès maritimes de Rochefort.
 Charente-Maritime|Boyard vient d’un mot de quelle langue ?|Néerlandais|Italien|Espagnol|A|Le nom vient d’un ancien terme|désignant un banc de sable.
 Poitiers|De quel siècle date le baptistère ?|Du XVe|Du Ve|Du XIXe|B|Saint-Jean est un rare témoin|des débuts du christianisme.
+Puyréaux|Que signifie le nom Puyréaux ?|Colline royale|Val fleuri|Bois sacré|A|Le nom vient du latin|podium régale.
+Puyréaux|De quand date la cloche de Puyréaux ?|1687|1487|1887|B|La cloche de Saint-Laurent|est protégée comme objet historique.
+Puyréaux|Quel arbre pousse près de la gare ?|Un chêne|Un hêtre|Un if|C|Un arbre semblable se trouve|près de la gare de Saint-Ciers.
+Puyréaux|De quoi est faite la serge ?|De laine|De cuir|De soie|A|Des artisans fabriquaient autrefois|cette étoffe à Puyréaux.
+Aunac|Quel arbre a donné son nom à Aunac ?|Le pin|L’aulne|Le bouleau|B|Le nom du village dérive|du nom de cet arbre.
+Aunac|Quand disparaît le château d’Aunac ?|1660|1960|1860|C|Il faisait face au château de Bayers|sur la vallée de la Charente.
+Aunac|À quel saint est dédiée l’église ?|Sixte|Paul|Michel|A|Cette église d’origine romane|fut restaurée au XVIIe siècle.
+Aunac|Que ferait la Pierre Folle ?|Elle flotte|Elle tremble|Elle chante|B|Selon la légende, elle réagit|à la cloche de Couture.
+Cellettes|Que signifie le latin cella ?|Un pont|Un marché|Un monastère|C|Ce mot est à l’origine du nom|de Cellettes et de Cellefrouin.
+Cellettes|Que produisait l’usine d’Echoisy ?|De la chaux|Du verre|Du savon|A|Le domaine conserve des traces|de cette activité industrielle.
+Cellettes|De quel siècle date le château ?|Du XIIe|Du XVIe|Du XIXe|B|Il est inscrit au titre des|monuments historiques depuis 2004.
+Saint-Groux|Quel est le seul hameau du village ?|Bayers|Echoisy|Villorioux|C|La prairie de Villorioux|est bordée par l’Étouyer.
+Saint-Groux|Comment franchir le fleuve à pied ?|Bac à chaîne|Tunnel|Téléphérique|A|Le bac permet de rejoindre|le sentier vers Mansle.
+Nanclars|Quel métier faisait vivre Nanclars ?|Marin|Colporteur|Mineur|B|Ces marchands ambulants vendaient|notamment de la coutellerie.
+Nanclars|Quel saint a son église à Nanclars ?|Léger|André|Michel|C|Cette église romane dépendait|de l’abbaye de Saint-Cybard.
+Nanclars|Qu’est-ce qu’une maison à balet ?|Maison à étage|Une grange|Un moulin|A|Un escalier extérieur couvert|dessert son étage.
+Mansle|Quel sport animait jadis le Champion ?|Le tennis|Les courses|Le rugby|B|Le site était connu autrefois|pour ses courses de chevaux.
