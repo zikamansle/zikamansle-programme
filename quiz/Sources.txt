@@ -191,3 +191,33 @@ https://multimedia.inrap.fr/atlas/Ligne-a-grande-vitesse-Tours-Bordeaux/sites/32
 
 64  Quel village abrite le site de la Brangerie ?
 https://multimedia.inrap.fr/atlas/Ligne-a-grande-vitesse-Tours-Bordeaux/sites/3295/La-Brangerie
+
+65  Quel animal est le baudet du Poitou ?
+https://pnr.parc-marais-poitevin.fr/races-locales-et-varietes-domestiques/
+
+66  Marans a donné son nom à quel animal ?
+https://pnr.parc-marais-poitevin.fr/races-locales-et-varietes-domestiques/
+
+67  Quelle plante locale est préservée ?
+https://pnr.parc-marais-poitevin.fr/races-locales-et-varietes-domestiques/
+
+68  Que protègent les digues du marais ?
+https://pnr.parc-marais-poitevin.fr/mosaique/territoire-marais-desseche/
+
+69  Quelle céréale pousse au marais sec ?
+https://pnr.parc-marais-poitevin.fr/mosaique/territoire-marais-desseche/
+
+70  Quel animal pêche dans le marais ?
+https://pnr.parc-marais-poitevin.fr/wp-content/uploads/brochure-marais-poitevin-fil-eau-2022-pnrmp-1.pdf
+
+71  Quel estuaire borde Cordouan ?
+https://whc.unesco.org/fr/list/1625/
+
+72  Quelle est la hauteur de Cordouan ?
+https://whc.unesco.org/fr/list/1625/
+
+73  Quand Cordouan rejoint-il l’UNESCO ?
+https://whc.unesco.org/fr/list/1625/
+
+74  Qui a conçu le phare de Cordouan ?
+https://whc.unesco.org/fr/list/1625/
