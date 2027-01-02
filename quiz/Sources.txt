@@ -90,7 +90,7 @@ https://www.rtl.fr/culture/culture-generale/francois-ier-que-s-est-il-vraiment-p
 30  Quelle tour peut-on voir à Saveilles ?
 https://www.destination-nordcharente.com/activites/activites-loisirs/vadrouilles-a-pied/balades-nature-et-patrimoine/5674974_visite-des-exterieurs-et-de-la-chapelle-du-chateau-de-saveilles/
 
-31  Combien pèse la table de la Grosse Pérotte ?
+31  Quel poids pour la Grosse Pérotte ?
 https://www.destination-nordcharente.com/activites/activites-loisirs/escapades-a-velo/5774661_megalithes-la-grosse-perotte/
 
 32  Quelle curiosité fermait la Jacquille ?
@@ -108,13 +108,13 @@ https://www.destination-nordcharente.com/nos-experiences/decouvrez-le-neolithiqu
 36  Pourquoi détruit-on un tumulus en 1840 ?
 https://www.destination-nordcharente.com/activites/visites-historiques/5774726_megalithes-la-pierre-du-sacrifice/
 
-37  Comment nomme-t-on les dolmens de Fontenille ?
+37  Comment nomme-t-on ces dolmens de Fontenille ?
 https://www.destination-nordcharente.com/wp-content/uploads/2025/07/nord-charente-patrimoine-neolithique-livret.pdf
 
 38  De quelle époque datent les mégalithes ?
 https://www.destination-nordcharente.com/wp-content/uploads/2025/07/nord-charente-patrimoine-neolithique-livret.pdf
 
-39  À quoi servaient les tumulus du Ruffécois ?
+39  À quoi servaient les tumulus ?
 https://www.destination-nordcharente.com/wp-content/uploads/2025/07/nord-charente-patrimoine-neolithique-livret.pdf
 
 40  Où se trouve la Motte de la Jacquille ?
@@ -135,16 +135,16 @@ https://www.destination-nordcharente.com/wp-content/uploads/2025/05/charmants-vi
 45  Quel château évoque Versailles ?
 https://charentestourisme.com/wp-content/uploads/2025/02/DP-OT-Sud-Charente-2025.pdf
 
-46  Qui a agrandi le château de la Mercerie ?
+46  Qui a agrandi la Mercerie ?
 https://charentestourisme.com/wp-content/uploads/2025/02/DP-OT-Sud-Charente-2025.pdf
 
 47  Quel cépage domine le vignoble du cognac ?
 https://www.cognac.fr/decouvrir/vignoble/les-cepages/
 
-48  Quel insecte a ravagé les vignes au XIXe siècle ?
+48  Quel insecte a ravagé les vignes ?
 https://www.cognac.fr/decouvrir/vignoble/les-cepages/
 
-49  Quel cépage dominait avant le phylloxéra ?
+49  Quel cépage avant le phylloxéra ?
 https://www.cognac.fr/decouvrir/vignoble/les-cepages/
 
 50  Combien de crus compte le cognac ?
@@ -156,10 +156,10 @@ https://www.cognac.fr/decouvrir/spiritueux-unique/une-culture-une-histoire/
 52  Combien de distillations pour le cognac ?
 https://www.cognac.fr/decouvrir/spiritueux-unique/une-culture-une-histoire/
 
-53  En quelle année naît le festival de Confolens ?
+53  Quand naît le festival de Confolens ?
 https://www.mairie-confolens.fr/festival-danses-et-musiques-du-monde/
 
-54  Comment s’appelle la mascotte de Confolens ?
+54  Quelle mascotte pour Confolens ?
 https://festivaldeconfolens.com/
 
 55  Que fabriquait la Corderie royale ?
@@ -174,10 +174,10 @@ https://ww2.ac-poitiers.fr/daac/spip.php?id_article=1690&page=artpdf
 58  Quel marais surnomme-t-on Venise verte ?
 https://www.niortmaraispoitevin.com/explorer-la-destination/le-marais-poitevin/
 
-59  Sur combien de départements s’étend le marais poitevin ?
+59  Marais poitevin : combien de départements ?
 https://www.niortmaraispoitevin.com/explorer-la-destination/le-marais-poitevin/
 
-60  Quelle abbatiale est inscrite à l’UNESCO depuis 1983 ?
+60  Quelle abbatiale est classée à l’UNESCO ?
 https://whc.unesco.org/fr/list/230/
 
 61  Où se trouve le site de la Grande Brousse ?
@@ -186,7 +186,7 @@ https://multimedia.inrap.fr/atlas/Ligne-a-grande-vitesse-Tours-Bordeaux/sites/32
 62  Où se trouve la villa de l’Ouche Torse ?
 https://multimedia.inrap.fr/atlas/Ligne-a-grande-vitesse-Tours-Bordeaux/sites/3290/L-Ouche-Torse
 
-63  Combien de tombes anciennes au Mas de Champ Redon ?
+63  Combien de tombes au Mas de Champ Redon ?
 https://multimedia.inrap.fr/atlas/Ligne-a-grande-vitesse-Tours-Bordeaux/sites/3291/Le-Mas-de-Champ-Redon
 
 64  Quel village abrite le site de la Brangerie ?
