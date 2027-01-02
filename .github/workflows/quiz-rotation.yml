@@ -26,3 +26,25 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: python3 tools/zika-hls/quiz-rotation.py
+      - name: Vérifier le direct public
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, time
+          base = 'https://tv.zikamansle.fr/flux-direct/'
+          headers = {'User-Agent':'ZikaTV-Supervision/1.0 (+https://tv.zikamansle.fr/)'}
+          def get(path):
+              req=urllib.request.Request(base+path,headers=headers)
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  return r.read()
+          for attempt in range(3):
+              try:
+                  status=json.loads(get('status?basis=source'))
+                  assert status.get('enabled') and status.get('continuous'), 'Flux inactif'
+                  manifest=get('live.m3u8').decode()
+                  assert manifest.startswith('#EXTM3U') and '#EXT-X-MAP:' in manifest and '#EXTINF:' in manifest, 'Manifest HLS invalide'
+                  print('Direct HLS public vérifié :',status.get('current',{}).get('title','programme en cours'),flush=True)
+                  break
+              except Exception:
+                  if attempt==2:raise
+                  time.sleep(10)
+          PY
