@@ -156,7 +156,12 @@ def plan(cfg,archive,now):
         for k,w in zip(wanted,WINDOWS):
             if k in already:continue
             r=choose(cfg,ev,d,k,w,m,filler(m),now)
-            if r:log.append(r);already.add(k)
+            if r:
+                # A repeating 24-hour fallback is one event; keep the draft slot matching the quiz time.
+                hh=paris(r["start"]).strftime("%H:%M")
+                if r["slot"]=="00:00" and hh>="06:00":
+                    r["slot"]=max((slot for slot,_ in defaults if slot<=hh),default="00:00")
+                log.append(r);already.add(k)
             else:print(f"ATTENTION {d} : pas de raccord sûr pour {k}",flush=True)
     shift=0
     for e in events:
@@ -168,6 +173,11 @@ def plan(cfg,archive,now):
         if cfg["epoch"]+a["tick"]/12.8>=now+120000:
             if a["tick"]+ticks(a["sequence"],m)!=b["tick"] or a["seq"]+segs(a["sequence"],m)!=b["seq"]:
                 raise ValueError(f"Raccord futur invalide: {a['name']}")
+    # As in the existing playout controller, keep the current anchor and all future anchors.
+    # The public HLS seek window is four minutes; fifteen minutes of safety avoids compiling months of expired slots.
+    if not initial and len(events)>180:
+        keep=max((i for i,e in enumerate(events) if cfg["epoch"]+e["tick"]/12.8<now-900000),default=0)
+        if keep>0:cfg["control"]["events"]=events[keep:]
     return log,q
 
 def update_archive(archive,log,cfg,now):
