@@ -129,3 +129,22 @@ Nanclars|Quel métier faisait vivre Nanclars ?|Marin|Colporteur|Mineur|B|Ces mar
 Nanclars|Quel saint a son église à Nanclars ?|Léger|André|Michel|C|Cette église romane dépendait|de l’abbaye de Saint-Cybard.
 Nanclars|Qu’est-ce qu’une maison à balet ?|Maison à étage|Une grange|Un moulin|A|Un escalier extérieur couvert|dessert son étage.
 Mansle|Quel sport animait jadis le Champion ?|Le tennis|Les courses|Le rugby|B|Le site était connu autrefois|pour ses courses de chevaux.
+Aussac-Vadalle|Quelle sainte est honorée à Puymerle ?|Quitterie|Anne|Cécile|A|Sa chapelle est un vestige|de l’ancien ermitage.
+Aussac-Vadalle|Quel mois animait la foire de Puymerle ?|Mars|Mai|Août|B|Une frairie se tenait également|près de l’ancien ermitage.
+Aussac-Vadalle|Quel pouvoir prêtait-on au puits ?|Rajeunir|Prédire|Soulager|C|Selon la tradition, son eau|apaisait les douleurs.
+Luxé|Quel Romain aurait donné son nom à Luxé ?|Lucius|César|Néron|A|Le nom aurait évolué|au fil des siècles.
+Luxé|Quel spectacle existait à la Terne ?|Le cirque|Le théâtre|Le cinéma|B|La cité antique possédait aussi|un port sur le fleuve.
+Tourriers|Quelle famille possédait Tourriers ?|Les Valois|Les Bourbon|La Rochefoucauld|C|Cette famille conserva la seigneurie|jusqu’à la fin du XVIIIe siècle.
+Tourriers|Que signifie le mot essart ?|Terre défrichée|Étang|Carrière|A|Le Grand Essart rappelle|un ancien défrichement.
+Tourriers|Quel saint a son église à Tourriers ?|Martin|Hilaire|Léger|B|Elle aurait autrefois servi|de chapelle au château.
+Tourriers|En quoi est faite la plaque de cocher ?|Bois|Cuivre|Fonte|C|Elle remonte au Second Empire|et rappelle la route impériale.
+Ligné|Quel était l’ancien nom de Ligné ?|Ligné les Bois|Ligné-sur-Mer|Ligné-le-Fort|A|Le village prit son nom actuel|pendant la Révolution.
+Ligné|Combien de tombes médiévales à Ligné ?|30|70|120|B|Le cimetière conserve des pierres|des XIIe et XIIIe siècles.
+Ligné|Quel cru de cognac trouve-t-on à Ligné ?|Borderies|Bons Bois|Fins Bois|C|La vigne fait partie de l’histoire|agricole de la commune.
+Saint-Ciers|Quel surnom portait le train local ?|Petit Mairat|Petit Bleu|Petit Louis|A|Ce surnom rappelait le nom|d’un élu charentais.
+Saint-Ciers|Quand ouvre la ligne du Petit Mairat ?|1881|1911|1951|B|Elle reliait Luxé à Saint-Angeau|en moins d’une heure.
+Saint-Ciers|Quand ferme la ligne du Petit Mairat ?|1929|1959|1939|C|Ce train local était aussi|appelé le tortillard.
+Saint-Ciers|Quel moulin porte un nom d’animal ?|L’Oiseau|Le Renard|Le Loup|A|Trois anciens moulins bordent|la vallée de la Bonnieure.
+Charmé|Quel arbre a donné son nom à Charmé ?|Le chêne|Le charme|Le pin|B|Le nom évoque un lieu|où poussaient des charmes.
+Charmé|Quelles fleurs poussent aux Couradeaux ?|Les tulipes|Les roses|Les orchidées|C|Le bois est protégé comme|espace naturel sensible.
+Charmé|Que permet le passage sous la LGV ?|Passage animal|Navigation|Stationnement|A|Le boviduc laisse circuler|les animaux sous les rails.
