@@ -1,0 +1,117 @@
+name: ZikaTV - Quiz après La Palmyre
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/quiz-palmyre-2027-01-02.yml'
+permissions:
+  contents: read
+concurrency:
+  group: zikatv-quiz-rotation
+  cancel-in-progress: false
+jobs:
+  insertion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Préparer R2
+        run: python3 -m pip install --disable-pip-version-check 'boto3>=1.40,<2'
+      - name: Avancer le quiz sans couper le reportage
+        env:
+          R2_ACCOUNT_ID: 'f11ff33e7d29a49f59e1a9d7432a221a'
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python3 - <<'PY'
+          import copy,datetime as dt,json,os,time,uuid
+          import boto3
+          from botocore.config import Config
+          from zoneinfo import ZoneInfo
+          s3=boto3.client("s3",endpoint_url="https://"+os.environ["R2_ACCOUNT_ID"]+".r2.cloudflarestorage.com",region_name="auto",aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"],config=Config(retries={"max_attempts":3,"mode":"standard"}))
+          bucket="zikamansle-tv"
+          cat="hls-unified-test/v2/production-catalog.json"
+          arch="regie-programmation/v1/archives.json"
+          def read(key):
+              o=s3.get_object(Bucket=bucket,Key=key);raw=o["Body"].read()
+              return json.loads(raw),o["ETag"],raw
+          def write(key,v,etag):
+              s3.put_object(Bucket=bucket,Key=key,Body=json.dumps(v,ensure_ascii=False,separators=(",",":")).encode(),ContentType="application/json",IfMatch=etag)
+          c,ce,raw=read(cat);a,ae,araw=read(arch)
+          m={x["id"]:x for x in c["clips"]}
+          events=c["control"]["events"]
+          pal="1798465993063-9e9d28ca-c79e-4160-ac6c-7b1c35421fee"
+          quiz="1798863329878-547626a4-35a7-40a7-8518-609e85ea9b24"
+          def key(v):return v if isinstance(v,str) else v["id"]
+          def ticks(v):return sum(m[key(x)]["ticks"]["video"] for x in v)
+          def count(v):return sum(len(m[key(x)]["segments"]) for x in v)
+          def local(t):return dt.datetime.fromtimestamp(t/1000,ZoneInfo("Europe/Paris"))
+          def ms(e):return c["epoch"]+e["tick"]/12.8
+          now=time.time()*1000
+          i=next(i for i,e in enumerate(events) if local(ms(e)).isoformat()[:16]=="2027-01-02T06:00" and e["name"].startswith("Le réveil ZikaTV"))
+          j=next(j for j,e in enumerate(events) if local(ms(e)).isoformat()[:16]=="2027-01-02T10:00" and e["name"].startswith("Le grand magazine"))
+          e=events[i];f=events[j]
+          assert i<j and e["sequence"][11]["id"]==pal and f["sequence"][9]["id"]==quiz
+          assert not any(key(x)==quiz for x in e["sequence"])
+          assert m[quiz]["validated"] and m[quiz]["category"]=="quiz"
+          # The deployed longLeads transformation moves a jingle within the first twelve clips;
+          # it leaves their total segment count, duration and remaining sequence unchanged.
+          prefix=e["sequence"][:12];rest=e["sequence"][12:]
+          boundary=e["tick"]+ticks(prefix);seq=e["seq"]+count(prefix)
+          assert seq==125232 and local(c["epoch"]+boundary/12.8).strftime("%H:%M:%S")=="07:18:10"
+          assert c["epoch"]+boundary/12.8>now+120000,"Reportage déjà trop proche de la fin"
+          inds=[32,33,36]
+          removed=[e["sequence"][n] for n in inds]
+          assert [key(x) for x in removed]==["ident-cartouche-v3-expositions","ident-jingle-4","ident-signature-v3"]
+          assert ticks(removed)==ticks([f["sequence"][9]])
+          replacement=[copy.deepcopy(f["sequence"][9])]+[copy.deepcopy(x) for n,x in enumerate(e["sequence"]) if n>=12 and n not in inds]
+          assert ticks(replacement)==ticks(rest)
+          delta=count(replacement)-count(rest)
+          # Preserve every original segment index until the actual end of the current film.
+          # Keep the original anchor immutable; new event supersedes it only at this exact boundary.
+          future={**copy.deepcopy(e),"seq":seq,"tick":boundary,"sequence":replacement}
+          assert future["tick"]+ticks(replacement)==events[i+1]["tick"]
+          assert future["seq"]+count(replacement)==events[i+1]["seq"]+delta
+          for k in range(i+1,j+1):events[k]["seq"]+=delta
+          old=f["sequence"];f["sequence"]=old[:9]+copy.deepcopy(removed)+old[10:]
+          assert ticks(f["sequence"])==ticks(old)
+          assert count(f["sequence"])-count(old)==-delta
+          events.insert(i+1,future)
+          assert all(x["tick"]<y["tick"] and x["seq"]<y["seq"] for x,y in zip(events,events[1:]))
+          for x,y in zip(events[i+1:],events[i+2:]):
+              assert x["tick"]+ticks(x["sequence"])==y["tick"] and x["seq"]+count(x["sequence"])==y["seq"],x["name"]
+          # Synchronise the two dated archive playlists, preserving the eight unique questions.
+          ap=next(p for p in a["playlists"] if p["id"]=="grid-2027-01-02-0600")
+          fp=next(p for p in a["playlists"] if p["id"]=="grid-2027-01-02-1000")
+          assert ap["items"][11] in (pal,m[pal]["sourceId"]) and fp["items"][9] in (quiz,m[quiz]["sourceId"])
+          assert [ap["items"][n] for n in inds]==[key(x) for x in removed]
+          for n in reversed(inds):ap["items"].pop(n)
+          ap["items"].insert(12,m[quiz]["sourceId"])
+          fp["items"][9:10]=[key(x) for x in removed]
+          ap["updatedAt"]=fp["updatedAt"]=int(now);a["revision"]=str(uuid.uuid4())
+          stamp=dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")+"-palmyre-"+uuid.uuid4().hex[:8]
+          for label,body in [("catalogue",raw),("archives",araw)]:
+              s3.put_object(Bucket=bucket,Key="regie-programmation/v1/backups/quiz-rotation/"+stamp+"-"+label+".json",Body=body,ContentType="application/json",IfNoneMatch="*")
+          # Conditional writes: refuse to overwrite if either source was edited concurrently.
+          assert read(cat)[1]==ce and read(arch)[1]==ae
+          write(arch,a,ae)
+          try:write(cat,c,ce)
+          except Exception:
+              # Roll back archives only if they are still our version.
+              aa,et,_=read(arch)
+              if aa.get("revision")==a["revision"]:write(arch,json.loads(araw),et)
+              raise
+          cc,_,_=read(cat);aa,_,_=read(arch)
+          assert cc["control"]["events"][i+1]==future and aa["revision"]==a["revision"]
+          print("Quiz programmé à",local(c["epoch"]+boundary/12.8),"après La Palmyre; reprise du concours photo après 35,2 s. Raccords futurs vérifiés.",flush=True)
+          PY
+      - name: Vérifier le direct
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request
+          p='https://tv.zikamansle.fr/flux-direct/'
+          def get(x):
+              with urllib.request.urlopen(urllib.request.Request(p+x,headers={'User-Agent':'ZikaTV-Supervision/1.0'}),timeout=20) as r:return r.read()
+          j=json.loads(get('status?basis=source'))
+          assert j['enabled'] and j['continuous'] and get('live.m3u8').startswith(b'#EXTM3U')
+          print('Direct HLS OK :',j.get('current',{}).get('title'))
+          PY
