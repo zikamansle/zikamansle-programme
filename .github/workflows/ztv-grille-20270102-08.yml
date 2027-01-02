@@ -1,0 +1,121 @@
+name: ZikaTV - Publier la grille du 2 au 8 janvier
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ztv-grille-20270102-08.yml'
+permissions:
+  contents: read
+concurrency:
+  group: zikatv-quiz-rotation
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --disable-pip-version-check 'boto3>=1.40,<2'
+      - name: Publier le brouillon vérifié avec sauvegardes et contrôle des versions
+        env:
+          R2_ACCOUNT_ID: 'f11ff33e7d29a49f59e1a9d7432a221a'
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python3 - <<'PY'
+          import boto3, json, os, copy, time, uuid, datetime
+          from zoneinfo import ZoneInfo
+          from collections import Counter
+          from botocore.config import Config
+          s3=boto3.client('s3',endpoint_url='https://'+os.environ['R2_ACCOUNT_ID']+'.r2.cloudflarestorage.com',region_name='auto',aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'],config=Config(retries={'max_attempts':3,'mode':'standard'}))
+          bucket='zikamansle-tv'; cat='hls-unified-test/v2/production-catalog.json'; arc='regie-programmation/v1/archives.json'
+          draft='regie-programmation/v1/drafts/conducteur-2027-01-02-08-charade-y74ob3ex.json'
+          def read(k):
+              o=s3.get_object(Bucket=bucket,Key=k);raw=o['Body'].read()
+              return json.loads(raw),o['ETag'],raw
+          def write(k,obj,etag):
+              return s3.put_object(Bucket=bucket,Key=k,Body=json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode(),ContentType='application/json',IfMatch=etag)
+          def ident(x):return x if isinstance(x,str) else x['id']
+          cfg,ce,raw=read(cat); archives,ae,araw=read(arc); d,_,_=read(draft)
+          assert cfg['active'] and cfg['complete'] and cfg['expected']==len(cfg['clips'])
+          assert d['status']=='draft-not-live' and cfg['epoch']==d['epoch'] and cfg['signature']==d['signature']
+          m={x['id']:x for x in cfg['clips']}; bysource={x['sourceId']:x['id'] for x in cfg['clips']}
+          base={x['tick']:x for x in d['baseEvents']}; proposed={x['tick']:x for x in d['proposedEvents']}
+          wanted={x['tick'] for x in d['changes']}
+          now=int(time.time()*1000); applied=[]; skipped=[]; events=cfg['control']['events']; shift=0
+          def total(seq,k):return sum(len(m[ident(x)]['segments']) if k=='segments' else m[ident(x)]['ticks'][k] for x in seq)
+          def keep(seq):return [ident(x) for x in seq if m[ident(x)].get('bulletin') or m[ident(x)]['category'] in ('quiz','prevention') or 'Bonne année' in m[ident(x)]['title']]
+          def when(e):return datetime.datetime.fromtimestamp((cfg['epoch']+e['tick']/12.8)/1000,ZoneInfo('Europe/Paris'))
+          oldevents=copy.deepcopy(events); oldar=copy.deepcopy(archives)
+          for i,e in enumerate(events):
+              old=oldevents[i]; e['seq']+=shift
+              if e['tick'] not in wanted:continue
+              p=proposed[e['tick']]; b=base[e['tick']]
+              if old['name']==p['name'] and old['sequence']==p['sequence']:continue
+              if cfg['epoch']+e['tick']/12.8<now+120000:
+                  skipped.append(when(e).isoformat());continue
+              assert old['name']==b['name'] and old['sequence']==b['sequence'],f'Conflit de conducteur: {when(e)}'
+              assert all(m[ident(x)]['validated'] for x in p['sequence'])
+              for k in ('video','audio'):assert total(old['sequence'],k)==total(p['sequence'],k),f'Durée différente {when(e)} {k}'
+              assert keep(old['sequence'])==keep(p['sequence']),f'Contenu protégé différent {when(e)}'
+              e['name']=p['name'];e['sequence']=copy.deepcopy(p['sequence'])
+              shift+=total(e['sequence'],'segments')-total(old['sequence'],'segments')
+              if i+1<len(events):
+                  assert e['tick']+total(e['sequence'],'video')==oldevents[i+1]['tick']
+                  assert e['seq']+total(e['sequence'],'segments')==oldevents[i+1]['seq']+shift
+              date=when(e).date().isoformat(); slot=when(e).strftime('%H:%M')
+              matches=[x for x in archives['playlists'] if x.get('date')==date and x.get('slot')==slot]
+              assert len(matches)==1,f'Archive introuvable ou ambiguë {date} {slot}'
+              a=matches[0]
+              archive_before=[bysource.get(x,x) for x in a['items']]
+              if archive_before!=[ident(x) for x in old['sequence']]:
+                  print('Archive resynchronisée sur le conducteur public :',date,slot)
+              a['items']=[m[ident(x)]['sourceId'] or ident(x) for x in e['sequence']]
+              a['name']=e['name']; a['updatedAt']=now
+              assert len(a['items'])<=250
+              applied.append((date,slot,e['name']))
+          assert len(archives['playlists'])==len(oldar['playlists'])
+          assert any(n=='ZikaCinoche · Charade' for _,_,n in applied) or any(e['name']=='ZikaCinoche · Charade' and when(e).date().isoformat()=='2027-01-07' for e in events)
+          assert all(b['seq']>a['seq'] and b['tick']>a['tick'] for a,b in zip(events,events[1:]))
+          if not applied:
+              print('Déjà publié ou aucun changement futur');raise SystemExit(0)
+          archives['revision']=str(uuid.uuid4())
+          tag=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:8]
+          for k,v in [('catalogue',raw),('archives',araw)]:
+              s3.put_object(Bucket=bucket,Key='regie-programmation/v1/backups/grille-20270102-08/'+tag+'-'+k+'.json',Body=v,ContentType='application/json',IfNoneMatch='*')
+          ar_result=write(arc,archives,ae)
+          try:
+              write(cat,cfg,ce)
+          except Exception:
+              s3.put_object(Bucket=bucket,Key=arc,Body=araw,ContentType='application/json',IfMatch=ar_result['ETag'])
+              raise
+          cc,_,_=read(cat);aa,_,_=read(arc)
+          assert cc['control']['events']==events and aa['revision']==archives['revision']
+          print('Conducteur publié :',len(applied),'créneaux ; archives synchronisées ; sauvegardes :',tag)
+          for row in applied:print(*row)
+          if skipped: print('Créneaux trop proches ignorés :',skipped)
+          PY
+      - name: Tester le direct public et le service des annonces cinéma
+        run: |
+          python3 - <<'PY'
+          import urllib.request,json,time
+          base='https://tv.zikamansle.fr/'
+          def get(path):
+              with urllib.request.urlopen(urllib.request.Request(base+path,headers={'User-Agent':'ZikaTV-Supervision/1.0','Cache-Control':'no-cache'}),timeout=25) as r:
+                  return r.read(),r.headers.get('Content-Type','')
+          for attempt in range(5):
+              try:
+                  s=json.loads(get('flux-direct/status?basis=source')[0])
+                  assert s['enabled'] and s['active'] and s['continuous']
+                  assert get('flux-direct/live.m3u8')[0].startswith(b'#EXTM3U')
+                  cine=json.loads(get('antenne/cine-v2/soir')[0])
+                  print('Direct HLS OK ; séances détectées :',json.dumps(cine,ensure_ascii=False))
+                  for film in ('Sita','Le-Banni','The-Kid','Charade'):
+                      body,ct=get('antenne/cine-v2/'+film+'.poster')
+                      assert len(body)>1000 and ct.startswith('image/'),(film,ct)
+                      print('Affiche disponible :',film,ct,len(body))
+                  break
+              except Exception:
+                  if attempt==4:raise
+                  time.sleep(10)
+          PY
