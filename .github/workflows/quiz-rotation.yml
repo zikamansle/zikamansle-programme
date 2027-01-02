@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/quiz-rotation.yml'
+      - 'tools/zika-hls/quiz-rotation.py'
   schedule:
     - cron: '15 20 * * *'
 permissions:
@@ -20,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Préparer le client R2
         run: python3 -m pip install --disable-pip-version-check 'boto3>=1.40,<2'
-      - name: Classer et programmer les quiz
+      - name: Classer et programmer huit quiz par jour
         env:
           R2_ACCOUNT_ID: 'f11ff33e7d29a49f59e1a9d7432a221a'
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
