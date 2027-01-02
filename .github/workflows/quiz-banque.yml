@@ -3,11 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       lot:
-        description: 'Lot à produire (1 à 11 ; 0 = tous)'
+        description: 'Lot à produire (1 à 11 ; 0 = tous ; 12 = lots 2 à 11)'
         required: true
         default: '1'
         type: choice
-        options: ['0','1','2','3','4','5','6','7','8','9','10','11']
+        options: ['0','1','2','3','4','5','6','7','8','9','10','11','12']
 permissions:
   contents: read
 concurrency:
@@ -34,14 +34,14 @@ jobs:
           n=sum(bool(x.strip()) for x in open('quiz/questions.txt',encoding='utf8'))
           count=(n+19)//20
           lot=int(os.environ['LOT'])
-          assert 0<=lot<=count
-          print('lots='+json.dumps([lot] if lot else list(range(1,count+1))))
+          assert 0<=lot<=count or lot==12
+          print('lots='+json.dumps(list(range(2,count+1)) if lot==12 else [lot] if lot else list(range(1,count+1))))
           PY
   render:
     needs: validation
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
         lot: ${{ fromJSON(needs.validation.outputs.lots) }}
     runs-on: ubuntu-latest
