@@ -1,0 +1,105 @@
+name: ZikaTV - Retirer les fiches sans fichier
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cleanup-orphan-media-2027-01-02.yml'
+permissions:
+  contents: read
+concurrency:
+  group: zikatv-quiz-rotation
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Préparer R2
+        run: python3 -m pip install --disable-pip-version-check 'boto3>=1.40,<2'
+      - name: Retirer uniquement Le Kid et read (1)
+        env:
+          R2_ACCOUNT_ID: 'f11ff33e7d29a49f59e1a9d7432a221a'
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,os,time,uuid
+          import boto3
+          from botocore.config import Config
+          s3=boto3.client("s3",endpoint_url="https://"+os.environ["R2_ACCOUNT_ID"]+".r2.cloudflarestorage.com",region_name="auto",aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"],config=Config(retries={"max_attempts":3,"mode":"standard"}))
+          bucket="zikamansle-tv";cat="hls-unified-test/v2/production-catalog.json";arch="regie-programmation/v1/archives.json"
+          ids={"1798391837563-0c783122-df52-47b0-9e35-610fca15830f","1798552596093-b78e06f0-4fdb-47c0-a2a6-1b31dbc8daba"}
+          def read(k):
+              o=s3.get_object(Bucket=bucket,Key=k);raw=o["Body"].read()
+              return json.loads(raw),o["ETag"],raw
+          def write(k,v,etag):
+              s3.put_object(Bucket=bucket,Key=k,Body=json.dumps(v,ensure_ascii=False,separators=(",",":")).encode(),ContentType="application/json",IfMatch=etag)
+          c,ce,raw=read(cat);a,ae,araw=read(arch)
+          q=[x for x in c["clips"] if x["id"] in ids]
+          assert len(q)==2 and {x["title"] for x in q}=={"Le Kid","read (1)"}
+          refs=ids|{x["sourceId"] for x in q}
+          for x in q:
+              try:s3.head_object(Bucket=bucket,Key="videos/"+x["sourceId"])
+              except s3.exceptions.ClientError as ex:
+                  if ex.response["ResponseMetadata"]["HTTPStatusCode"]!=404:raise
+              else:raise RuntimeError("Le fichier source existe, nettoyage annulé : "+x["title"])
+          def key(v):return v if isinstance(v,str) else v["id"]
+          def uses(seq):return any(key(v) in refs for v in seq)
+          assert not uses(c["sequence"])
+          assert not uses(c.get("conductor",{}).get("sequence",[]))
+          ev=c["control"]["events"];now=time.time()*1000
+          affected=[i for i,e in enumerate(ev) if uses(e["sequence"])]
+          # Drop only the inaccessible historical prefix, never alter a live or planned event.
+          if affected:
+              keep=max(affected)+1
+              assert keep<len(ev)
+              assert c["epoch"]+ev[keep]["tick"]/12.8<now-900000
+              ev=ev[keep:]
+          assert all(not uses(e["sequence"]) for e in ev)
+          c["control"]["events"]=ev
+          before=len(c["clips"]);assert c["expected"]==before
+          c["clips"]=[x for x in c["clips"] if x["id"] not in ids];c["expected"]=len(c["clips"])
+          if c.get("targetExpected")==before:c["targetExpected"]=len(c["clips"])
+          for k in ids:c.get("packed",{}).pop(k,None)
+          assert c["complete"] and c["active"] and all(x["validated"] and x["signature"]==c["signature"] for x in c["clips"])
+          removed=0
+          for p in a["playlists"]:
+              old=p["items"];new=[v for v in old if key(v) not in refs]
+              if new!=old:
+                  assert p.get("date") and p["date"]<dt.datetime.now(dt.timezone.utc).date().isoformat(),"Référence future : intervention annulée"
+                  p["items"]=new;p["updatedAt"]=int(now);removed+=len(old)-len(new)
+          if removed:a["revision"]=str(uuid.uuid4())
+          tag=dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")+"-orphelins-"+uuid.uuid4().hex[:8]
+          for label,body in [("catalogue",raw),("archives",araw)]:
+              s3.put_object(Bucket=bucket,Key="regie-programmation/v1/backups/quiz-rotation/"+tag+"-"+label+".json",Body=body,ContentType="application/json",IfNoneMatch="*")
+          assert read(cat)[1]==ce and read(arch)[1]==ae
+          if removed:write(arch,a,ae)
+          try:write(cat,c,ce)
+          except Exception:
+              if removed:
+                  aa,et,_=read(arch)
+                  if aa.get("revision")==a["revision"]:write(arch,json.loads(araw),et)
+              raise
+          cc,_,_=read(cat);aa,_,_=read(arch)
+          assert len(cc["clips"])==cc["expected"]==before-2
+          assert not any(x["id"] in ids for x in cc["clips"])
+          assert not any(uses(p["items"]) for p in aa["playlists"])
+          assert cc["control"]["events"]==ev
+          print("Deux fiches orphelines retirées, aucune vidéo ou segment supprimé. Catalogue :",cc["expected"],"médias. Références historiques retirées :",removed,flush=True)
+          PY
+      - name: Vérifier le direct public
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request,time
+          base='https://tv.zikamansle.fr/flux-direct/'
+          def get(x):
+              with urllib.request.urlopen(urllib.request.Request(base+x,headers={'User-Agent':'ZikaTV-Supervision/1.0'}),timeout=15) as r:return r.read()
+          for _ in range(3):
+              try:
+                  s=json.loads(get('status?basis=source'))
+                  assert s['enabled'] and s['continuous'] and get('live.m3u8').startswith(b'#EXTM3U')
+                  print('Direct HLS OK :',s.get('current',{}).get('title'));break
+              except Exception:
+                  if _==2:raise
+                  time.sleep(5)
+          PY
