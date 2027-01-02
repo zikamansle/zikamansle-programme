@@ -50,3 +50,15 @@ Charente|Quel cépage dominait avant le phylloxéra ?|La folle blanche|Le merlot
 Charente|Combien de crus compte le cognac ?|Quatre|Six|Huit|B|Les crus distinguent les terroirs|de l’aire de production.
 Charente|En quelle année le cognac obtient-il son AOC ?|1909|1956|1936|C|L’appellation protège l’origine|et les règles de production.
 Charente|Combien de distillations pour le cognac ?|Deux|Une|Trois|A|La méthode charentaise repose|sur une double distillation.
+Charente|En quelle année naît le festival de Confolens ?|1958|1978|1998|A|Depuis 1958, la ville accueille|les danses et musiques du monde.
+Charente|Comment s’appelle la mascotte de Confolens ?|Zika|Balilo|Pipo|B|Balilo rencontre les enfants|pendant le festival de Confolens.
+Charente-Maritime|Que fabriquait la Corderie royale ?|Des voiles|Des ancres|Des cordages|C|À Rochefort, elle équipait|les navires de la marine royale.
+Charente-Maritime|Quel roi a créé la Corderie royale ?|Louis XIV|Louis XVI|Henri IV|A|Le Roi-Soleil voulait renforcer|la puissance maritime française.
+Charente-Maritime|Quelle fibre servait aux cordages royaux ?|Le coton|Le chanvre|La laine|B|Les longues fibres de chanvre|équipaient les navires à voile.
+Deux-Sèvres|Quel marais surnomme-t-on Venise verte ?|Le marais breton|La Brière|Le Marais poitevin|C|Ses canaux bordés d’arbres|se découvrent notamment en barque.
+Poitou-Charentes|Sur combien de départements s’étend le marais poitevin ?|Trois|Deux|Cinq|A|Il couvre les Deux-Sèvres,|la Vendée et la Charente-Maritime.
+Vienne|Quelle abbatiale est inscrite à l’UNESCO depuis 1983 ?|Saint-Maixent|Saint-Savin|Saint-Amant|B|L’abbatiale de Saint-Savin|se trouve dans la vallée de la Gartempe.
+Nord Charente|Où se trouve le site de la Grande Brousse ?|Aigre|Bayers|Londigny|C|Les fouilles ont révélé des traces|de fréquentation préhistorique.
+Nord Charente|Où se trouve la villa de l’Ouche Torse ?|Luxé|Ruffec|Tusson|A|Les fouilles ont confirmé le plan|de cette villa de l’époque antique.
+Nord Charente|Combien de tombes anciennes au Mas de Champ Redon ?|Deux|Trois|Cinq|B|À Luxé, trois sépultures remontent|au début de l’âge du Bronze.
+Nord Charente|Quel village abrite le site de la Brangerie ?|Mansle|Aunac|Villognon|C|Les fouilles y ont révélé un vaste|habitat de l’âge du Fer.
