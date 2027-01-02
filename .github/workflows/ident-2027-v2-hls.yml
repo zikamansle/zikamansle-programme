@@ -1,0 +1,97 @@
+name: ZikaTV - Conversion jingle officiel 2027
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ident-2027-v2-hls.yml'
+permissions:
+  contents: read
+concurrency:
+  group: zikatv-quiz-rotation
+  cancel-in-progress: false
+jobs:
+  conversion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Préparer R2
+        run: python3 -m pip install --disable-pip-version-check 'boto3>=1.40,<2'
+      - name: Convertir et valider le jingle officiel
+        env:
+          R2_ACCOUNT_ID: 'f11ff33e7d29a49f59e1a9d7432a221a'
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,inspect,json,os,pathlib,re,sys,tempfile,time,uuid
+          import boto3
+          from botocore.config import Config
+          from botocore.exceptions import ClientError
+          sys.path.insert(0,"tools/zika-hls")
+          import convert
+          s3=boto3.client("s3",endpoint_url="https://"+os.environ["R2_ACCOUNT_ID"]+".r2.cloudflarestorage.com",region_name="auto",aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"],config=Config(retries={"max_attempts":3,"mode":"standard"}))
+          bucket="zikamansle-tv";key="hls-unified-test/v2/production-catalog.json";ident="ident-2027-v2"
+          def read():
+              o=s3.get_object(Bucket=bucket,Key=key);raw=o["Body"].read();return json.loads(raw),o["ETag"],raw
+          c,_,_=read()
+          if any(x["id"]==ident or x["sourceId"]==ident for x in c["clips"]):
+              print("Jingle déjà converti");sys.exit(0)
+          assert c["complete"] and c["active"] and c["expected"]==len(c["clips"])
+          signature=c["signature"]
+          with tempfile.TemporaryDirectory() as tmp:
+              folder=pathlib.Path(tmp);source=folder/"source.mp4";canonical=folder/"canonical.mp4"
+              source.write_bytes(s3.get_object(Bucket=bucket,Key="branding/ident-2027-v2.mp4")["Body"].read())
+              canonical.write_bytes(s3.get_object(Bucket=bucket,Key="hls-unified-test/v1/init.mp4")["Body"].read())
+              assert source.stat().st_size>1000
+              convert.ensure_ffmpeg()
+              # Use the same homogeneous encoder and pack validator, but do not burn a second
+              # brand logo over this already branded station ident. Leave player overlay unchanged.
+              fn=inspect.getsource(convert.normalize)
+              fn,n=re.subn(r"(?m)^    graph=.*$", "    graph='[0:v]'+vf+'[outv]'",fn,count=1)
+              assert n==1
+              space=dict(vars(convert));exec(fn,space)
+              def report(phase,percent=None,force=False):
+                  if force:print(phase,percent,flush=True)
+              job={"id":ident+".mp4","size":source.stat().st_size,"signature":signature}
+              packed,clip,offsets=space["normalize"](source,folder,canonical,job,report)
+              clip.update(id=ident,sourceId=ident,title="Jingle officiel 2027",category="jingle",artist="",bulletin=None,presentation="normal",logoBaked=False)
+              assert clip["validated"] and clip["ticks"]["video"]%4096==0 and clip["segments"]
+              # Preserve the original branding MP4; publish only the validated HLS bundles.
+              for obj in clip["objects"]:
+                  k="hls-unified-test/v2/"+ident+"/"+obj["file"]
+                  with packed.open("rb") as f:f.seek(offsets[obj["file"]]);data=f.read(obj["size"])
+                  assert len(data)==obj["size"] and hashlib.sha256(data).hexdigest()==obj["sha256"]
+                  try:s3.put_object(Bucket=bucket,Key=k,Body=data,ContentType="application/octet-stream",Metadata={"sha256":obj["sha256"]},IfNoneMatch="*")
+                  except ClientError as exc:
+                      if exc.response.get("ResponseMetadata",{}).get("HTTPStatusCode")!=412:raise
+                      assert hashlib.sha256(s3.get_object(Bucket=bucket,Key=k)["Body"].read()).hexdigest()==obj["sha256"]
+              # Retry a concurrent catalog change without overwriting a new conductor.
+              for n in range(5):
+                  c,etag,raw=read()
+                  assert c["signature"]==signature and c["expected"]==len(c["clips"]) and c["complete"] and c["active"]
+                  if any(x["id"]==ident or x["sourceId"]==ident for x in c["clips"]):raise RuntimeError("Jingle déjà enregistré simultanément")
+                  old=len(c["clips"]);c["clips"].append(clip);c["expected"]=len(c["clips"])
+                  if c.get("targetExpected")==old:c["targetExpected"]=len(c["clips"])
+                  backup="regie-programmation/v1/backups/ident-2027-v2/"+uuid.uuid4().hex+".json"
+                  s3.put_object(Bucket=bucket,Key=backup,Body=raw,ContentType="application/json",IfNoneMatch="*")
+                  try:s3.put_object(Bucket=bucket,Key=key,Body=json.dumps(c,ensure_ascii=False,separators=(",",":")).encode(),ContentType="application/json",IfMatch=etag)
+                  except ClientError as exc:
+                      if exc.response.get("ResponseMetadata",{}).get("HTTPStatusCode")!=412 or n==4:raise
+                      time.sleep(2);continue
+                  break
+              cc,_,_=read()
+              assert any(x["id"]==ident and x["sourceId"]==ident and x["validated"] for x in cc["clips"])
+              print("Jingle officiel 2027 validé HLS :",clip["duration"],"s,",len(clip["segments"]),"segments ; conducteur non modifié.",flush=True)
+          PY
+      - name: Vérifier le direct
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request
+          p='https://tv.zikamansle.fr/flux-direct/'
+          def get(x):
+              with urllib.request.urlopen(urllib.request.Request(p+x,headers={'User-Agent':'ZikaTV-Supervision/1.0'}),timeout=20) as r:return r.read()
+          j=json.loads(get('status?basis=source'))
+          assert j['enabled'] and j['continuous'] and get('live.m3u8').startswith(b'#EXTM3U')
+          print('Direct HLS OK')
+          PY
