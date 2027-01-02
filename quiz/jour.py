@@ -1,7 +1,7 @@
 from datetime import datetime,date,timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
-import tempfile,subprocess as sp,os,shutil,json,argparse,random
+import tempfile,subprocess as sp,os,shutil,json,argparse,random,hashlib
 from typographie import prepare
 root=Path(__file__).resolve().parent
 def selection(day,start,n):
@@ -13,8 +13,10 @@ def selection(day,start,n):
  if i<0 or len(rows)<n:raise SystemExit('Date ou banque invalide.')
  random.Random('ZikaTV-quiz-v1').shuffle(rows)
  return [rows[j%len(rows)] for j in range(i,i+n)]
-def render(day,start,n,check,out):
+def render(day,start,n,check,out,bank=False):
  items=selection(day,start,n)
+ if bank:
+  items=[s.strip().split('|') for s in (root/'questions.txt').read_text(encoding='utf8').splitlines() if s.strip()]
  out.mkdir(parents=True,exist_ok=True)
  with tempfile.TemporaryDirectory(dir=out) as tmp:
   cwd=Path.cwd()
@@ -26,8 +28,11 @@ def render(day,start,n,check,out):
     prepare(item)
     print(day,number,item[1],flush=True)
     if check:continue
-    dest=out/f'Quiz-{day}-{number:02}.mp4'
-    if dest.exists():raise FileExistsError(dest)
+    key=hashlib.sha256('|'.join(item).encode('utf8')).hexdigest()[:20]
+    dest=out/(f'ZikaTV-Quiz-{key}.mp4' if bank else f'Quiz-{day}-{number:02}.mp4')
+    if dest.exists():
+     if bank:continue
+     raise FileExistsError(dest)
     with sp.Popen(['./v'],stdout=sp.PIPE) as p:
      try:
       sp.run('ffmpeg -nostdin -v error -f rawvideo -pix_fmt rgb24 -s 1920x1080 -r 25 -i - -i'.split()+[str(root/'bande.m4a')]+ '-c:a copy -vf scale=out_color_matrix=bt709,format=yuv420p -colorspace bt709 -color_trc bt709 -color_primaries bt709 -c:v libx264 -threads 4 -crf 16 -preset fast -movflags faststart test.mp4'.split(),stdin=p.stdout,check=True)
@@ -42,8 +47,9 @@ if __name__=='__main__':
  p=argparse.ArgumentParser()
  p.add_argument('--date',type=date.fromisoformat,default=datetime.now(ZoneInfo('Europe/Paris')).date())
  p.add_argument('--debut',type=date.fromisoformat,default=date(2027,1,2))
- p.add_argument('--nombre',type=int,choices=[1,3,6],default=3)
+ p.add_argument('--nombre',type=int,choices=[1,3,6],default=6)
  p.add_argument('--test',action='store_true')
  p.add_argument('--sortie',type=Path,default=root/'exports')
+ p.add_argument('--banque',action='store_true')
  a=p.parse_args()
- render(a.date,a.debut,a.nombre,a.test,a.sortie.resolve())
+ render(a.date,a.debut,a.nombre,a.test,a.sortie.resolve(),a.banque)
