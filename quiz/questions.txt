@@ -204,3 +204,12 @@ Mansle|Qui a réalisé La Frairie ?|Jacques Tati|Jean Renoir|F. Chauvaud|C|Franc
 Mansle|Quel prix a reçu La Frairie en 1978 ?|Prix du public|Palme d’or|Un César|A|Le film fut distingué|au festival de Chamrousse.
 Mansle|Combien dure le film La Frairie ?|30 minutes|90 minutes|180 minutes|B|Ce documentaire raconte|la vie festive de Mansle.
 Mansle|En quelle année revoit-on La Frairie restaurée ?|2016|2026|2006|B|Le film restauré est projeté|le 14 novembre à Mansle.
+Mansle|Quel métier exerçait J.-P. Pinoteau ?|Pâtissier|Coiffeur|Menuisier|A|Il confectionnait des gâteaux|pour les Parisiens.
+Mansle|À quel jeu TV participa J.-P. Pinoteau ?|Intervilles|Mr Cinéma|Fort Boyard|B|Ce passionné du septième art|était aussi collectionneur.
+Mansle|Que collectionnait J.-P. Pinoteau ?|Des timbres|Des vélos|Objets de cinéma|C|Il a présenté des expositions|à la médiathèque de Mansle.
+Mansle|En quelle année tourne-t-on La Frairie ?|1975|1985|1995|A|Le documentaire sort en salle|trois ans après le tournage.
+Mansle|Où eut lieu la première de La Frairie ?|À la gare|Salle des fêtes|Au stade|B|Les habitants assistèrent|à la projection en 1978.
+Mansle|Quel mois eut lieu cette avant-première ?|Mars|Juin|Octobre|C|Le film fut présenté à Mansle|en octobre 1978.
+Mansle|Quel grand hôtel occupait la rue Grande ?|Hôtel de l’Étoile|Hôtel du Nord|Hôtel de Paris|A|Des cartes postales anciennes|montrent cet établissement.
+Mansle|Qu’est devenue l’ancienne gare ?|Une école|Une habitation|Un musée|B|Elle accueillait autrefois|le train du Petit Mairat.
+Mansle|Qui a réalisé À Terre Promise ?|Francis Chauvaud|Jacques Tati|L. Bernardin|C|Lionel Bernardin a tourné|notamment à Mansle.
