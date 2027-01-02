@@ -93,7 +93,7 @@ https://www.destination-nordcharente.com/activites/activites-loisirs/vadrouilles
 31  Quel poids pour la Grosse Pérotte ?
 https://www.destination-nordcharente.com/activites/activites-loisirs/escapades-a-velo/5774661_megalithes-la-grosse-perotte/
 
-32  Quelle curiosité fermait la Jacquille ?
+32  Quelle fermeture à la Jacquille ?
 https://www.destination-nordcharente.com/activites/visites-historiques/5774696_megalithes-la-motte-de-la-jacquille/
 
 33  Combien de grands tumulus compte Tusson ?
@@ -189,7 +189,7 @@ https://multimedia.inrap.fr/atlas/Ligne-a-grande-vitesse-Tours-Bordeaux/sites/32
 63  Combien de tombes au Mas de Champ Redon ?
 https://multimedia.inrap.fr/atlas/Ligne-a-grande-vitesse-Tours-Bordeaux/sites/3291/Le-Mas-de-Champ-Redon
 
-64  Quel village abrite le site de la Brangerie ?
+64  Où se trouve la Brangerie ?
 https://multimedia.inrap.fr/atlas/Ligne-a-grande-vitesse-Tours-Bordeaux/sites/3295/La-Brangerie
 
 65  Quel animal est le baudet du Poitou ?
@@ -198,7 +198,7 @@ https://pnr.parc-marais-poitevin.fr/races-locales-et-varietes-domestiques/
 66  Marans a donné son nom à quel animal ?
 https://pnr.parc-marais-poitevin.fr/races-locales-et-varietes-domestiques/
 
-67  Quand ferme l’usine de chaux ?
+67  Jusqu’à quand exploite-t-on la chaux ?
 https://pop.culture.gouv.fr/notice/merimee/PA00132803
 
 68  Que protègent les digues du marais ?
@@ -525,7 +525,7 @@ https://sportsdenature16.lacharente.fr/les-stations/mansle/activites
 175  Quel village est en amont des parcours ?
 https://sportsdenature16.lacharente.fr/les-stations/mansle/activites
 
-176  Quel festival occupait Bourgine ?
+176  Quel festival animait Bourgine ?
 https://sportsdenature16.lacharente.fr/les-stations/angouleme/presentation
 
 177  Quel sport utilise des rames à Bourgine ?
@@ -546,7 +546,7 @@ https://www.larochelle.fr/fileadmin/mediatheque/kiosque/Francais/Les_Guides/Guid
 182  Quand construit-on les fours à chaux ?
 https://pop.culture.gouv.fr/notice/merimee/PA00132803
 
-183  Quel siècle pour le logis d’Échoisy ?
+183  Quel siècle pour le chalet d’Échoisy ?
 https://www.coeurdecharente.fr/wp-content/uploads/Fiche_09_Cellettes.pdf
 
 184  Quand naît le Stade poitevin ?
@@ -558,7 +558,7 @@ https://fr.wikipedia.org/wiki/Poitiers
 186  Quand naît le club de football ?
 https://fr.wikipedia.org/wiki/Poitiers
 
-187  Que mêlent les balades sonores ?
+187  Que mêlent les balades en canoë ?
 https://www.destination-nordcharente.com/portraits/jean-michel-louineau/
 
 188  Qui a donné leur nom aux Coqs Rouges ?
@@ -630,7 +630,7 @@ https://www.mansle.fr/il-etait-une-fois-la-television
 210  En quelle année tourne-t-on La Frairie ?
 https://www.mansle.fr/restauration-du-film-la-frairie-tourne-a-mansle-en-1975-on-a-besoin-de-vous
 
-211  Où eut lieu la première de La Frairie ?
+211  Où fut projeté La Frairie en 1978 ?
 https://filedn.eu/lDwjd996kMiyyeeMd8kHD0F/f.emf.fr/actualite/archives/actu045jul1999.pdf#page=81
 
 212  Quel mois eut lieu cette avant-première ?
