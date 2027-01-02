@@ -34,19 +34,19 @@ Nord Charente|Combien de grands tumulus compte Tusson ?|Deux|Six|Quatre|C|Ces mo
 Nord Charente|Où se trouve le dolmen de Magnez ?|Aigre|Courcôme|Bayers|B|Ce vestige néolithique témoigne|du passé ancien du Ruffécois.
 Nord Charente|Que sculptait-on dans le tumulus B ?|Une hache|Un cheval|Un soleil|A|Une gravure ancienne orne une dalle|de ce monument de la Boixe.
 Nord Charente|Pourquoi détruit-on un tumulus en 1840 ?|Pour un canal|Pour une gare|Pour une route|C|La Pierre du sacrifice a servi de carrière|pour la route entre Mansle et la Boixe.
-Nord Charente|Comment nomme-t-on ces dolmens de Fontenille ?|Les Pérottes|Les Trois Pierres|Les Fades|A|La Petite et la Grosse Pérotte|sont des monuments mégalithiques.
-Nord Charente|De quelle époque datent les mégalithes ?|Le Moyen Âge|Le Néolithique|La Renaissance|B|Ces monuments remontent à l’époque|des premières sociétés agricoles.
-Nord Charente|À quoi servaient les tumulus ?|Stocker du grain|Surveiller|Rites funéraires|C|Ces monuments abritaient|des sépultures collectives.
+Nord Charente|Quel nom portent les dolmens de Fontenille ?|Les Pérottes|Les Trois Pierres|Les Fades|A|La Petite et la Grosse Pérotte|sont des monuments mégalithiques.
+Nord Charente|De quelle époque datent les mégalithes ?|Le Moyen Âge|Le Néolithique|Renaissance|B|Ces monuments remontent à l’époque|des premières sociétés agricoles.
+Nord Charente|À quoi servaient les tumulus ?|Stocker|Surveiller|Rites funéraires|C|Ces monuments abritaient|des sépultures collectives.
 Nord Charente|Où se trouve la Motte de la Jacquille ?|Fontenille|Tusson|Ruffec|A|Ce tumulus néolithique possède|une chambre funéraire.
 Nord Charente|Où se trouve la Pierre Blanche ?|Aunac|Bessé|Condac|B|Ce dolmen appartient au patrimoine|mégalithique du Ruffécois.
 Nord Charente|Où visiter le parc de l’Abrègement ?|Aigre|Tusson|Bioussac|C|Ce parc accueille des créations|artistiques dans un cadre paysager.
 Nord Charente|Où voir une villa gallo-romaine ?|Embourie|Mansle|Bayers|A|Les vestiges témoignent|de l’occupation antique du territoire.
 Nord Charente|Où se trouve le jardin Jard’Imagine ?|Ruffec|Bioussac|Luxé|B|Ce jardin invite à découvrir|un univers végétal et artistique.
 Charente|Quel château évoque Versailles ?|Bayers|Verteuil|La Mercerie|C|On le surnomme souvent|le Petit Versailles charentais.
-Charente|Qui a agrandi la Mercerie ?|Les Réthoré|Les Lumière|Les Montgolfier|A|Les deux frères ont consacré|des années à ce projet monumental.
+Charente|Qui a agrandi la Mercerie ?|Les Réthoré|Les Lumière|Les Curie|A|Les deux frères ont consacré|des années à ce projet monumental.
 Charente|Quel cépage domine le vignoble du cognac ?|Le merlot|L’ugni blanc|Le pinot noir|B|Ce raisin blanc est particulièrement|adapté à la distillation.
 Charente|Quel insecte a ravagé les vignes ?|Le frelon|La cigale|Le phylloxéra|C|La crise a profondément transformé|le vignoble charentais.
-Charente|Quel cépage avant le phylloxéra ?|La folle blanche|Le merlot|Le riesling|A|Ce cépage blanc occupait autrefois|une place majeure dans le vignoble.
+Charente|Quel cépage avant le phylloxéra ?|Folle blanche|Le merlot|Le riesling|A|Ce cépage blanc occupait autrefois|une place majeure dans le vignoble.
 Charente|Combien de crus compte le cognac ?|Quatre|Six|Huit|B|Les crus distinguent les terroirs|de l’aire de production.
 Charente|En quelle année le cognac obtient-il son AOC ?|1909|1956|1936|C|L’appellation protège l’origine|et les règles de production.
 Charente|Combien de distillations pour le cognac ?|Deux|Une|Trois|A|La méthode charentaise repose|sur une double distillation.
@@ -55,7 +55,7 @@ Charente|Quelle mascotte pour Confolens ?|Zika|Balilo|Pipo|B|Balilo rencontre le
 Charente-Maritime|Que fabriquait la Corderie royale ?|Des voiles|Des ancres|Des cordages|C|À Rochefort, elle équipait|les navires de la marine royale.
 Charente-Maritime|Quel roi a créé la Corderie royale ?|Louis XIV|Louis XVI|Henri IV|A|Le Roi-Soleil voulait renforcer|la puissance maritime française.
 Charente-Maritime|Quelle fibre servait aux cordages royaux ?|Le coton|Le chanvre|La laine|B|Les longues fibres de chanvre|équipaient les navires à voile.
-Deux-Sèvres|Quel marais surnomme-t-on Venise verte ?|Marais breton|La Brière|Marais poitevin|C|Ses canaux bordés d’arbres|se découvrent notamment en barque.
+Deux-Sèvres|Quel marais est la Venise verte ?|Breton|Brière|Poitevin|C|Ses canaux bordés d’arbres|se découvrent notamment en barque.
 Poitou-Charentes|Marais poitevin : combien de départements ?|Trois|Deux|Cinq|A|Il couvre les Deux-Sèvres,|la Vendée et la Charente-Maritime.
 Vienne|Quelle abbatiale est classée à l’UNESCO ?|Saint-Maixent|Saint-Savin|Saint-Amant|B|L’abbatiale de Saint-Savin|se trouve dans la vallée de la Gartempe.
 Nord Charente|Où se trouve le site de la Grande Brousse ?|Aigre|Bayers|Londigny|C|Les fouilles ont révélé des traces|de fréquentation préhistorique.
