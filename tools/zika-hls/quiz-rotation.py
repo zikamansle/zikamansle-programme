@@ -55,8 +55,26 @@ def safe_kind(x,daycounts,after,before):
     if daycounts[k]>=2 and 35.2<=x.get("duration",0)<=62 and x["category"] in {"musique","danse","promotion","territoire","humour","autre"} and not re.search(r"^\d{13}-|^read\b|prévention|prevention|santé|sante|cancer|alcool|danger|enfance|secours|harcèlement|harcelement|sécurité|securite|dépistage|depistage|campagne|spot|don du sang|route|adot|ekinox|partenaire|bonne année|voeux|vœux|cinoche|annonce.*film|pré.séance|parrain|billetterie|deux jours|une ville|festival.*programme",title,re.I):return 18
     return None
 
-WINDOWS=[(9*3600+45*60,14*3600,11*3600),(14*3600,17*3600,15*3600),(17*3600,20*3600+25*60,18*3600+30*60)]
-def choose(cfg,events,d,target,window,m,fine,now):
+DAILY=8
+LAST=FIRST+dt.timedelta(days=(215-1)//DAILY)
+def allocation(ids,d):
+    # The first 30 quiz passages are already booked (three per day for ten days).
+    # Retain them and use the unallocated videos to fill the additional five slots.
+    i=(d-FIRST).days
+    if i<0:return []
+    if i<10:return ids[i*3:i*3+3]+ids[30+i*5:30+(i+1)*5]
+    start=80+(i-10)*DAILY
+    return ids[start:start+DAILY]
+
+def quiz_times(cfg,events,d,bankset,m):
+    out=[]
+    for e in events:
+        clock=cfg["epoch"]+e["tick"]/12.8
+        for v in e["sequence"]:
+            if ident(v) in bankset and paris(clock).date()==d:out.append(local_seconds(paris(clock)))
+            clock+=m[ident(v)]["ticks"]["video"]/12.8
+    return sorted(out)
+def choose(cfg,events,d,target,window,m,fine,now,existing=(),min_gap=3600):
     daycounts=Counter(ident(x) for e in events for x in e["sequence"])
     lo,hi,mid=window;best=None
     for e in events:
@@ -68,10 +86,12 @@ def choose(cfg,events,d,target,window,m,fine,now):
         for i,v in enumerate(q):
             x=m[ident(v)];t=paris(clock);offsets.append(clock)
             cost=safe_kind(x,daycounts,m[ident(q[i+1])] if i+1<len(q) else None,m[ident(q[i-1])] if i else None)
-            if t.date()==d and lo<=local_seconds(t)<hi and cost is not None and not (isinstance(v,dict) and v.get("cinema")):
+            if t.date()==d and cost is not None and not (isinstance(v,dict) and v.get("cinema")):
                 candidates.append((i,cost,units(v,m),clock))
             clock+=x["ticks"]["video"]/12.8
         for ai,first in enumerate(candidates):
+            sec=local_seconds(paris(first[3]))
+            if not lo<=sec<hi or any(abs(sec-x)<min_gap for x in existing):continue
             # Two neighbouring duplicate cartouches leave an exact, small raccord.
             pairs=[(first,)]
             for second in candidates[ai+1:]:
@@ -132,13 +152,14 @@ def extend_fallback(cfg,events,through,m,now,default_slots):
 
 def plan(cfg,archive,now):
     q=bank(cfg);ids=[x["id"] for x in q];bankset=set(ids);m={x["id"]:x for x in cfg["clips"]}
-    initial=any(x["category"]!="quiz" for x in q)
+    initial=cfg.get("quizRotation",{}).get("daily")!=DAILY
+    cfg["quizRotation"]={"daily":DAILY,"first":str(FIRST),"last":str(LAST)}
     for x in q:x["category"]="quiz"
     events=cfg["control"]["events"];today=paris(now).date()
     if today<FIRST:raise ValueError("Date avant début de rotation")
-    end=min(today+dt.timedelta(days=2),FIRST+dt.timedelta(days=71))
+    end=min(today+dt.timedelta(days=2),LAST)
     if initial:
-        end=min(max(end,at(cfg,events[-1]).date()-dt.timedelta(days=1)),today+dt.timedelta(days=9),FIRST+dt.timedelta(days=71))
+        end=min(max(end,at(cfg,events[-1]).date()-dt.timedelta(days=1)),today+dt.timedelta(days=9),LAST)
     defaults=[(p["slot"],p["name"]) for p in archive["playlists"] if not p.get("date") and p.get("slot")]
     if today<=end:extend_fallback(cfg,events,end,m,now,defaults)
     original={e["tick"]:segs(e["sequence"],m) for e in events}
@@ -146,18 +167,39 @@ def plan(cfg,archive,now):
     for e in events[:-1]:
         bydate.setdefault(at(cfg,e).date(),[]).append(e)
     log=[]
+    fine=filler(m)
     for i in range(max(0,(end-today).days+1)):
         d=today+dt.timedelta(days=i);ev=bydate.get(d,[])
-        ix=(d-FIRST).days*3
-        wanted=ids[ix:ix+3]
+        wanted=allocation(ids,d)
         already={ident(x) for e in ev for x in e["sequence"] if ident(x) in bankset}
         foreign=already-set(wanted)
         if foreign:raise ValueError(f"{d}: quiz déjà programmés hors rotation, aucun écrasement.")
-        for k,w in zip(wanted,WINDOWS):
+        for k in wanted:
             if k in already:continue
-            r=choose(cfg,ev,d,k,w,m,filler(m),now)
+            existing=quiz_times(cfg,ev,d,bankset,m)
+            # Fill the largest unserved gaps; prefer 08:00–23:00 and avoid
+            # consecutive quizzes, cinema, youth slots and special events.
+            r=None
+            for gap in (75*60,60*60,45*60,30*60):
+                bounds=sorted([7*3600,23*3600+30*60]+existing)
+                windows=sorted([(max(8*3600,a+gap),min(23*3600,b-gap),(a+b)//2) for a,b in zip(bounds,bounds[1:])],key=lambda w:w[1]-w[0],reverse=True)
+                for w in windows:
+                    if w[1]<=w[0]:continue
+                    r=choose(cfg,ev,d,k,w,m,fine,now,existing,gap)
+                    if r:break
+                if r:break
+            if not r:
+                # The children's block or a film may occupy the morning or evening.
+                # A safe slot just before 08:00 or just after 23:00 is better than a cut.
+                for gap in (75*60,60*60,45*60,30*60):
+                    bounds=sorted([6*3600,24*3600]+existing)
+                    windows=sorted([(max(7*3600,a+gap),min(23*3600+30*60,b-gap),(a+b)//2) for a,b in zip(bounds,bounds[1:])],key=lambda w:w[1]-w[0],reverse=True)
+                    for w in windows:
+                        if w[1]<=w[0]:continue
+                        r=choose(cfg,ev,d,k,w,m,fine,now,existing,gap)
+                        if r:break
+                    if r:break
             if r:
-                # A repeating 24-hour fallback is one event; keep the draft slot matching the quiz time.
                 hh=paris(r["start"]).strftime("%H:%M")
                 if r["slot"]=="00:00" and hh>="06:00":
                     r["slot"]=max((slot for slot,_ in defaults if slot<=hh),default="00:00")
