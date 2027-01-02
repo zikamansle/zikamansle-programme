@@ -13,10 +13,14 @@ def selection(day,start,n):
  if i<0 or len(rows)<n:raise SystemExit('Date ou banque invalide.')
  random.Random('ZikaTV-quiz-v1').shuffle(rows)
  return [rows[j%len(rows)] for j in range(i,i+n)]
-def render(day,start,n,check,out,bank=False):
+def render(day,start,n,check,out,bank=False,batch=None,batch_size=20):
  items=selection(day,start,n)
  if bank:
   items=[s.strip().split('|') for s in (root/'questions.txt').read_text(encoding='utf8').splitlines() if s.strip()]
+ if batch is not None:
+  if not bank or batch<1 or batch_size<1:raise ValueError('Lot invalide')
+  items=items[(batch-1)*batch_size:batch*batch_size]
+  if not items:raise ValueError('Lot vide')
  out.mkdir(parents=True,exist_ok=True)
  with tempfile.TemporaryDirectory(dir=out) as tmp:
   cwd=Path.cwd()
@@ -58,5 +62,7 @@ if __name__=='__main__':
  p.add_argument('--test',action='store_true')
  p.add_argument('--sortie',type=Path,default=root/'exports')
  p.add_argument('--banque',action='store_true')
+ p.add_argument('--lot',type=int)
+ p.add_argument('--taille-lot',type=int,default=20)
  a=p.parse_args()
- render(a.date,a.debut,a.nombre,a.test,a.sortie.resolve(),a.banque)
+ render(a.date,a.debut,a.nombre,a.test,a.sortie.resolve(),a.banque,a.lot,a.taille_lot)
