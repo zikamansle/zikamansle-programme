@@ -213,3 +213,6 @@ Mansle|Quel mois eut lieu cette avant-première ?|Mars|Octobre|Juin|B|Le film fu
 Mansle|Quel hôtel occupait la rue Grande ?|Hôtel du Nord|Hôtel de Paris|L’Étoile|C|Des cartes postales anciennes|montrent cet établissement.
 Mansle|Qu’est devenue l’ancienne gare ?|Une habitation|Une école|Un musée|A|Elle accueillait autrefois|le train du Petit Mairat.
 Mansle|Qui a réalisé À Terre Promise ?|L. Bernardin|F. Chauvaud|Jacques Tati|A|Lionel Bernardin a tourné|notamment à Mansle.
+Lichères|Que sont les lauzes de Saint-Denis ?|Des pierres|Des tuiles|Des bardeaux|A|Ces plaques de calcaire couvrent|une partie du toit de l’église.
+Tusson|Que vendait-on avec les chevaux ?|Des tapis|Des mulets|Des voiles|B|Au XIXe siècle, les foires de Tusson|attiraient chevaux et mulets.
+Puymoyen|De quand date le moulin du Verger ?|1637|1737|1537|C|La papeterie se trouve au creux|de la vallée des Eaux Claires.
