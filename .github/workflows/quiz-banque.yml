@@ -1,29 +1,66 @@
 name: ZikaTV - Banque de quiz
 on:
   workflow_dispatch:
+    inputs:
+      lot:
+        description: 'Lot à produire (1 à 11 ; 0 = tous)'
+        required: true
+        default: '1'
+        type: choice
+        options: ['0','1','2','3','4','5','6','7','8','9','10','11']
 permissions:
   contents: read
 concurrency:
   group: zikatv-quiz-banque
   cancel-in-progress: false
 jobs:
-  render:
+  validation:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    outputs:
+      lots: ${{ steps.plan.outputs.lots }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python quiz/jour.py --banque --test
+      - id: plan
+        env:
+          LOT: ${{ inputs.lot }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import os,json
+          n=sum(bool(x.strip()) for x in open('quiz/questions.txt',encoding='utf8'))
+          count=(n+19)//20
+          lot=int(os.environ['LOT'])
+          assert 0<=lot<=count
+          print('lots='+json.dumps([lot] if lot else list(range(1,count+1))))
+          PY
+  render:
+    needs: validation
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        lot: ${{ fromJSON(needs.validation.outputs.lots) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Installer les dépendances
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg g++
           python -m pip install Pillow
-      - name: Vérifier la banque
-        run: python quiz/jour.py --banque --test
-      - name: Générer la banque
-        run: python quiz/jour.py --banque
+      - name: Générer le lot
+        run: python quiz/jour.py --banque --lot ${{ matrix.lot }} --taille-lot 20
       - uses: actions/upload-artifact@v4
         with:
-          name: zikatv-quiz-banque
+          name: zikatv-quiz-lot-${{ matrix.lot }}
           path: quiz/exports/*.mp4
           if-no-files-found: error
           retention-days: 7
