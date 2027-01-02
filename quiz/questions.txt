@@ -185,3 +185,16 @@ Poitiers|Quand naît le Stade poitevin ?|1900|1950|2000|A|Ce club rassemble plus
 Poitiers|Quel sport pratique le PB86 ?|Le rugby|Le basket|Le volley|B|Le nombre 86 rappelle|le département de la Vienne.
 Poitiers|Quand naît le club de football ?|1901|1941|1921|C|Le Stade poitevin possède|une longue histoire sportive.
 Mansle|Que mêlent les balades sonores ?|Nature et sport|Cuisine et danse|Théâtre et golf|A|Le club fait découvrir|la biodiversité en canoë.
+Mansle|Qui a donné leur nom aux Coqs Rouges ?|Marius Sauvage|Paul Mairat|Jean Lanson|A|Le stade de football porte|aujourd’hui son nom.
+Mansle|Quel métier exerçait Marius Sauvage ?|Boulanger|Cordonnier|Menuisier|B|Cet artisan manslois venait|du Bordelais.
+Mansle|Quel sport figura aux statuts du club ?|Le ski|Le surf|Le tir|C|Les Coqs Rouges proposaient aussi|des activités hors football.
+Mansle|Sur combien de sites joua le club ?|Trois|Six|Neuf|A|Champion, Moulin à Vent|et stade Marius Sauvage.
+Mansle|Quand démolit-on le château ?|1789|1889|1989|B|La mairie fut bâtie|à son emplacement.
+Mansle|Que reste-t-il du château en mairie ?|Un donjon|Un fossé|Une porte|C|Cette porte Renaissance|est visible dans le hall.
+Mansle|Quel jour avait lieu la foire mensuelle ?|Le 25|Le 10|Le 15|A|Elle animait autrefois|l’actuel square de Verdun.
+Mansle|Que fabriquait une usine mansloise ?|Des vélos|Des pantoufles|Des violons|B|La fabrication de charentaises|faisait vivre des ouvriers.
+Mansle|Quel édifice fut détruit en 1940 ?|La mairie|La gare|Le clocher|C|Il fut reconstruit|après la guerre.
+Mansle|Qu’est-ce qu’un fanum antique ?|Un temple|Un marché|Un théâtre|A|Des vestiges ont été découverts|près de la piscine actuelle.
+Fontclaireau|Quel saint a son église à Fontclaireau ?|Paul|Pierre|Michel|B|L’église remonte|au début du XIe siècle.
+Mansle|Qui créa la section loisirs des Coqs ?|Paul Mairat|Jean Lanson|Pascal Labrunie|C|Il a consacré quarante ans|au football manslois.
+Mansle|Que trouve-t-on sous le pont ?|Un lavoir|Un tunnel|Une chapelle|A|Ce patrimoine rappelle|les usages anciens du fleuve.
