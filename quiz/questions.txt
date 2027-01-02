@@ -29,7 +29,7 @@ Mansle|À Mansle, qu’est-ce qu’un plantier ?|Un vivier|Un puits|Une vigne|C|
 Charente|Où est né François Ier ?|Poitiers|Cognac|Angoulême|B|Il y est né en 1494.|À 20 ans, il devient roi de France.
 Nord Charente|Quelle tour peut-on voir à Saveilles ?|La Chaîne|La Lanterne|La Prison|C|La tour de la prison du château|possède encore ses canonnières.
 Nord Charente|Quel poids pour la Grosse Pérotte ?|60 tonnes|20 tonnes|100 tonnes|C|Cette dalle monumentale couvrait|une chambre funéraire à Fontenille.
-Nord Charente|Quelle curiosité fermait la Jacquille ?|Porte de pierre|Rideau de cuir|Grille en fer|A|La porte pivotait sur des gonds.|Elle est conservée au musée d’Angoulême.
+Nord Charente|Quelle fermeture à la Jacquille ?|Porte en pierre|Rideau|Grille|A|La porte pivotait sur des gonds.|Elle est conservée au musée d’Angoulême.
 Nord Charente|Combien de grands tumulus compte Tusson ?|Six|Quatre|Deux|B|Ces monuments funéraires figurent|parmi les plus grands d’Europe.
 Nord Charente|Où se trouve le dolmen de Magnez ?|Courcôme|Aigre|Bayers|A|Ce vestige néolithique témoigne|du passé ancien du Ruffécois.
 Nord Charente|Que sculptait-on dans le tumulus B ?|Un soleil|Une hache|Un cheval|B|Une gravure ancienne orne une dalle|de ce monument de la Boixe.
@@ -61,10 +61,10 @@ Vienne|Quelle abbatiale est classée à l’UNESCO ?|Saint-Savin|Saint-Maixent|S
 Nord Charente|Où se trouve le site de la Grande Brousse ?|Bayers|Londigny|Aigre|B|Les fouilles ont révélé des traces|de fréquentation préhistorique.
 Nord Charente|Où se trouve la villa de l’Ouche Torse ?|Tusson|Ruffec|Luxé|C|Les fouilles ont confirmé le plan|de cette villa de l’époque antique.
 Nord Charente|Combien de tombes au Mas de Champ Redon ?|Deux|Trois|Cinq|B|À Luxé, trois sépultures remontent|au début de l’âge du Bronze.
-Nord Charente|Quel village abrite le site de la Brangerie ?|Mansle|Villognon|Aunac|B|Les fouilles y ont révélé un vaste|habitat de l’âge du Fer.
+Nord Charente|Où se trouve la Brangerie ?|Mansle|Villognon|Aunac|B|Les fouilles y ont révélé un vaste|habitat de l’âge du Fer.
 Poitou|Quel animal est le baudet du Poitou ?|Un bœuf|Un mouton|Un âne|C|Cette race locale est protégée|par des programmes de sauvegarde.
 Poitou|Marans a donné son nom à quel animal ?|Une vache|Une poule|Une chèvre|B|Cette race fait partie du patrimoine|animal du Marais poitevin.
-Cellettes|Quand ferme l’usine de chaux ?|1986|1906|1956|C|Les anciens fours d’Échoisy|témoignent de ce passé industriel.
+Cellettes|Jusqu’à quand exploite-t-on la chaux ?|1986|1906|1956|C|Les anciens fours d’Échoisy|témoignent de ce passé industriel.
 Poitou|Que protègent les digues du marais ?|Les terres|Les forêts|Les falaises|A|Les digues limitent les inondations|dans les marais desséchés.
 Cellettes|Quand bâtit-on le moulin Neuf ?|XIIe|XXe|XVIIIe|C|Ce moulin borde la Charente|au domaine d’Échoisy.
 Poitou|Quel animal pêche dans le marais ?|Le renard|Le lièvre|La loutre|C|Les poissons font partie du menu|de la loutre d’Europe.
@@ -173,18 +173,18 @@ Mansle|Quand le Champion devient station nature ?|2020|2010|2000|A|Le site rasse
 Mansle|Quel sport utilise des cibles au Champion ?|Le tir à l’arc|Le rugby|Le golf|A|Des espaces permanents|sont aménagés sur le site.
 Mansle|Quel jeu de ballon se joue en kayak ?|Le kayak-polo|Le volley|Le handball|A|Cette discipline fait partie|des activités du club.
 Mansle|Quel village est en amont des parcours ?|Jarnac|Aunac|Cognac|B|Les itinéraires nautiques relient|Aunac au domaine d’Echoisy.
-Angoulême|Quel festival occupait Bourgine ?|Les Francos|Les Charrues|Musiques Métis.|C|Cette île a longtemps accueilli|des événements musicaux.
+Angoulême|Quel festival animait Bourgine ?|Les Francos|Les Charrues|Métisses|C|Le festival Musiques Métisses|a longtemps animé cette île.
 Angoulême|Quel sport utilise des rames à Bourgine ?|Le golf|L’aviron|Le judo|B|Le site accueille des clubs|de sports nautiques.
 Angoulême|Quand naît le club de kayak ?|1982|1962|2002|B|Le club forme des pratiquants|et des sportifs de compétition.
 Angoulême|Quel fleuve longe les parcours nautiques ?|La Seine|La Loire|La Charente|C|Les sorties permettent aussi|de découvrir la Touvre.
 La Rochelle|Quel sport jouent les Boucaniers ?|Le rugby|Le baseball|Le hockey|B|Ce club rochelais pratique|un sport venu des États-Unis.
 La Rochelle|Quel sport pratique Rupella ?|Le basket|Le tennis|Le golf|A|Le nom Rupella rappelle|l’identité de la ville.
 Cellettes|Quand construit-on les fours à chaux ?|Vers 1650|Vers 1850|Vers 1950|B|L’usine fut exploitée|jusqu’en 1956.
-Cellettes|Quel siècle pour le logis d’Échoisy ?|XXe|XVIIe|XIIIe|B|Le domaine conserve ce logis|et son patrimoine industriel.
+Cellettes|Quel siècle pour le chalet d’Échoisy ?|XIXe|XVe|XXIe|A|Le chalet date du début|du XIXe siècle.
 Poitiers|Quand naît le Stade poitevin ?|2000|1950|1900|C|Ce club rassemble plusieurs|disciplines sportives.
 Poitiers|Quel sport pratique le PB86 ?|Le rugby|Le basket|Le volley|B|Le nombre 86 rappelle|le département de la Vienne.
 Poitiers|Quand naît le club de football ?|1941|1901|1921|C|Le Stade poitevin possède|une longue histoire sportive.
-Mansle|Que mêlent les balades sonores ?|Cuisine et danse|Théâtre et golf|Nature et sport|C|Le club fait découvrir|la biodiversité en canoë.
+Mansle|Que mêlent les balades en canoë ?|Cuisine|Théâtre|Sport et nature|C|Le club fait découvrir|la biodiversité en canoë.
 Mansle|Qui a donné leur nom aux Coqs Rouges ?|Jean Lanson|Paul Mairat|Marius Sauvage|C|Le stade de football porte|aujourd’hui son nom.
 Mansle|Quel métier exerçait Marius Sauvage ?|Boulanger|Cordonnier|Menuisier|B|Cet artisan manslois venait|du Bordelais.
 Mansle|Quel sport figura aux statuts du club ?|Le ski|Le tir|Le surf|B|Les Coqs Rouges proposaient aussi|des activités hors football.
@@ -208,7 +208,7 @@ Mansle|Quel métier exerçait J.-P. Pinoteau ?|Pâtissier|Coiffeur|Menuisier|A|I
 Mansle|À quel jeu TV participa J.-P. Pinoteau ?|Intervilles|Fort Boyard|Mr Cinéma|C|Ce passionné du septième art|était aussi collectionneur.
 Mansle|Que collectionnait J.-P. Pinoteau ?|Des vélos|Objets de films|Des timbres|B|Il a présenté des expositions|à la médiathèque de Mansle.
 Mansle|En quelle année tourne-t-on La Frairie ?|1995|1985|1975|C|Le documentaire sort en salle|trois ans après le tournage.
-Mansle|Où eut lieu la première de La Frairie ?|Au stade|À la gare|Salle des fêtes|C|Les habitants assistèrent|à la projection en 1978.
+Mansle|Où fut projeté La Frairie en 1978 ?|Au stade|À la gare|Salle des fêtes|C|Les habitants assistèrent|à la projection en 1978.
 Mansle|Quel mois eut lieu cette avant-première ?|Mars|Octobre|Juin|B|Le film fut présenté à Mansle|en octobre 1978.
 Mansle|Quel hôtel occupait la rue Grande ?|Hôtel du Nord|Hôtel de Paris|L’Étoile|C|Des cartes postales anciennes|montrent cet établissement.
 Mansle|Qu’est devenue l’ancienne gare ?|Une habitation|Une école|Un musée|A|Elle accueillait autrefois|le train du Petit Mairat.
