@@ -72,3 +72,7 @@ Charente-Maritime|Quel estuaire borde Cordouan ?|La Gironde|La Loire|La Seine|A|
 Charente-Maritime|Quelle est la hauteur de Cordouan ?|27 mètres|67 mètres|97 mètres|B|Sa tour monumentale s’élève|sur huit niveaux au-dessus de la mer.
 Charente-Maritime|Quand Cordouan rejoint-il l’UNESCO ?|1983|2001|2021|C|Le phare est inscrit sur la liste|du patrimoine mondial depuis 2021.
 Charente-Maritime|Qui a conçu le phare de Cordouan ?|Louis de Foix|Vauban|Gustave Eiffel|A|La construction a débuté en 1584|sous le règne d’Henri III.
+Deux-Sèvres|Combien de mégalithes à Bougon ?|Six|Dix|Deux|A|Ces monuments ont été construits|il y a plus de 5 000 ans.
+Deux-Sèvres|Quand ouvre le musée de Bougon ?|1973|1993|2013|B|Le musée a été inauguré|le 27 juin 1993.
+Deux-Sèvres|Combien de chambres à Bougon ?|Quatre|Six|Huit|C|Les cinq tumulus abritent|huit chambres funéraires.
+Deux-Sèvres|À Niort, que fut le siège du Département ?|Une caserne|Une école|Un moulin|A|Les bâtiments militaires datent|du XVIIIe siècle.
