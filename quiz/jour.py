@@ -1,7 +1,7 @@
 from datetime import datetime,date,timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
-import tempfile,subprocess as sp,os,shutil,json,argparse
+import tempfile,subprocess as sp,os,shutil,json,argparse,random
 from typographie import prepare
 root=Path(__file__).resolve().parent
 def selection(day,start,n):
@@ -10,8 +10,9 @@ def selection(day,start,n):
  for r in rows:
   if len(r)!=8 or not all(r) or len(set(s.casefold() for s in r[2:5]))!=3 or r[5] not in ('A','B','C'):raise ValueError(r)
  i=(day-start).days*n
- if i<0 or i+n>len(rows):raise SystemExit('Date hors banque. Ajouter des questions avant de poursuivre.')
- return rows[i:i+n]
+ if i<0 or len(rows)<n:raise SystemExit('Date ou banque invalide.')
+ random.Random('ZikaTV-quiz-v1').shuffle(rows)
+ return [rows[j%len(rows)] for j in range(i,i+n)]
 def render(day,start,n,check,out):
  items=selection(day,start,n)
  out.mkdir(parents=True,exist_ok=True)
