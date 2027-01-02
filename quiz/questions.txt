@@ -76,3 +76,25 @@ Deux-Sèvres|Combien de mégalithes à Bougon ?|Six|Dix|Deux|A|Ces monuments ont
 Deux-Sèvres|Quand ouvre le musée de Bougon ?|1973|1993|2013|B|Le musée a été inauguré|le 27 juin 1993.
 Deux-Sèvres|Combien de chambres à Bougon ?|Quatre|Six|Huit|C|Les cinq tumulus abritent|huit chambres funéraires.
 Deux-Sèvres|À Niort, que fut le siège du Département ?|Une caserne|Une école|Un moulin|A|Les bâtiments militaires datent|du XVIIIe siècle.
+Mansle|Combien de fuchsias au parc floral ?|400|40|100|A|Le jardin présente environ|400 variétés de fuchsias.
+Nord Charente|Quel village dit-on braconnier ?|Mouton|Saint-Groux|Luxé|B|Le village occupe une presqu’île|formée par la Charente.
+Nord Charente|Quelle forme a le donjon de Bayers ?|Ronde|Ovale|Carrée|C|Le château conserve son donjon|et son ancien chemin de ronde.
+Nord Charente|Quel animal orne le portail de Lichères ?|Le cerf|Le loup|Le chat|A|Des cerfs et des lions décorent|le portail de cette église romane.
+Nord Charente|En quoi est sculpté l’autel de Mouton ?|En marbre|En bois|En verre|B|L’église abrite un autel|en bois sculpté et peint.
+Ruffec|Combien d’arcades sur Saint-André ?|Six|Huit|Douze|C|Elles accueillaient autrefois|les statues des apôtres.
+Ruffec|Quel saint porte des clés sur la façade ?|Pierre|Paul|André|A|Les clés permettent d’identifier|probablement l’apôtre Pierre.
+Nord Charente|Quel roi visita Nanteuil en 1303 ?|Louis IX|Philippe IV|Henri IV|B|Philippe le Bel fit étape|à l’abbaye avec sa cour.
+Nord Charente|Quand fut vendue l’abbaye de Nanteuil ?|1693|1893|1793|C|Elle fut vendue comme bien national|pendant la Révolution française.
+Royan|Combien de plages compte Royan ?|Cinq|Deux|Neuf|A|La station possède des criques|et de grandes plages de sable.
+Royan|Quand Royan fut-elle bombardée ?|1914|1945|1956|B|La ville a été reconstruite|après la Seconde Guerre mondiale.
+Royan|Quel pays inspira la reconstruction ?|Le Japon|Le Canada|Le Brésil|C|Les architectes se sont inspirés|du modernisme brésilien.
+Royan|Quelle forme évoque le marché ?|Un coquillage|Une étoile|Un cube|A|Sa toiture ondulée repose|sans pilier intérieur.
+Royan|De quand date le marché couvert ?|1936|1956|1976|B|Cette halle est un symbole|de la reconstruction de Royan.
+Royan|Combien de replis a le toit du marché ?|Sept|Dix|Treize|C|Les plis de la voûte évoquent|une coquille Saint-Jacques.
+Charente-Maritime|Quelle hauteur pour la Coubre ?|64 mètres|34 mètres|94 mètres|A|C’est le plus haut phare|de Charente-Maritime.
+Charente-Maritime|Combien de marches à la Coubre ?|100|300|500|B|L’escalier mène à un panorama|sur la forêt et la Côte Sauvage.
+Charente-Maritime|Quand date le phare actuel de la Coubre ?|1805|1955|1905|C|Il est entré en service|le 1er octobre 1905.
+Charente-Maritime|En quoi est bâti le phare de la Coubre ?|En béton|En bois|En brique|A|Il remplace un ancien phare|en pierre menacé par la mer.
+Charente-Maritime|Dans quelle roche sont les grottes de Meschers ?|Le granit|Le calcaire|Le schiste|B|La mer a creusé ces cavités|dans les falaises de l’estuaire.
+Charente-Maritime|Où se trouve le phare de Terre Nègre ?|Royan|Fouras|Saint-Palais|C|Il guide les navigateurs|à l’entrée de la Gironde.
+Charente-Maritime|Quand électrifie-t-on Terre Nègre ?|1939|1899|1979|A|Ce phare est équipé d’un feu|à secteurs de plusieurs couleurs.
