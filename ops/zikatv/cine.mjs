@@ -59,7 +59,7 @@ function client(){
  let s=due(today,interval)?today:null;
  if(!s){const upcoming=all.filter(s=>s!==today);for(let i=0;i<upcoming.length;i++){const candidate=upcoming[(cursor+i)%upcoming.length];if(due(candidate,45*60000)){s=candidate;cursor=(cursor+i+1)%upcoming.length;break}}}
  if(!s)return;
- title.textContent=films[s.film];when.textContent=(s===today?'CE SOIR · ':'')+s.date+' · '+s.time.replace(':',' h ');
+ title.textContent=films[s.film];when.textContent=(s===today?'CE SOIR':s.date)+' · '+s.time.replace(':',' h ');
  poster.src=assets.get(s.film).img.src;
  active=key(s);shownAt=p;last=p;lastByKey.set(active,now);card.hidden=false;strip.classList.add('cine-on');
  }
