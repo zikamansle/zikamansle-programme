@@ -98,3 +98,17 @@ Charente-Maritime|En quoi est bâti le phare de la Coubre ?|En béton|En bois|En
 Charente-Maritime|Dans quelle roche sont les grottes de Meschers ?|Le granit|Le calcaire|Le schiste|B|La mer a creusé ces cavités|dans les falaises de l’estuaire.
 Charente-Maritime|Où se trouve le phare de Terre Nègre ?|Royan|Fouras|Saint-Palais|C|Il guide les navigateurs|à l’entrée de la Gironde.
 Charente-Maritime|Quand électrifie-t-on Terre Nègre ?|1939|1899|1979|A|Ce phare est équipé d’un feu|à secteurs de plusieurs couleurs.
+La Rochelle|Combien de tours gardent le port ?|Trois|Cinq|Sept|A|Ces tours témoignent du passé|médiéval de la cité maritime.
+La Rochelle|Que tendait-on devant le port ?|Un filet|Une chaîne|Une voile|B|Ce dispositif fermait le passage|entre les deux tours du port.
+La Rochelle|Quel saint protège les marins ?|Martin|Paul|Nicolas|C|Une tour du Vieux-Port porte|le nom de ce saint protecteur.
+La Rochelle|Quel roi visita la tour en 1472 ?|Louis XI|Henri IV|Louis XIV|A|Il visita la tour de la Chaîne|au cours du XVe siècle.
+Oléron|Combien de marches à Chassiron ?|124|224|324|B|Le sommet offre une vue|sur les îles et l’océan.
+Oléron|Quand fut allumé le phare actuel ?|1736|1936|1836|C|Le phare de Chassiron remplace|une ancienne tour à feu.
+Oléron|Quelle couleur avait le phare avant 1926 ?|Blanc|Rouge|Vert|A|Des bandes noires furent ajoutées|pour mieux distinguer le phare.
+Oléron|Qui demanda la première tour à feu ?|Vauban|Colbert|Richelieu|B|Cette tour fut construite en 1685|pour guider les navigateurs.
+Vienne|Quand ouvre le Futuroscope ?|1977|1997|1987|C|Le parc accueille ses visiteurs|depuis le 31 mai 1987.
+Vienne|Qui lança le projet du Futuroscope ?|René Monory|Jean Monnet|Jules Ferry|A|Il posa la première pierre|du parc en 1984.
+Vienne|Quel écran ouvre en 1987 ?|Omnimax|Kinémax|Solido|B|Son écran plat mesurait|600 mètres carrés à l’ouverture.
+Charente-Maritime|Fort Boyard est entre Oléron et…|Ré|Madame|Aix|C|Le fort devait protéger|les accès maritimes de Rochefort.
+Charente-Maritime|Boyard vient d’un mot de quelle langue ?|Néerlandais|Italien|Espagnol|A|Le nom vient d’un ancien terme|désignant un banc de sable.
+Poitiers|De quel siècle date le baptistère ?|Du XVe|Du Ve|Du XIXe|B|Saint-Jean est un rare témoin|des débuts du christianisme.
