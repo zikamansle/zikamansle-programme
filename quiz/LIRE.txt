@@ -1,0 +1,18 @@
+ZikaTV • Le Quiz sans voix
+Linux avec Python 3.10+, Pillow, g++ avec OpenMP, FFmpeg et ffprobe (libx264).
+Lancer python3 jour.py pour créer dans exports le MP4 du jour à Paris.
+Le fichier bande.m4a contient la musique et les bruitages, sans voix.
+Le modèle 3D du logo est dans m0. Garder les fichiers groupés après extraction.
+
+La première question correspond au 2 janvier 2027. Passer --debut AAAA-MM-JJ pour fixer un autre lancement et conserver cette même date à chaque exécution.
+--date AAAA-MM-JJ permet de préparer une date future.
+--test vérifie les contenus sans encoder le film.
+--nombre 6 sélectionne six spots par jour, soit 5 jours au lieu de 30. Garder le même nombre pour toute la série.
+Exemple de tâche cron quotidienne à installer sur la machine de rendu, après adaptation du chemin et avec un serveur à l’heure de Paris
+10 0 * * * /usr/bin/python3 /opt/quiz/jour.py >> /opt/quiz/rendu.log 2>&1
+
+Chaque ligne UTF-8 de questions.txt suit cet ordre, avec | comme séparateur
+Thème | Question | A | B | C | Lettre correcte | Explication 1 | Explication 2
+Écrire sans espaces autour du séparateur. Ajouter des questions relues en fin de liste sans changer l'ordre des précédentes. Après épuisement, le générateur s'arrête pour éviter les rediffusions.
+Les MP4 existants sont protégés contre l'écrasement. Une exécution en lot peut laisser les premiers spots déjà créés si un suivant échoue.
+Le programme ne contacte pas la régie et ne modifie aucun conducteur.
