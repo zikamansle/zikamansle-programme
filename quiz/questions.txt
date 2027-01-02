@@ -198,3 +198,11 @@ Mansle|Qu’est-ce qu’un fanum antique ?|Un temple|Un marché|Un théâtre|A|D
 Fontclaireau|Quel saint a son église à Fontclaireau ?|Paul|Pierre|Michel|B|L’église remonte|au début du XIe siècle.
 Mansle|Qui créa la section loisirs des Coqs ?|Paul Mairat|Jean Lanson|Pascal Labrunie|C|Il a consacré quarante ans|au football manslois.
 Mansle|Que trouve-t-on sous le pont ?|Un lavoir|Un tunnel|Une chapelle|A|Ce patrimoine rappelle|les usages anciens du fleuve.
+Saint-Groux|Quel jour projetait-on des films en 1948 ?|Dimanche|Lundi|Jeudi|A|Les séances avaient lieu|au café des Pêcheurs.
+Saint-Groux|Quel café accueillait le cinéma en 1948 ?|Des Sports|Des Pêcheurs|De la Gare|B|Les séances cessèrent à l’ouverture|du cinéma de Mansle.
+Mansle|Qui a réalisé La Frairie ?|Jacques Tati|Jean Renoir|F. Chauvaud|C|Francis Chauvaud a filmé|la fête annuelle de Mansle.
+Mansle|Quel prix a reçu La Frairie en 1978 ?|Prix du public|Palme d’or|Un César|A|Le film fut distingué|au festival de Chamrousse.
+Mansle|Combien dure le film La Frairie ?|30 minutes|90 minutes|180 minutes|B|Ce documentaire raconte|la vie festive de Mansle.
+Mansle|Quel festival de cinéma naît en 2026 ?|Ciné Charente|Mansle en film|Mansl’y Wood|C|Il met en valeur les films|et les talents du territoire.
+Mansle|Qui organise Mansl’y Wood ?|Arc-en-Ciel|Le Guidon|Les Coqs Rouges|A|Le centre socioculturel travaille|avec la mairie et la cinémathèque.
+Mansle|En quelle année revoit-on La Frairie restaurée ?|2016|2026|2006|B|Le film restauré est projeté|le 14 novembre à Mansle.
