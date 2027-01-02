@@ -24,8 +24,14 @@ def render(day,start,n,check,out,bank=False):
    os.chdir(tmp)
    shutil.copy(root/'m0','m0')
    if not check:sp.run(['g++','-Ofast','-march=native','-fopenmp','-w',str(root/'plateau.cpp'),'-o','v'],check=True)
+   errors=[]
    for number,item in enumerate(items,1):
-    prepare(item)
+    try:prepare(item)
+    except ValueError as exc:
+     if not check:raise
+     errors.append(f'{number}: {exc}')
+     print(errors[-1],flush=True)
+     continue
     print(day,number,item[1],flush=True)
     if check:continue
     key=hashlib.sha256('|'.join(item).encode('utf8')).hexdigest()[:20]
@@ -42,6 +48,7 @@ def render(day,start,n,check,out,bank=False):
     if [m['codec_type'] for m in meta]!=['video','audio'] or int(meta[0]['nb_frames'])!=875 or any(abs(float(m['duration'])-35)>.04 for m in meta):raise RuntimeError('Durée ou pistes incorrectes')
     os.link('test.mp4',dest)
     Path('test.mp4').unlink()
+   if errors:raise ValueError('\n'.join(errors))
   finally:os.chdir(cwd)
 if __name__=='__main__':
  p=argparse.ArgumentParser()
