@@ -1,29 +1,29 @@
-01  Quel moulin éclairait les rues de Mansle ?
+1  Quel moulin éclairait les rues de Mansle ?
 https://www.destination-nordcharente.com/activites/visites-historiques/notre-patrimoine-historique/6717088_sentier-des-fontaines-mansle-les-fontaines/
 
-02  Quel cours d’eau traverse Nanteuil ?
+2  Quel cours d’eau traverse Nanteuil ?
 https://www.destination-nordcharente.com/nos-experiences/nanteuil-en-vallee/
 
-03  Quelles fleurs font la renommée de Mansle ?
+3  Quelles fleurs font la renommée de Mansle ?
 https://www.destination-nordcharente.com/activites/activites-loisirs/vadrouilles-a-pied/balades-nature-et-patrimoine/7162706_village-etape-de-mansle-les-fontaines/
 https://www.destination-nordcharente.com/gourmandises/boutiques-gourmandes/5674721_parc-floral-jean-pierre-lanson/
 
-04  À quelle commune appartient Réjallant ?
+4  À quelle commune appartient Réjallant ?
 https://www.destination-nordcharente.com/activites/visites-historiques/nos-pepites-romanes/eglises-romanes/5676776_aire-de-loisirs-de-rejallant/
 
-05  Où est né François Mitterrand ?
+5  Où est né François Mitterrand ?
 https://www.elysee.fr/francois-mitterrand/1994/09/08/interview-de-m-francois-mitterrand-president-de-la-republique-accordee-au-journal-le-figaro-le-8-septembre-1994-sur-lelection-presidentielle-et-les-candidats-en-lice-sur-largent-le-capitalisme-et-les-inegalites-sociales-sur-le-ps-et-les-affair
 
-06  Quelle épice vendait-on jadis à Mansle ?
+6  Quelle épice vendait-on jadis à Mansle ?
 https://www.destination-nordcharente.com/activites/visites-historiques/notre-patrimoine-historique/6717070_sentier-des-beaux-peux-mansle-les-fontaines/
 
-07  Quel cours d’eau longe le bourg d’Aigre ?
+7  Quel cours d’eau longe le bourg d’Aigre ?
 https://www.destination-nordcharente.com/activites/7220167_boucle-velo-n33-c-aigre/
 
-08  Quel animal balise la balade de Mansle ?
+8  Quel animal balise la balade de Mansle ?
 https://www.destination-nordcharente.com/activites/activites-loisirs/vadrouilles-a-pied/balades-nature-et-patrimoine/7162706_village-etape-de-mansle-les-fontaines/
 
-09  De quand date le moulin de Verteuil ?
+9  De quand date le moulin de Verteuil ?
 https://www.destination-nordcharente.com/de-nouveaux-restaurants-en-nord-charente/
 
 10  À Angoulême, que fabriquait « Le Nil » ?
@@ -615,11 +615,5 @@ https://festival-larochelle.org/wp-content/uploads/2023/01/Catalogue-Fema-2008.p
 205  Combien dure le film La Frairie ?
 https://festival-larochelle.org/wp-content/uploads/2023/01/Catalogue-Fema-2008.pdf#page=174
 
-206  Quel festival de cinéma naît en 2026 ?
-https://www.mansle.fr/le-cinema-a-l-honneur-a-mansle-les-fontaines
-
-207  Qui organise Mansl’y Wood ?
-https://www.mansle.fr/le-cinema-a-l-honneur-a-mansle-les-fontaines
-
-208  En quelle année revoit-on La Frairie restaurée ?
+206  En quelle année revoit-on La Frairie restaurée ?
 https://cdna.memoirefilmiquenouvelleaquitaine.fr/actualites/la-frairie-2
