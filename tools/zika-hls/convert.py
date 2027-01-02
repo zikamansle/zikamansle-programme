@@ -192,18 +192,42 @@ def pack(folder,canonical,job):
         sample=folder/'validation.mp4';sample.write_bytes(canonical.read_bytes()+f.read_bytes());run(['ffmpeg','-v','error','-xerror','-i',str(sample),'-map','0:v:0','-map','0:a:0','-f','null','-'])
     return packed,clip,offsets
 
-def ensure_ffmpeg():
-    # Prepare the encoder before taking any media lease. A runner setup failure
-    # must never consume the retry budget of an otherwise valid video.
-    if shutil.which('ffmpeg') and shutil.which('ffprobe'):return
-    print('Préparation FFmpeg pour le média attribué.',flush=True)
+_ffmpeg_ready=False
+
+def probe_ffmpeg():
+    """Verify both executables and the H.264/AAC encoders, without a media lease."""
+    if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):return False
     try:
-        apt=['sudo','apt-get','-o','Acquire::Retries=2','-o','Acquire::http::Timeout=30']
+        subprocess.run(['ffprobe','-version'],check=True,timeout=20,stdout=subprocess.DEVNULL)
+        subprocess.run(['ffmpeg','-hide_banner','-v','error','-f','lavfi','-i','color=c=black:s=128x72:r=25','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-t','0.2','-c:v','libx264','-c:a','aac','-f','null','-'],check=True,timeout=30,stdout=subprocess.DEVNULL)
+        return True
+    except (subprocess.CalledProcessError,subprocess.TimeoutExpired,OSError):
+        return False
+
+def ensure_ffmpeg():
+    # A runner setup failure must never consume the retry budget of a media.
+    global _ffmpeg_ready
+    if _ffmpeg_ready:return
+    if probe_ffmpeg():
+        _ffmpeg_ready=True
+        return
+    print('Préparation FFmpeg avant réservation des médias.',flush=True)
+    # This is a disposable hosted CI runner: do not restart its infrastructure
+    # services in the APT post-install hook. Package installation still runs.
+    apt=['sudo','env','DEBIAN_FRONTEND=noninteractive','NEEDRESTART_SUSPEND=1','apt-get','-o','Acquire::Retries=2','-o','Acquire::http::Timeout=30']
+    try:
         subprocess.run(apt+['update','-qq'],check=True,timeout=240)
         subprocess.run(apt+['install','-y','ffmpeg'],check=True,timeout=360)
     except (subprocess.CalledProcessError,subprocess.TimeoutExpired,OSError) as exc:
-        raise RetryableError('Installation FFmpeg interrompue ; reprise automatique') from exc
-    if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):raise RetryableError('FFmpeg indisponible après installation')
+        # APT can fail in a post-install hook after the actual encoder is ready.
+        # Test that the binaries and codecs really work before declaring failure.
+        if not probe_ffmpeg():
+            raise RetryableError('FFmpeg indisponible après installation : '+type(exc).__name__) from exc
+        print('APT interrompu mais FFmpeg et les encodeurs H.264/AAC sont opérationnels.',flush=True)
+    else:
+        if not probe_ffmpeg():raise RetryableError('FFmpeg ou ses encodeurs indisponibles après installation')
+        print('FFmpeg et les encodeurs H.264/AAC vérifiés.',flush=True)
+    _ffmpeg_ready=True
 
 def main():
     ensure_ffmpeg()
