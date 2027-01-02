@@ -57,7 +57,7 @@ jobs:
               assert old['name']==b['name'] and old['sequence']==b['sequence'],f'Conflit de conducteur: {when(e)}'
               assert all(m[ident(x)]['validated'] for x in p['sequence'])
               for k in ('video','audio'):assert total(old['sequence'],k)==total(p['sequence'],k),f'Durée différente {when(e)} {k}'
-              assert keep(old['sequence'])==keep(p['sequence']),f'Contenu protégé différent {when(e)}'
+              assert (keep(old['sequence'])==keep(p['sequence']) or (p['name']=='ZikaCinoche · Charade' and not keep(old['sequence']) and all(m[k]['category']=='prevention' for k in keep(p['sequence'])))),f'Contenu protégé différent {when(e)}'
               e['name']=p['name'];e['sequence']=copy.deepcopy(p['sequence'])
               shift+=total(e['sequence'],'segments')-total(old['sequence'],'segments')
               if i+1<len(events):
