@@ -148,3 +148,40 @@ Saint-Ciers|Quel moulin porte un nom d’animal ?|L’Oiseau|Le Renard|Le Loup|A
 Charmé|Quel arbre a donné son nom à Charmé ?|Le chêne|Le charme|Le pin|B|Le nom évoque un lieu|où poussaient des charmes.
 Charmé|Quelles fleurs poussent aux Couradeaux ?|Les tulipes|Les roses|Les orchidées|C|Le bois est protégé comme|espace naturel sensible.
 Charmé|Que permet le passage sous la LGV ?|Passage animal|Navigation|Stationnement|A|Le boviduc laisse circuler|les animaux sous les rails.
+Mansle|Quand naît le Guidon Manslois ?|1894|1924|1954|A|Ce club cycliste est l’un des|plus anciens de la commune.
+Mansle|Quel sport pratique le Guidon ?|Le judo|Le vélo|Le golf|B|Le club propose la route|et le vélo tout-terrain.
+Mansle|Quel sport pratiquent les Coqs Rouges ?|Le rugby|Le tennis|Le football|C|Ce club rassemble des équipes|de jeunes et d’adultes.
+Mansle|Quand naissent les Coqs Rouges ?|1923|1953|1983|A|Le club a plus d’un siècle|d’histoire sportive.
+Mansle|Quel pays inspire Sang Mêlé ?|Le Maroc|Le Burkina Faso|Le Kenya|B|L’association valorise les arts|et les traditions de ce pays.
+Mansle|Quelle danse propose Arabesk ?|Le tango|La salsa|L’orientale|C|L’association fait découvrir|les danses du monde oriental.
+Mansle|Quand naît Mansle Danse ?|1979|1989|1999|A|Nanette Lavaud a créé|cette école de danse.
+Mansle|Qui a fondé Mansle Danse ?|Marie Curie|Nanette Lavaud|Édith Piaf|B|Elle a aussi lancé un stage|international de danse.
+Mansle|Combien de studios a Mansle Danse ?|Un|Deux|Trois|C|Ils sont répartis entre Mansle,|Ruffec et La Rochefoucauld.
+Mansle|Que signifie le A de FALM ?|Art|Athlétisme|Aventure|A|Le Foyer Art et Loisirs Manslois|propose de multiples activités.
+Mansle|Quand naît le club de pétanque ?|1966|1986|2006|B|Le club accueille les amateurs|et les compétiteurs.
+Mansle|Quel club entretient les sentiers ?|Les cyclistes|Les pêcheurs|Les randonneurs|C|Les bénévoles participent|au balisage des parcours.
+Mansle|Quel sport utilise le boulodrome ?|La pétanque|Le cricket|Le tennis|A|Il se situe place Charles de Gaulle|près de la gendarmerie.
+Mansle|Combien de courts extérieurs de tennis ?|Un|Deux|Quatre|B|Le club dispose aussi|d’un espace couvert en hiver.
+Fontenille|Quel sport au stade Robert Viollet ?|Le golf|Le rugby|Le football|C|Le club de Fontenille y organise|ses entraînements.
+Mansle|Quand naît la société hippique ?|1875|1925|1975|A|Elle est liée à l’histoire|de l’hippodrome du Champion.
+Mansle|Quand fut tourné La Frairie ?|1968|1978|1988|B|Le film témoigne de la vie|festive du village.
+Mansle|Que montre le film La Frairie ?|Une régate|Un mariage|La fête locale|C|Le tournage a eu lieu|pendant la fête patronale.
+Mansle|Quel sport utilise une pagaie ?|Le kayak|Le tennis|Le tir à l’arc|A|Le club local propose|une école de pagaie.
+Mansle|Quel sport se pratique debout sur l’eau ?|Le crawl|Le paddle|Le plongeon|B|La base nautique propose|aussi cette activité.
+Mansle|Quel réseau protège la nature du site ?|EuroVelo|UNESCO|Natura 2000|C|Le club nautique sensibilise|à la biodiversité du fleuve.
+Mansle|Quand le Champion devient station nature ?|2020|2000|2010|A|Le site rassemble plusieurs|activités de plein air.
+Mansle|Quel sport utilise des cibles au Champion ?|Le golf|Le tir à l’arc|Le rugby|B|Des espaces permanents|sont aménagés sur le site.
+Mansle|Quel jeu de ballon se joue en kayak ?|Le handball|Le volley|Le kayak-polo|C|Cette discipline fait partie|des activités du club.
+Mansle|Quel village est en amont des parcours ?|Aunac|Cognac|Jarnac|A|Les itinéraires nautiques relient|Aunac au domaine d’Echoisy.
+Angoulême|Quel festival occupait Bourgine ?|Les Francos|Musiques Métisses|Les Vieilles Charrues|B|Cette île a longtemps accueilli|des événements musicaux.
+Angoulême|Quel sport utilise des rames à Bourgine ?|Le judo|Le golf|L’aviron|C|Le site accueille des clubs|de sports nautiques.
+Angoulême|Quand naît le club de kayak ?|1962|1982|2002|A|Le club forme des pratiquants|et des sportifs de compétition.
+Angoulême|Quel fleuve longe les parcours nautiques ?|La Loire|La Charente|La Seine|B|Les sorties permettent aussi|de découvrir la Touvre.
+La Rochelle|Quel sport jouent les Boucaniers ?|Le rugby|Le hockey|Le baseball|C|Ce club rochelais pratique|un sport venu des États-Unis.
+La Rochelle|Quel sport pratique Rupella ?|Le basket|Le tennis|Le golf|A|Le nom Rupella rappelle|l’identité de la ville.
+La Rochelle|Quel sport utilise un volant ?|Le billard|Le badminton|Le baseball|B|Un club rochelais est consacré|à cette discipline.
+La Rochelle|Quel sport pratique le club BMX ?|Le surf|Le ski|Le vélo|C|Le BMX se pratique|sur un vélo spécifique.
+Poitiers|Quand naît le Stade poitevin ?|1900|1950|2000|A|Ce club rassemble plusieurs|disciplines sportives.
+Poitiers|Quel sport pratique le PB86 ?|Le rugby|Le basket|Le volley|B|Le nombre 86 rappelle|le département de la Vienne.
+Poitiers|Quand naît le club de football ?|1901|1941|1921|C|Le Stade poitevin possède|une longue histoire sportive.
+Mansle|Que mêlent les balades sonores ?|Nature et sport|Cuisine et danse|Théâtre et golf|A|Le club fait découvrir|la biodiversité en canoë.
