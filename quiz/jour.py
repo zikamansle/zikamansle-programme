@@ -41,7 +41,7 @@ if __name__=='__main__':
  p=argparse.ArgumentParser()
  p.add_argument('--date',type=date.fromisoformat,default=datetime.now(ZoneInfo('Europe/Paris')).date())
  p.add_argument('--debut',type=date.fromisoformat,default=date(2027,1,2))
- p.add_argument('--nombre',type=int,choices=[1,6],default=1)
+ p.add_argument('--nombre',type=int,choices=[1,3,6],default=3)
  p.add_argument('--test',action='store_true')
  p.add_argument('--sortie',type=Path,default=root/'exports')
  a=p.parse_args()
